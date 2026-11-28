@@ -46,6 +46,42 @@ const POSTS_EN: Record<string, { title: string; description: string }> = {
     title: 'Planted Aquarium: A Beginner’s Guide',
     description: 'How to set up a planted tank: light, CO₂ and nutrients, the easiest plants to start with and how to prevent algae.',
   },
+  '9f00000b-28ab-4add-bbbb-112233445566': {
+    title: 'Freshwater or Saltwater: Which Aquarium Should You Start With?',
+    description: 'Compare cost, upkeep and difficulty of freshwater and marine aquariums, and see why freshwater is the best place to start.',
+  },
+  '9f00000c-28ab-4add-bbbb-112233445566': {
+    title: 'Low Tech or High Tech Aquarium: Which One to Choose?',
+    description: 'See what changes in equipment, cost and upkeep between low tech and high tech aquariums, and which suits a beginner.',
+  },
+  '9f00000d-28ab-4add-bbbb-112233445566': {
+    title: 'Planted or Decorative Aquarium: Pros, Cons and Costs',
+    description: 'Compare planted and decorative aquariums on cost, upkeep and fish well-being, and see how to combine plants, driftwood and rocks.',
+  },
+  '9f00000e-28ab-4add-bbbb-112233445566': {
+    title: 'Hobby or Breeding Aquarium: What Changes?',
+    description: 'Understand the differences in structure, routine and cost between keeping a hobby aquarium and breeding fish, and why to start with the hobby.',
+  },
+  '9f00000f-28ab-4add-bbbb-112233445566': {
+    title: 'Aquarium Cycling: How to Do It, Step by Step',
+    description: 'Learn the nitrogen cycle and how to cycle an aquarium without fish, with tests, timings and the most common mistakes that kill first fish.',
+  },
+  '9f000010-28ab-4add-bbbb-112233445566': {
+    title: 'Aquarium Biomes: How to Set Up a Biotope Aquarium',
+    description: 'Find out what a biome aquarium is, what defines each environment and how to choose between the Amazon, Southeast Asia and African lakes.',
+  },
+  '9f000011-28ab-4add-bbbb-112233445566': {
+    title: 'Amazon Aquarium: Water, Plants and Fish of the Biome',
+    description: 'Set up an Amazon-inspired aquarium: soft, acidic water, driftwood, dry leaves, floating plants and fish such as tetras and corydoras.',
+  },
+  '9f000012-28ab-4add-bbbb-112233445566': {
+    title: 'Southeast Asia Aquarium: Betta, Gouramis and Plenty of Plants',
+    description: 'Set up an aquarium inspired by Southeast Asian rice paddies: warm, still water, dense vegetation, gentle flow and fish such as Betta and rasboras.',
+  },
+  '9f000013-28ab-4add-bbbb-112233445566': {
+    title: 'African Lakes Aquarium: Rocks, Hard Water and Cichlids',
+    description: 'Set up an aquarium inspired by lakes Malawi and Tanganyika: hard, alkaline water, rocks, generous filtration and colourful cichlids.',
+  },
 };
 
 const CATEGORIES_EN: Record<string, { name: string; description: string }> = {
@@ -64,6 +100,10 @@ const CATEGORIES_EN: Record<string, { name: string; description: string }> = {
   'c4444444-28ab-4add-aaaa-112233445566': {
     name: 'Fish Care',
     description: 'Species-specific guides on behaviour, feeding, ideal parameters and lifespan.',
+  },
+  'c5555555-28ab-4add-aaaa-112233445566': {
+    name: 'Aquarium Biomes',
+    description: 'Natural environments that inspire biotope aquariums: water, decoration, plants and fish of each biome.',
   },
 };
 

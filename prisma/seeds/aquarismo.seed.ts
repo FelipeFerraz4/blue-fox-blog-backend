@@ -125,6 +125,39 @@ const BIOMES = [
       },
     ],
   },
+  {
+    id: 'ab000003-28ab-4add-aaaa-112233445566',
+    slug: 'lagos-africanos',
+    tempMinC: 24,
+    tempMaxC: 28,
+    phMin: 7.7,
+    phMax: 8.6,
+    ghMin: 10,
+    ghMax: 20,
+    current: AquarismoLevel.MEDIUM,
+    light: AquarismoLevel.MEDIUM,
+    techLevel: AquarismoTechLevel.LOW,
+    translations: [
+      {
+        locale: 'pt-BR',
+        name: 'Lagos africanos',
+        region: 'Lagos Malawi e Tanganica, Vale do Rift africano',
+        description: 'Água dura, alcalina e estável, com margens rochosas, cavernas e fundo de areia clara.',
+        substrate: 'Areia clara, de preferência de aragonita ou coral triturado.',
+        hardscape: 'Pilhas de rochas estáveis, formando cavernas e territórios.',
+        plants: 'Poucas e resistentes, como Anubias e samambaia-java presas às rochas.',
+      },
+      {
+        locale: 'en',
+        name: 'African lakes',
+        region: 'Lakes Malawi and Tanganyika, African Rift Valley',
+        description: 'Hard, alkaline and stable water, with rocky shores, caves and a bottom of light sand.',
+        substrate: 'Light sand, preferably aragonite or crushed coral.',
+        hardscape: 'Piles of stable rocks forming caves and territories.',
+        plants: 'Few and tough, such as Anubias and Java fern attached to the rocks.',
+      },
+    ],
+  },
 ];
 
 const SPECIES = [
