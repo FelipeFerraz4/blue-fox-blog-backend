@@ -24,7 +24,7 @@ src/
     ├── dashboard/          # GET v1/dashboard/stats: números do painel admin (posts, catálogo, relatos)
     └── health/
 prisma/schema/*.prisma      # base, blog, author, category, post, comment, aquarismo-* (prismaSchemaFolder)
-prisma/seeds/*.ts + seed.ts # seeds de blogs, autores, categorias, posts e catálogo do Aquarismo
+prisma/seeds/*.ts + seed.ts # seeds de blogs, autores, categorias, posts e catálogo do Aquarismo (aquarismo.seed.ts + aquarismo-fish.data.ts: 20 espécies, 8 famílias; tudo REVIEWED)
 logs/YYYY-MM-DD/            # app.log, error.log, actions.log (gerado em runtime)
 ```
 

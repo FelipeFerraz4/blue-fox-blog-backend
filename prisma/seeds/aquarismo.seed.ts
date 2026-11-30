@@ -12,6 +12,7 @@ import {
   AquarismoWaterType,
   PrismaClient,
 } from '@prisma/client';
+import { MORE_FAMILIES, MORE_SPECIES } from './aquarismo-fish.data';
 import { DEFAULT_BLOG_ID } from './blogs.seed';
 
 /**
@@ -28,7 +29,7 @@ import { DEFAULT_BLOG_ID } from './blogs.seed';
 const REVIEWED = AquarismoPublication.REVIEWED;
 const REVIEWED_AT = new Date('2026-11-19T00:00:00.000Z');
 
-const FAMILIES = [
+const CORE_FAMILIES = [
   {
     id: 'af000001-28ab-4add-aaaa-112233445566',
     scientificName: 'Characidae',
@@ -57,6 +58,8 @@ const FAMILIES = [
     ],
   },
 ];
+
+const FAMILIES = [...CORE_FAMILIES, ...MORE_FAMILIES];
 
 const BIOMES = [
   {
@@ -160,12 +163,12 @@ const BIOMES = [
   },
 ];
 
-const SPECIES = [
+const CORE_SPECIES = [
   {
     id: 'a5000001-28ab-4add-aaaa-112233445566',
     slug: 'paracheirodon-innesi',
     scientificName: 'Paracheirodon innesi',
-    familyId: FAMILIES[0].id,
+    familyId: CORE_FAMILIES[0].id,
     biomeIds: [BIOMES[0].id],
     waterType: AquarismoWaterType.FRESH,
     adultSizeCm: 4,
@@ -213,7 +216,7 @@ const SPECIES = [
     id: 'a5000002-28ab-4add-aaaa-112233445566',
     slug: 'corydoras-aeneus',
     scientificName: 'Corydoras aeneus',
-    familyId: FAMILIES[1].id,
+    familyId: CORE_FAMILIES[1].id,
     biomeIds: [BIOMES[0].id],
     waterType: AquarismoWaterType.FRESH,
     adultSizeCm: 7,
@@ -259,7 +262,7 @@ const SPECIES = [
     id: 'a5000003-28ab-4add-aaaa-112233445566',
     slug: 'betta-splendens',
     scientificName: 'Betta splendens',
-    familyId: FAMILIES[2].id,
+    familyId: CORE_FAMILIES[2].id,
     biomeIds: [BIOMES[1].id],
     waterType: AquarismoWaterType.FRESH,
     adultSizeCm: 6,
@@ -311,6 +314,8 @@ const SPECIES = [
     ],
   },
 ];
+
+const SPECIES = [...CORE_SPECIES, ...MORE_SPECIES];
 
 const EQUIPMENT = [
   {
