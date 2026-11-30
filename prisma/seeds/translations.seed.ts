@@ -82,6 +82,14 @@ const POSTS_EN: Record<string, { title: string; description: string }> = {
     title: 'African Lakes Aquarium: Rocks, Hard Water and Cichlids',
     description: 'Set up an aquarium inspired by lakes Malawi and Tanganyika: hard, alkaline water, rocks, generous filtration and colourful cichlids.',
   },
+  '9f000014-28ab-4add-bbbb-112233445566': {
+    title: 'Fish Families: How They Help You Choose Your Aquarium',
+    description: 'Learn what a fish family is and meet tetras, cyprinids, livebearers, corydoras, plecos, gouramis and cichlids to choose better for your tank.',
+  },
+  '9f000015-28ab-4add-bbbb-112233445566': {
+    title: 'How to Choose Compatible Fish: The 6 Checks',
+    description: 'Learn the six checks before mixing fish: water, temperament, size, fins, group and space, and how to read compatible, attention and incompatible.',
+  },
 };
 
 const CATEGORIES_EN: Record<string, { name: string; description: string }> = {

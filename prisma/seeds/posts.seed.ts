@@ -307,6 +307,38 @@ export const POSTS_SEED = [
     views: BigInt(0),
     likes: BigInt(0),
   },
+  {
+    id: '9f000014-28ab-4add-bbbb-112233445566',
+    blogId: DEFAULT_BLOG_ID,
+    authorId: DEFAULT_AUTHOR_ID,
+    categoryId: 'c4444444-28ab-4add-aaaa-112233445566',
+    title: 'Famílias de Peixes: Como Elas Ajudam a Escolher Seu Aquário',
+    description: 'Entenda o que é uma família de peixes e conheça tetras, ciprinídeos, poecilídeos, coridoras, cascudos, gouramis e ciclídeos para escolher melhor.',
+    imageUrl: 'assets/images/fish/tetra-fish.webp',
+    slug: 'fish-families-guide',
+    readingTime: '5 min',
+    published: true,
+    status: Status.ACTIVE,
+    publishedAt: new Date('2026-11-30T00:00:00Z'),
+    views: BigInt(0),
+    likes: BigInt(0),
+  },
+  {
+    id: '9f000015-28ab-4add-bbbb-112233445566',
+    blogId: DEFAULT_BLOG_ID,
+    authorId: DEFAULT_AUTHOR_ID,
+    categoryId: 'c4444444-28ab-4add-aaaa-112233445566',
+    title: 'Como Escolher Peixes Compatíveis: As 6 Checagens',
+    description: 'Aprenda as seis checagens antes de juntar peixes: água, temperamento, tamanho, nadadeiras, grupo e espaço, e como ler compatível, atenção e incompatível.',
+    imageUrl: 'assets/images/aquariums/community-tank-zones-diagram.webp',
+    slug: 'how-to-choose-compatible-fish',
+    readingTime: '5 min',
+    published: true,
+    status: Status.ACTIVE,
+    publishedAt: new Date('2026-11-30T00:00:00Z'),
+    views: BigInt(0),
+    likes: BigInt(0),
+  },
 ];
 
 export const RECOMMENDATIONS_SEED = [
@@ -349,6 +381,11 @@ export const RECOMMENDATIONS_SEED = [
   { postId: '9f000012-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000010-28ab-4add-bbbb-112233445566' },
   { postId: '9f000013-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000010-28ab-4add-bbbb-112233445566' },
   { postId: '9f000013-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000003-28ab-4add-bbbb-112233445566' },
+  { postId: '9f000014-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000008-28ab-4add-bbbb-112233445566' },
+  { postId: '9f000014-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000009-28ab-4add-bbbb-112233445566' },
+  { postId: '9f000015-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000014-28ab-4add-bbbb-112233445566' },
+  { postId: '9f000015-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000009-28ab-4add-bbbb-112233445566' },
+  { postId: '9f000015-28ab-4add-bbbb-112233445566', recommendedPostId: '9f000004-28ab-4add-bbbb-112233445566' },
 ];
 
 export async function seedPosts(prisma: PrismaClient) {
