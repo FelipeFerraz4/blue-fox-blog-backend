@@ -20,6 +20,7 @@ import { BlogsModule } from './modules/blogs/blogs.module';
 import { AquarismoModule } from './modules/aquarismo/aquarismo.module';
 import { ReportsModule } from './modules/reports/reports.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { FeaturesModule } from './modules/features/features.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
     AquarismoModule,
     ReportsModule,
     DashboardModule,
+    FeaturesModule,
   ],
   controllers: [],
   providers: [
