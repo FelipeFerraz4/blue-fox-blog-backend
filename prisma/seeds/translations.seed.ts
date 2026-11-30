@@ -90,6 +90,26 @@ const POSTS_EN: Record<string, { title: string; description: string }> = {
     title: 'How to Choose Compatible Fish: The 6 Checks',
     description: 'Learn the six checks before mixing fish: water, temperament, size, fins, group and space, and how to read compatible, attention and incompatible.',
   },
+  '9f000016-28ab-4add-bbbb-112233445566': {
+    title: 'Cyprinids: Rasboras, Barbs and Danios in the Aquarium',
+    description: 'Meet aquarium cyprinids: calm rasboras, tireless danios and barbs that range from peaceful to fin nippers. Care and compatibility.',
+  },
+  '9f000017-28ab-4add-bbbb-112233445566': {
+    title: 'Livebearers: Guppy, Platy, Molly and Swordtail',
+    description: 'A guide to livebearers: hard water, male-to-female ratio, what to do with the fry and how to choose between guppy, platy, molly and swordtail.',
+  },
+  '9f000018-28ab-4add-bbbb-112233445566': {
+    title: 'Corydoras: A Care Guide for Bottom-Dwelling Catfish',
+    description: 'All about corydoras: why they need a group, fine sand, sinking food and why they are not leftover-food cleaners.',
+  },
+  '9f000019-28ab-4add-bbbb-112233445566': {
+    title: 'Plecos and Otocinclus: What to Know Before You Buy',
+    description: 'Plecos and otocinclus are not miracle cleaners. See how big each gets, the right diet and how to avoid losing the fish.',
+  },
+  '9f00001a-28ab-4add-bbbb-112233445566': {
+    title: 'Cichlids: Angelfish, Rams and African Cichlids',
+    description: 'Meet the cichlids: angelfish, rams and African cichlids. Behaviour, territory, tank size and what to keep them with.',
+  },
 };
 
 const CATEGORIES_EN: Record<string, { name: string; description: string }> = {
