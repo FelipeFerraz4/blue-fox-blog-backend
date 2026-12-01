@@ -1,4 +1,9 @@
 services:
+  gotenberg:
+    # Só em dev: porta no host para rodar o backend fora do Docker (GOTENBERG_URL=http://localhost:3010)
+    ports:
+      - "${GOTENBERG_PORT:-3010}:3000"
+
   postgres:
     ports:
       - "${DB_PORT:-5432}:5432"

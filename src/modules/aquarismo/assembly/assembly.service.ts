@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
+import { randomBytes } from 'node:crypto';
 import { AquarismoTechLevel, AquarismoWaterType } from '@prisma/client';
 import { BiomesService } from '../biomes/biomes.service';
 import { CompatibilityService } from '../compatibility/compatibility.service';
@@ -7,7 +8,12 @@ import { EquipmentQueryDto } from '../equipment/dto/equipment.dto';
 import { SpeciesService } from '../species/species.service';
 import { toSpeciesView } from '../species/species.mapper';
 import { AssemblyInputDto } from './dto/assembly.dto';
+import { GotenbergClient } from './pdf/gotenberg.client';
+import { renderAssemblyPdf } from './pdf/assembly-pdf.template';
 import { AssemblyEquipment, AssemblySpecies, buildReview, resolveVolume } from './assembly.rule';
+
+/** Origem pública do site: as referências do PDF apontam para os artigos. */
+const SITE_ORIGIN = process.env.SITE_ORIGIN ?? 'https://bluefoxaquarismo.space';
 
 @Injectable()
 export class AssemblyService {
@@ -16,6 +22,7 @@ export class AssemblyService {
     private readonly compatibility: CompatibilityService,
     private readonly equipment: EquipmentService,
     private readonly biomes: BiomesService,
+    private readonly gotenberg: GotenbergClient,
   ) {}
 
   /**
@@ -48,6 +55,18 @@ export class AssemblyService {
       equipment,
       biome: biome ? { slug: biome.slug, name: biome.name } : null,
     });
+  }
+
+  /**
+   * Ficha técnica em PDF do projeto: a mesma revisão, no gabarito de documento técnico (`renderAssemblyPdf`),
+   * convertida pelo Gotenberg. Falha do serviço de PDF vira 503 (a revisão na tela continua funcionando).
+   */
+  async pdf(dto: AssemblyInputDto, locale: string, canSeeUnpublished = false, now = new Date()) {
+    const review = await this.review(dto, locale, canSeeUnpublished);
+    const docId = `BF-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${randomBytes(2).toString('hex').toUpperCase()}`;
+    const { html, footer } = renderAssemblyPdf(review, { origin: SITE_ORIGIN, now, docId });
+    const buffer = await this.gotenberg.htmlToPdf(html, footer);
+    return { buffer, filename: locale === 'pt-BR' ? `ficha-tecnica-aquario-${docId}.pdf` : `aquarium-datasheet-${docId}.pdf` };
   }
 
   /** Junta entradas repetidas (mesma espécie e sexo) somando as quantidades. */

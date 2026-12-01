@@ -18,6 +18,27 @@ services:
     networks:
       - blog-db-net
 
+  # Gera os PDFs da ferramenta "Monte seu aquário" (Chromium fora da imagem do backend). Sem porta publicada:
+  # só o backend o alcança, pela rede privada pdf-net. JavaScript desligado: o HTML do PDF é estático.
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    container_name: blue-fox-blog-back-pdf
+    restart: unless-stopped
+    command:
+      - gotenberg
+      - --api-timeout=30s
+      - --chromium-disable-javascript=true
+      - --chromium-auto-start=false
+    mem_limit: 1g
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fsS http://localhost:3000/health || exit 1" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - pdf-net
+
   backend:
     build:
       context: .
@@ -36,6 +57,7 @@ services:
       DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-blog_db}?schema=public
       KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI}
       SWAGGER_ENABLED: ${SWAGGER_ENABLED:-true}
+      GOTENBERG_URL: http://gotenberg:3000
     volumes:
       - blog-logs:/app/logs
     healthcheck:
@@ -49,10 +71,13 @@ services:
         condition: service_healthy
     networks:
       - blog-db-net
+      - pdf-net
       - infra-net
 
 networks:
   blog-db-net:
+    driver: bridge
+  pdf-net:
     driver: bridge
   infra-net:
     external: true

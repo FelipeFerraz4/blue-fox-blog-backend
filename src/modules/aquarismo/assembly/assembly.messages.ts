@@ -145,10 +145,18 @@ const EN: Dict = {
 
 const DICTS: Record<string, Dict> = { 'pt-BR': PT, en: EN };
 
-/** Texto no idioma pedido (fallback pt-BR), com {marcadores} trocados por `params`. */
+/** Número no idioma (vírgula decimal em pt-BR, ponto em inglês), com até 2 casas. */
+export function formatNumber(locale: string, value: number): string {
+  return new Intl.NumberFormat(DICTS[locale] ? locale : DEFAULT_LOCALE, { maximumFractionDigits: 2 }).format(value);
+}
+
+/** Texto no idioma pedido (fallback pt-BR), com {marcadores} trocados por `params` (números já formatados). */
 export function text(locale: string, key: string, params: Record<string, string | number> = {}): string {
   const raw = (DICTS[locale] ?? DICTS[DEFAULT_LOCALE])[key] ?? DICTS[DEFAULT_LOCALE][key] ?? key;
-  return raw.replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? `{${name}}`));
+  return raw.replace(/\{(\w+)\}/g, (_, name: string) => {
+    const v = params[name];
+    return v === undefined ? `{${name}}` : typeof v === 'number' ? formatNumber(locale, v) : String(v);
+  });
 }
 
 export const hasArticleTitle = (slug: string) => `article.${slug}` in PT;
