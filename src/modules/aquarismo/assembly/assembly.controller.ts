@@ -6,8 +6,10 @@ import { KeycloakUser } from '../../auth/jwt.strategy';
 import { Public } from '../../auth/public.decorator';
 import { RequestLocale, SupportedLocale } from '../common/locale';
 import { Request, Response } from 'express';
-import { AssemblyRateLimiter, clientIp } from './assembly-rate-limiter';
+import { AssemblyEventRateLimiter, AssemblyRateLimiter, clientIp } from './assembly-rate-limiter';
+import { AssemblyEventsService } from './assembly-events.service';
 import { AssemblyService } from './assembly.service';
+import { AssemblyEventDto } from './dto/assembly-event.dto';
 import { AssemblyInputDto } from './dto/assembly.dto';
 
 @ApiTags('Aquarismo - Assembly')
@@ -16,6 +18,8 @@ export class AssemblyController {
   constructor(
     private readonly assembly: AssemblyService,
     private readonly limiter: AssemblyRateLimiter,
+    private readonly eventLimiter: AssemblyEventRateLimiter,
+    private readonly events: AssemblyEventsService,
   ) {}
 
   @Post('review')
@@ -61,5 +65,24 @@ export class AssemblyController {
     const { buffer, filename } = await this.assembly.pdf(dto, locale, canSeeUnpublished(user));
     res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${filename}"`, 'Cache-Control': 'no-store' });
     return new StreamableFile(buffer);
+  }
+
+  @Post('events')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: 'Record a usage event of the tool (dashboard metrics)',
+    description:
+      'STARTED (the reader chose where to start) or COMPLETED (the project reached the review). No personal data is ' +
+      'stored. PDF events are recorded by the server only. Limited to 30 events per IP every 10 minutes.',
+  })
+  @ApiResponse({ status: 204, description: 'Event received' })
+  @ApiResponse({ status: 400, description: 'Invalid event' })
+  @ApiResponse({ status: 429, description: 'Too many events from this address' })
+  async event(@Body() dto: AssemblyEventDto, @Req() req: Request): Promise<void> {
+    if (!this.eventLimiter.allow(clientIp(req.headers, req.ip))) {
+      throw new HttpException('Too many events from this address. Try again later.', HttpStatus.TOO_MANY_REQUESTS);
+    }
+    await this.events.record(dto.type, { biomeSlug: dto.biomeSlug, speciesSlugs: dto.speciesSlugs });
   }
 }

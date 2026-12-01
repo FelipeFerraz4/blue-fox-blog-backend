@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AssemblyController } from './assembly/assembly.controller';
-import { AssemblyRateLimiter } from './assembly/assembly-rate-limiter';
+import { AssemblyEventsService } from './assembly/assembly-events.service';
+import { AssemblyEventRateLimiter, AssemblyRateLimiter } from './assembly/assembly-rate-limiter';
 import { AssemblyService } from './assembly/assembly.service';
 import { GotenbergClient } from './assembly/pdf/gotenberg.client';
 import { BiomesController } from './biomes/biomes.controller';
@@ -21,6 +22,6 @@ import { SpeciesService } from './species/species.service';
  */
 @Module({
   controllers: [SpeciesController, FamiliesController, BiomesController, EquipmentController, CompatibilityController, AssemblyController],
-  providers: [SpeciesService, FamiliesService, BiomesService, EquipmentService, CompatibilityService, AssemblyService, AssemblyRateLimiter, GotenbergClient],
+  providers: [SpeciesService, FamiliesService, BiomesService, EquipmentService, CompatibilityService, AssemblyService, AssemblyRateLimiter, AssemblyEventRateLimiter, AssemblyEventsService, GotenbergClient],
 })
 export class AquarismoModule {}

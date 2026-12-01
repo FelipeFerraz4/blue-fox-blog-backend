@@ -21,8 +21,8 @@ src/
     ├── blogs/ authors/ categories/ posts/ comments/   # domínio (controller, service, module, dto/)
     ├── aquarismo/          # catálogo do Aquarismo: species/ families/ biomes/ equipment/ compatibility/ + common/
     ├── reports/            # relatos de erro dos leitores (POST público com limite por IP; fila para editores)
-    ├── dashboard/          # GET v1/dashboard/stats: números do painel admin (posts, catálogo, relatos)
-    ├── aquarismo/assembly/ # ferramenta "Monte seu aquário": POST v1/aquarismo/assembly/review (revisão do projeto) e /pdf (ficha técnica via Gotenberg, limite por IP); motor puro em assembly.rule.ts, textos em assembly.messages.ts, PDF em pdf/
+    ├── dashboard/          # GET v1/dashboard/stats: números do painel admin (posts, catálogo, relatos e uso da ferramenta "Monte seu aquário")
+    ├── aquarismo/assembly/ # ferramenta "Monte seu aquário": POST v1/aquarismo/assembly/review (revisão do projeto), /pdf (ficha técnica via Gotenberg, limite por IP) e /events (métricas de uso STARTED/COMPLETED, sem dados pessoais, limite por IP; o PDF é contado pelo servidor); motor puro em assembly.rule.ts, textos em assembly.messages.ts, PDF em pdf/
     ├── features/           # interruptores de funcionalidades: GET v1/features (público), PUT v1/features/:key (editor); chaves em features.constants.ts
     └── health/
 prisma/schema/*.prisma      # base, blog, author, category, post, comment, aquarismo-* (prismaSchemaFolder)

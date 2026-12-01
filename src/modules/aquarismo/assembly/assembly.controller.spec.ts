@@ -2,7 +2,8 @@ import { INestApplication, ServiceUnavailableException, ValidationPipe } from '@
 import { Test } from '@nestjs/testing';
 import * as request from 'supertest';
 import { AssemblyController } from './assembly.controller';
-import { AssemblyRateLimiter, clientIp } from './assembly-rate-limiter';
+import { AssemblyEventsService } from './assembly-events.service';
+import { AssemblyEventRateLimiter, AssemblyRateLimiter, clientIp } from './assembly-rate-limiter';
 import { AssemblyService } from './assembly.service';
 
 describe('AssemblyRateLimiter', () => {
@@ -25,14 +26,16 @@ describe('AssemblyController (HTTP)', () => {
   let app: INestApplication;
   const review = jest.fn().mockResolvedValue({ status: 'OK' });
   const pdf = jest.fn();
+  const record = jest.fn().mockResolvedValue(undefined);
   const body = { species: [{ slug: 'paracheirodon-innesi', count: 10 }], volumeL: 100, planted: true };
 
   beforeEach(async () => {
     review.mockClear();
+    record.mockClear();
     pdf.mockReset().mockResolvedValue({ buffer: Buffer.from('%PDF-1.7 fake'), filename: 'ficha.pdf' });
     const moduleRef = await Test.createTestingModule({
       controllers: [AssemblyController],
-      providers: [{ provide: AssemblyService, useValue: { review, pdf } }, AssemblyRateLimiter],
+      providers: [{ provide: AssemblyService, useValue: { review, pdf } }, { provide: AssemblyEventsService, useValue: { record } }, AssemblyRateLimiter, AssemblyEventRateLimiter],
     }).compile();
     app = moduleRef.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
@@ -70,6 +73,24 @@ describe('AssemblyController (HTTP)', () => {
     for (let i = 0; i < AssemblyRateLimiter.MAX_PER_WINDOW; i++) await request(app.getHttpServer()).post('/v1/aquarismo/assembly/pdf').send(body).expect(200);
     await request(app.getHttpServer()).post('/v1/aquarismo/assembly/pdf').send(body).expect(429);
     expect(pdf).toHaveBeenCalledTimes(AssemblyRateLimiter.MAX_PER_WINDOW);
+  });
+
+  it('records STARTED and COMPLETED events with 204, and never trusts the browser for PDF events', async () => {
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'STARTED' }).expect(204);
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'COMPLETED', biomeSlug: 'amazonia', speciesSlugs: ['danio-rerio'] }).expect(204);
+    expect(record).toHaveBeenNthCalledWith(1, 'STARTED', { biomeSlug: undefined, speciesSlugs: undefined });
+    expect(record).toHaveBeenNthCalledWith(2, 'COMPLETED', { biomeSlug: 'amazonia', speciesSlugs: ['danio-rerio'] });
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'PDF' }).expect(400);
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'STARTED', biomeSlug: 'Not A Slug' }).expect(400);
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'STARTED', speciesSlugs: Array(13).fill('a') }).expect(400);
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'STARTED', ip: '1.2.3.4' }).expect(400);
+    expect(record).toHaveBeenCalledTimes(2);
+  });
+
+  it('limits events per IP with a 429', async () => {
+    for (let i = 0; i < AssemblyEventRateLimiter.MAX_PER_WINDOW; i++) await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'STARTED' }).expect(204);
+    await request(app.getHttpServer()).post('/v1/aquarismo/assembly/events').send({ type: 'STARTED' }).expect(429);
+    expect(record).toHaveBeenCalledTimes(AssemblyEventRateLimiter.MAX_PER_WINDOW);
   });
 
   it('answers 503 when the PDF service is down, and the review keeps working', async () => {

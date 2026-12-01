@@ -16,7 +16,8 @@ export class DashboardController {
     summary: 'Admin dashboard numbers',
     description:
       'Posts by category (published/drafts) and most read; species by publication, family and biome, ' +
-      'and species without review for months; reports by status, pending and latest.',
+      'and species without review for months; "Build your aquarium" usage (started, completed, PDFs, top biomes and species); ' +
+      'reports by status, pending and latest.',
   })
   @ApiResponse({ status: 200, description: 'Dashboard stats' })
   stats() {

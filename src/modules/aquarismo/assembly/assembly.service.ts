@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { AquarismoTechLevel, AquarismoWaterType } from '@prisma/client';
+import { AquarismoAssemblyEventType, AquarismoTechLevel, AquarismoWaterType } from '@prisma/client';
 import { BiomesService } from '../biomes/biomes.service';
 import { CompatibilityService } from '../compatibility/compatibility.service';
 import { EquipmentService } from '../equipment/equipment.service';
@@ -8,6 +8,7 @@ import { EquipmentQueryDto } from '../equipment/dto/equipment.dto';
 import { SpeciesService } from '../species/species.service';
 import { toSpeciesView } from '../species/species.mapper';
 import { AssemblyInputDto } from './dto/assembly.dto';
+import { AssemblyEventsService } from './assembly-events.service';
 import { GotenbergClient } from './pdf/gotenberg.client';
 import { renderAssemblyPdf } from './pdf/assembly-pdf.template';
 import { AssemblyEquipment, AssemblySpecies, buildReview, resolveVolume } from './assembly.rule';
@@ -23,6 +24,7 @@ export class AssemblyService {
     private readonly equipment: EquipmentService,
     private readonly biomes: BiomesService,
     private readonly gotenberg: GotenbergClient,
+    private readonly events: AssemblyEventsService,
   ) {}
 
   /**
@@ -66,6 +68,8 @@ export class AssemblyService {
     const docId = `BF-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${randomBytes(2).toString('hex').toUpperCase()}`;
     const { html, footer } = renderAssemblyPdf(review, { origin: SITE_ORIGIN, now, docId });
     const buffer = await this.gotenberg.htmlToPdf(html, footer);
+    // Só conta o PDF que de fato saiu (e nunca no navegador, para o número não ser inflado de fora).
+    await this.events.record(AquarismoAssemblyEventType.PDF, { biomeSlug: dto.biomeSlug, speciesSlugs: dto.species.map((i) => i.slug) });
     return { buffer, filename: locale === 'pt-BR' ? `ficha-tecnica-aquario-${docId}.pdf` : `aquarium-datasheet-${docId}.pdf` };
   }
 
