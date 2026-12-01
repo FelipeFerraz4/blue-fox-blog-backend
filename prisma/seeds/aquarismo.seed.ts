@@ -350,6 +350,7 @@ const EQUIPMENT = [
     sizingUnit: AquarismoSizingUnit.WATTS_PER_LITER,
     sizingMin: 0.5,
     sizingMax: 1,
+    guideSlug: 'aquarium-heater-guide',
     translations: [
       {
         locale: 'pt-BR',
@@ -370,16 +371,22 @@ const EQUIPMENT = [
     slug: 'iluminacao',
     type: AquarismoEquipmentType.LIGHTING,
     waterTypes: [AquarismoWaterType.FRESH],
+    sizingUnit: AquarismoSizingUnit.WATTS_PER_LITER,
+    sizingMin: 0.25,
+    sizingMax: 0.5,
+    guideSlug: 'aquarium-lighting-guide',
     translations: [
       {
         locale: 'pt-BR',
         name: 'Iluminação',
         description: 'Luminária de LED para as plantas e para ver os peixes. Em aquário low tech, 6 a 8 horas por dia.',
+        sizingNote: 'Referência para LED em aquário low tech: 0,25 a 0,5 W por litro. A potência real varia com o modelo, a altura do aquário e as plantas; confira o fluxo luminoso do fabricante.',
       },
       {
         locale: 'en',
         name: 'Lighting',
         description: 'An LED light for the plants and to see the fish. In a low-tech tank, 6 to 8 hours a day.',
+        sizingNote: 'Rule of thumb for LED in a low-tech tank: 0.25 to 0.5 W per litre. Real output varies with the model, tank height and plants; check the manufacturer’s luminous flux.',
       },
     ],
   },
@@ -388,6 +395,7 @@ const EQUIPMENT = [
     slug: 'kit-de-testes',
     type: AquarismoEquipmentType.TEST_KIT,
     waterTypes: [AquarismoWaterType.FRESH],
+    guideSlug: 'water-test-kits-conditioners-guide',
     translations: [
       {
         locale: 'pt-BR',
@@ -398,6 +406,97 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Test kit',
         description: 'Ammonia, nitrite, nitrate and pH tests to follow cycling and water quality.',
+      },
+    ],
+  },
+  {
+    id: 'ae000005-28ab-4add-aaaa-112233445566',
+    slug: 'bomba-de-circulacao',
+    type: AquarismoEquipmentType.PUMP,
+    waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
+    sizingUnit: AquarismoSizingUnit.TURNOVER_PER_HOUR,
+    sizingMin: 5,
+    sizingMax: 10,
+    guideSlug: 'aquarium-pumps-aeration-guide',
+    translations: [
+      {
+        locale: 'pt-BR',
+        name: 'Bomba de circulação e aeração',
+        description: 'Bomba de circulação (powerhead) e pedra porosa com compressor: espalham a água e o oxigênio por todo o aquário.',
+        sizingNote: 'A circulação total (filtro + bombas) fica entre 5 e 10 vezes o volume por hora. Só acrescente uma bomba se o filtro sozinho não chegar a isso ou deixar cantos parados.',
+      },
+      {
+        locale: 'en',
+        name: 'Circulation pump and aeration',
+        description: 'A circulation pump (powerhead) and an air stone with a compressor: they spread water and oxygen through the whole tank.',
+        sizingNote: 'Total circulation (filter plus pumps) is 5 to 10 times the tank volume per hour. Only add a pump if the filter alone falls short or leaves dead spots.',
+      },
+    ],
+  },
+  {
+    id: 'ae000006-28ab-4add-aaaa-112233445566',
+    slug: 'co2-e-fertilizacao',
+    type: AquarismoEquipmentType.CO2,
+    waterTypes: [AquarismoWaterType.FRESH],
+    techLevel: AquarismoTechLevel.HIGH,
+    guideSlug: 'aquarium-co2-fertilization-guide',
+    translations: [
+      {
+        locale: 'pt-BR',
+        name: 'CO₂ e fertilização',
+        description: 'Cilindro, regulador e difusor de CO₂, com fertilizantes líquidos: a base do aquário plantado high tech.',
+        sizingNote: 'Não se dimensiona só pelo volume: o ajuste vem do teste com o drop checker (verde-limão no fim do fotoperíodo) e da resposta dos peixes. Aquário low tech não precisa de CO₂.',
+      },
+      {
+        locale: 'en',
+        name: 'CO₂ and fertilisation',
+        description: 'A CO₂ cylinder, regulator and diffuser, with liquid fertilisers: the basis of a high-tech planted tank.',
+        sizingNote: 'It is not sized by volume alone: the setting comes from the drop checker (lime green at the end of the photoperiod) and from how the fish respond. A low-tech tank does not need CO₂.',
+      },
+    ],
+  },
+  {
+    id: 'ae000007-28ab-4add-aaaa-112233445566',
+    slug: 'substrato-e-hardscape',
+    type: AquarismoEquipmentType.SUBSTRATE,
+    waterTypes: [AquarismoWaterType.FRESH],
+    guideSlug: 'aquarium-substrate-hardscape-guide',
+    translations: [
+      {
+        locale: 'pt-BR',
+        name: 'Substrato e hardscape',
+        description: 'Areia, cascalho ou substrato fértil, mais troncos e rochas que dão forma e abrigo ao aquário.',
+        sizingNote: 'Camada de 3 a 5 cm (mais fina na frente, mais alta atrás). A quantidade depende da área do fundo, não do volume: comprimento × largura × altura da camada.',
+      },
+      {
+        locale: 'en',
+        name: 'Substrate and hardscape',
+        description: 'Sand, gravel or nutrient-rich substrate, plus driftwood and rocks that shape the tank and give shelter.',
+        sizingNote: 'A layer of 3 to 5 cm (thinner at the front, higher at the back). The amount depends on the floor area, not the volume: length × width × layer height.',
+      },
+    ],
+  },
+  {
+    id: 'ae000008-28ab-4add-aaaa-112233445566',
+    slug: 'movel-de-suporte',
+    type: AquarismoEquipmentType.OTHER,
+    waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
+    sizingUnit: AquarismoSizingUnit.KG_PER_LITER,
+    sizingMin: 1.3,
+    sizingMax: 1.5,
+    guideSlug: 'aquarium-stand-location-guide',
+    translations: [
+      {
+        locale: 'pt-BR',
+        name: 'Móvel de suporte e local do aquário',
+        description: 'Móvel, nivelado e firme, que sustenta o aquário cheio. O local define luz, ruído, tomadas e segurança do piso.',
+        sizingNote: 'Peso total do aquário montado (água, vidro, substrato e decoração): de 1,3 a 1,5 kg por litro. O móvel e o piso precisam suportar esse valor com folga.',
+      },
+      {
+        locale: 'en',
+        name: 'Stand and tank location',
+        description: 'A firm, level stand that holds the full tank. The location decides light, noise, sockets and floor safety.',
+        sizingNote: 'Total weight of the set-up tank (water, glass, substrate and decoration): 1.3 to 1.5 kg per litre. The stand and the floor must carry that with room to spare.',
       },
     ],
   },

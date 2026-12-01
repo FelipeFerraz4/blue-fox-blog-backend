@@ -110,6 +110,38 @@ const POSTS_EN: Record<string, { title: string; description: string }> = {
     title: 'Cichlids: Angelfish, Rams and African Cichlids',
     description: 'Meet the cichlids: angelfish, rams and African cichlids. Behaviour, territory, tank size and what to keep them with.',
   },
+  '9f00001b-28ab-4add-bbbb-112233445566': {
+    title: 'Aquarium Heaters: Power, Thermostat and Safety',
+    description: 'How to choose and place an aquarium heater: watts per litre, thermostat, one or two heaters and safety care.',
+  },
+  '9f00001c-28ab-4add-bbbb-112233445566': {
+    title: 'Aquarium Lighting: LED, Photoperiod and Plants',
+    description: 'How to choose aquarium lighting: LED, watts per litre, colour temperature, photoperiod and how to avoid algae in planted or decorative tanks.',
+  },
+  '9f00001d-28ab-4add-bbbb-112233445566': {
+    title: 'Substrate and Hardscape: Sand, Gravel, Driftwood and Rocks',
+    description: 'How to choose aquarium substrate and hardscape: sand, gravel or nutrient-rich, how much to use, safe driftwood and rocks and their effect on the water.',
+  },
+  '9f00001e-28ab-4add-bbbb-112233445566': {
+    title: 'CO₂ and Fertilisation in a Planted Tank: When It Is Worth It',
+    description: 'Understand CO₂ and fertilisation in a planted tank: when it is worth it (high tech), how to balance light, CO₂ and nutrients and the risks to fish.',
+  },
+  '9f00001f-28ab-4add-bbbb-112233445566': {
+    title: 'Pumps, Aeration and Circulation: How to Move the Water',
+    description: 'Understand circulation, pumps and aeration in the aquarium: total flow, dead spots, when to add a pump and how to match flow to the fish.',
+  },
+  '9f000020-28ab-4add-bbbb-112233445566': {
+    title: 'Water Tests and Conditioners: What to Measure and When',
+    description: 'Which water tests to use in the aquarium (ammonia, nitrite, nitrate, pH, GH), how often to measure, what each conditioner does and how to read the results.',
+  },
+  '9f000021-28ab-4add-bbbb-112233445566': {
+    title: 'Aquarium Stand and Location: Weight, Level and Safety',
+    description: 'How much a set-up aquarium weighs, how to choose a stand and the best place in the house: levelling, sun, sockets and floor safety.',
+  },
+  '9f000022-28ab-4add-bbbb-112233445566': {
+    title: 'Aquarium Shopping List by Size: the Complete Kit',
+    description: 'What to buy to set up a 40, 100 or 200 litre aquarium: filter, heater, light, substrate, tests and weight, with the sizing rules.',
+  },
 };
 
 const CATEGORIES_EN: Record<string, { name: string; description: string }> = {

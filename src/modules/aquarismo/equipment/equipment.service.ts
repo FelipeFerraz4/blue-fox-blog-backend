@@ -10,7 +10,8 @@ type EquipmentWithTranslations = Prisma.AquarismoEquipmentGetPayload<{ include: 
 
 /**
  * Faixa recomendada para um volume, a partir da regra de dimensionamento
- * (ex.: aquecedor 0,5–1 W/L em 100 L → 50–100 W; filtro 5–10×/h em 100 L → 500–1000 L/h).
+ * (ex.: aquecedor 0,5–1 W/L em 100 L → 50–100 W; filtro 5–10×/h em 100 L → 500–1000 L/h;
+ * móvel 1,3–1,5 kg/L em 100 L → 130–150 kg).
  */
 export function recommendedFor(
   e: { sizingUnit: AquarismoSizingUnit; sizingMin: number | null; sizingMax: number | null },
@@ -18,7 +19,7 @@ export function recommendedFor(
 ) {
   if (e.sizingUnit === AquarismoSizingUnit.NONE || e.sizingMin == null) return null;
   const max = e.sizingMax ?? e.sizingMin;
-  const unit = e.sizingUnit === AquarismoSizingUnit.WATTS_PER_LITER ? 'W' : 'L/h';
+  const unit = e.sizingUnit === AquarismoSizingUnit.WATTS_PER_LITER ? 'W' : e.sizingUnit === AquarismoSizingUnit.KG_PER_LITER ? 'kg' : 'L/h';
   return { volumeL, min: Math.round(e.sizingMin * volumeL), max: Math.round(max * volumeL), unit };
 }
 

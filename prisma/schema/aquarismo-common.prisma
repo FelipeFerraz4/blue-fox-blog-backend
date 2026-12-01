@@ -80,6 +80,8 @@ enum AquarismoEquipmentType {
 enum AquarismoSizingUnit {
   WATTS_PER_LITER
   TURNOVER_PER_HOUR
+  /// Peso total do aquário montado (água + vidro + substrato) por litro, para dimensionar o móvel de suporte.
+  KG_PER_LITER
   NONE
 }
 
