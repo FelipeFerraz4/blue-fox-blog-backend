@@ -18,7 +18,7 @@ describe('FeaturesService', () => {
 
   it('reports every known feature as off when nothing was ever set', async () => {
     prisma.featureFlag.findMany.mockResolvedValue([]);
-    await expect(service.findAll()).resolves.toEqual({ catalog: false });
+    await expect(service.findAll()).resolves.toEqual({ catalog: false, builder: false });
   });
 
   it('reads the stored value and ignores keys it does not know', async () => {
@@ -26,7 +26,7 @@ describe('FeaturesService', () => {
       { key: 'catalog', enabled: true },
       { key: 'old-thing', enabled: true },
     ]);
-    await expect(service.findAll()).resolves.toEqual({ catalog: true });
+    await expect(service.findAll()).resolves.toEqual({ catalog: true, builder: false });
   });
 
   it('upserts per blog and key, recording who changed it', async () => {
@@ -37,7 +37,7 @@ describe('FeaturesService', () => {
       update: { enabled: true, updatedBy: 'user-1' },
       create: { blogId: 'blog-1', key: 'catalog', enabled: true, updatedBy: 'user-1' },
     });
-    expect(result).toEqual({ catalog: true });
+    expect(result).toEqual({ catalog: true, builder: false });
   });
 
   it('rejects an unknown feature without touching the database', async () => {
