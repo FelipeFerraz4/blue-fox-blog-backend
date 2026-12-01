@@ -1,0 +1,66 @@
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { AquarismoTechLevel, AquarismoWaterType } from '@prisma/client';
+import { BiomesService } from '../biomes/biomes.service';
+import { CompatibilityService } from '../compatibility/compatibility.service';
+import { EquipmentService } from '../equipment/equipment.service';
+import { EquipmentQueryDto } from '../equipment/dto/equipment.dto';
+import { SpeciesService } from '../species/species.service';
+import { toSpeciesView } from '../species/species.mapper';
+import { AssemblyInputDto } from './dto/assembly.dto';
+import { AssemblyEquipment, AssemblySpecies, buildReview, resolveVolume } from './assembly.rule';
+
+@Injectable()
+export class AssemblyService {
+  constructor(
+    private readonly species: SpeciesService,
+    private readonly compatibility: CompatibilityService,
+    private readonly equipment: EquipmentService,
+    private readonly biomes: BiomesService,
+  ) {}
+
+  /**
+   * Revisão de um projeto: carrega as espécies (só publicadas para o público; editores veem as demais, para a
+   * prévia), roda a compatibilidade por pares, dimensiona os equipamentos pelo volume e monta alertas, lista de
+   * compras e cronograma (`buildReview`).
+   */
+  async review(dto: AssemblyInputDto, locale: string, canSeeUnpublished = false) {
+    const items = this.merge(dto.species);
+    const slugs = [...new Set(items.map((i) => i.slug))];
+    const list = await this.species.findManyBySlugs(slugs, canSeeUnpublished);
+    const species = list.map((s) => toSpeciesView(s, locale, canSeeUnpublished)) as unknown as AssemblySpecies[];
+    const input = { ...dto, species: items };
+
+    // Compatibilidade: uma entrada por espécie/sexo, repetida quando há mais de um indivíduo (a regra olha o par
+    // do indivíduo consigo mesmo, ex.: machos de Betta); mais de 2 não muda nada.
+    const entries = items.flatMap((i) => Array<string>(Math.min(i.count, 2)).fill(i.sex ? `${i.slug}:${i.sex}` : i.slug));
+    const compat = entries.length >= 2 ? await this.compatibility.check(entries, locale, canSeeUnpublished) : null;
+
+    const volume = resolveVolume(input, species);
+    const query = { volume, waterType: AquarismoWaterType.FRESH, techLevel: AquarismoTechLevel.LOW } as EquipmentQueryDto;
+    const equipment = (await this.equipment.findAll(query, locale, canSeeUnpublished)) as unknown as AssemblyEquipment[];
+    const biome = dto.biomeSlug ? await this.biomes.findBySlug(dto.biomeSlug, locale, canSeeUnpublished) : null;
+
+    return buildReview({
+      locale,
+      input,
+      species,
+      compat,
+      equipment,
+      biome: biome ? { slug: biome.slug, name: biome.name } : null,
+    });
+  }
+
+  /** Junta entradas repetidas (mesma espécie e sexo) somando as quantidades. */
+  private merge(entries: AssemblyInputDto['species']) {
+    const map = new Map<string, { slug: string; count: number; sex?: 'male' | 'female' }>();
+    for (const e of entries) {
+      const key = `${e.slug}:${e.sex ?? ''}`;
+      const found = map.get(key);
+      if (found) found.count += e.count;
+      else map.set(key, { slug: e.slug, count: e.count, sex: e.sex });
+    }
+    const merged = [...map.values()];
+    if (merged.some((m) => m.count > 200)) throw new BadRequestException('count must not exceed 200 per species');
+    return merged;
+  }
+}

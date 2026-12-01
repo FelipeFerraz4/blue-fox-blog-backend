@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { AssemblyController } from './assembly/assembly.controller';
+import { AssemblyService } from './assembly/assembly.service';
 import { BiomesController } from './biomes/biomes.controller';
 import { BiomesService } from './biomes/biomes.service';
 import { CompatibilityController } from './compatibility/compatibility.controller';
@@ -16,7 +18,7 @@ import { SpeciesService } from './species/species.service';
  * artigos é só por slug (ex.: `guideSlug` dos equipamentos). Rotas em `v1/aquarismo/*`.
  */
 @Module({
-  controllers: [SpeciesController, FamiliesController, BiomesController, EquipmentController, CompatibilityController],
-  providers: [SpeciesService, FamiliesService, BiomesService, EquipmentService, CompatibilityService],
+  controllers: [SpeciesController, FamiliesController, BiomesController, EquipmentController, CompatibilityController, AssemblyController],
+  providers: [SpeciesService, FamiliesService, BiomesService, EquipmentService, CompatibilityService, AssemblyService],
 })
 export class AquarismoModule {}
