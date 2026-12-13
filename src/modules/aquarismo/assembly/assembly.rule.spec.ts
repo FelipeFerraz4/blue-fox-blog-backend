@@ -64,12 +64,12 @@ describe('usableVolumeFromDimensions / resolveVolume', () => {
 
 describe('buildReview', () => {
   it('approves a calm, well-sized community tank', () => {
-    const r = review({ species: [{ slug: 'neon', count: 10 }, { slug: 'cory', count: 6 }], volumeL: 100, planted: true }, [neon, cory]);
+    const r = review({ species: [{ slug: 'neon', count: 10 }, { slug: 'cory', count: 6 }], volumeL: 120, planted: true }, [neon, cory]);
     expect(r.status).toBe('OK');
     expect(r.alerts).toEqual([]);
-    expect(r.stocking).toEqual({ totalFish: 16, totalAdultCm: 82, cmPerLiter: 0.8, level: 'OK' });
+    expect(r.stocking).toEqual({ totalFish: 16, totalAdultCm: 82, cmPerLiter: 0.7, level: 'OK' });
     expect(r.parameters).toMatchObject({ ok: true, temperatureC: { min: 22, max: 26 }, ph: { min: 6, max: 7 }, suggestedTemperatureC: 24 });
-    expect(r.tank.weightKg).toEqual({ min: 130, max: 150 });
+    expect(r.tank.weightKg).toEqual({ min: 156, max: 180 });
   });
 
   it('flags a tank smaller than the most demanding species, naming it', () => {
@@ -91,14 +91,17 @@ describe('buildReview', () => {
     expect(r.status).toBe('ATTENTION');
   });
 
-  it('warns about overstocking at 1 cm per litre and treats 1.5 as a problem', () => {
-    const attention = review({ species: [{ slug: 'neon', count: 16 }], volumeL: 60 }, [neon]); // 64 cm / 60 L
+  it('warns about overstocking above 0.7 cm per litre (the classic inch-per-gallon rule) and treats 1 as a problem', () => {
+    const ok = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 60 }, [neon]); // 40 cm / 60 L = 0.7
+    expect(ok.stocking.level).toBe('OK');
+    const attention = review({ species: [{ slug: 'neon', count: 14 }], volumeL: 60 }, [neon]); // 56 cm / 60 L = 0.93
     expect(attention.stocking.level).toBe('ATTENTION');
     expect(codes(attention)).toContain('OVERSTOCKED');
-    const high = review({ species: [{ slug: 'neon', count: 30 }], volumeL: 60 }, [neon]); // 120 cm / 60 L = 2
+    const high = review({ species: [{ slug: 'neon', count: 20 }], volumeL: 60 }, [neon]); // 80 cm / 60 L = 1.33
     expect(high.stocking.level).toBe('HIGH');
     expect(codes(high)).toContain('OVERSTOCKED_HIGH');
-    expect(ASSEMBLY_THRESHOLDS.cmPerLiterHigh).toBe(1.5);
+    expect(ASSEMBLY_THRESHOLDS.cmPerLiterAttention).toBe(0.7);
+    expect(ASSEMBLY_THRESHOLDS.cmPerLiterHigh).toBe(1);
   });
 
   it('reports no common parameters when the ranges do not overlap', () => {

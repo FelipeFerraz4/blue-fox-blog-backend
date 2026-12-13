@@ -9,9 +9,14 @@ import { hasArticleTitle, text } from './assembly.messages';
 
 /** Limiares do motor (ajuste aqui, num lugar só). Valores de referência, a conferir pelo aquarista. */
 export const ASSEMBLY_THRESHOLDS = {
-  /** Centímetros de peixe adulto por litro: acima disso, atenção; acima do alto, problema. */
-  cmPerLiterAttention: 1,
-  cmPerLiterHigh: 1.5,
+  /**
+   * Centímetros de peixe adulto por litro: acima do primeiro valor, atenção; acima do segundo, problema.
+   * 0,7 equivale à regra clássica de 1 polegada por galão (≈ 0,67 cm/L); 1 cm/L já é mais permissivo que ela, e
+   * guias de estoque sugerem 0,3 a 0,5 cm/L para peixes de comunidade e menos para peixes de corpo largo. É uma
+   * referência grosseira (carga de dejetos depende da massa e da filtragem), por isso o motor só avisa.
+   */
+  cmPerLiterAttention: 0.7,
+  cmPerLiterHigh: 1,
   /** Peso do aquário montado por litro (água, vidro, substrato e decoração), em kg. */
   weightKgPerLiter: [1.3, 1.5],
   /** Volume útil como fração do volume bruto das medidas (nível da água abaixo da borda). */

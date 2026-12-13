@@ -241,7 +241,7 @@ const CORE_SPECIES = [
       {
         locale: 'pt-BR',
         commonName: 'Coridora-bronze',
-        otherNames: ['Corydoras aeneus', 'Coridora'],
+        otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Coridora'],
         region: 'Ampla distribuição na América do Sul, incluindo a bacia amazônica',
         description:
           'Bagrinho de fundo, pacífico e sociável, que passa o dia revirando o substrato atrás de comida. Precisa de grupo (6 ou mais) e de fundo de areia fina, que não machuca os barbilhões.',
@@ -250,7 +250,7 @@ const CORE_SPECIES = [
       {
         locale: 'en',
         commonName: 'Bronze corydoras',
-        otherNames: ['Corydoras aeneus', 'Cory'],
+        otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Cory'],
         region: 'Widespread in South America, including the Amazon basin',
         description:
           'A peaceful, social bottom-dwelling catfish that spends the day sifting the substrate for food. It needs a group (6 or more) and fine sand, which does not hurt its barbels.',
@@ -380,13 +380,13 @@ const EQUIPMENT = [
         locale: 'pt-BR',
         name: 'Iluminação',
         description: 'Luminária de LED para as plantas e para ver os peixes. Em aquário low tech, 6 a 8 horas por dia.',
-        sizingNote: 'Referência para LED em aquário low tech: 0,25 a 0,5 W por litro. A potência real varia com o modelo, a altura do aquário e as plantas; confira o fluxo luminoso do fabricante.',
+        sizingNote: 'Referência para LED em aquário low tech: 0,25 a 0,5 W por litro. A potência real varia com o modelo, a altura do aquário e as plantas; confira o fluxo luminoso do fabricante (cerca de 20 a 40 lúmens por litro para plantas de luz baixa a média).',
       },
       {
         locale: 'en',
         name: 'Lighting',
         description: 'An LED light for the plants and to see the fish. In a low-tech tank, 6 to 8 hours a day.',
-        sizingNote: 'Rule of thumb for LED in a low-tech tank: 0.25 to 0.5 W per litre. Real output varies with the model, tank height and plants; check the manufacturer’s luminous flux.',
+        sizingNote: 'Rule of thumb for LED in a low-tech tank: 0.25 to 0.5 W per litre. Real output varies with the model, tank height and plants; check the manufacturer’s luminous flux (roughly 20 to 40 lumens per litre for low to medium light plants).',
       },
     ],
   },
