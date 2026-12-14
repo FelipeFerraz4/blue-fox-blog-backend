@@ -216,6 +216,7 @@ const CORE_SPECIES = [
     id: 'a5000002-28ab-4add-aaaa-112233445566',
     slug: 'corydoras-aeneus',
     scientificName: 'Corydoras aeneus',
+    imageUrl: 'assets/images/fish/corydoras-aeneus.webp',
     familyId: CORE_FAMILIES[1].id,
     biomeIds: [BIOMES[0].id],
     waterType: AquarismoWaterType.FRESH,
