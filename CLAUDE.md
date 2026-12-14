@@ -3,7 +3,7 @@
 API REST multi-tenant que serve os blogs do ecossistema (hoje o principal consumidor é o **blue-fox-aquarismo**). Substitui um backend legado em Spring Boot, por isso alguns comentários citam classes Java.
 
 - **Stack**: NestJS 10, Prisma 5 (Postgres 16), Passport JWT + `jwks-rsa` (Keycloak), Swagger, Terminus, Winston com rotação diária.
-- **Porta**: 8081 · prefixo global `/api` · Swagger em `/api/docs` (desligado em prod via `SWAGGER_ENABLED=false`) · health em `/api/health`.
+- **Porta**: 8081 (em dev, 8082 pelo `.env.dev`: a 8081 local é do Keycloak) · prefixo global `/api` · Swagger em `/api/docs` (desligado em prod via `SWAGGER_ENABLED=false`) · health em `/api/health`.
 - **Produção**: `https://blog-api.bluefoxglobalgroup.com` · containers `blue-fox-blog-back-api` / `blue-fox-blog-back-db`.
 
 ## Estrutura
@@ -64,7 +64,7 @@ logs/YYYY-MM-DD/            # app.log, error.log, actions.log (gerado em runtime
 ## Comandos
 
 ```bash
-npm run start:dev                 # watch, porta 8081
+npm run start:dev                 # watch, porta do PORT (dev: 8082)
 npm run prisma:generate           # gera o client
 npx prisma migrate dev --name x   # nova migration (dev)
 npm run prisma:migrate            # migrate deploy (prod)

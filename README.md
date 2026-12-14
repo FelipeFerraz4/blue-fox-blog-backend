@@ -64,9 +64,9 @@ npm run prisma:seed
 # Start in watch mode
 npm run start:dev
 ```
-API endpoints: `http://localhost:8081/api`  
-Swagger OpenAPI: `http://localhost:8081/api/docs`  
-Health Probes: `http://localhost:8081/api/health`
+API endpoints: `http://localhost:8082/api`  
+Swagger OpenAPI: `http://localhost:8082/api/docs`  
+Health Probes: `http://localhost:8082/api/health`
 
 ### Automated Tests:
 ```bash
