@@ -415,7 +415,7 @@ export const POSTS_SEED = [
     categoryId: 'c4444444-28ab-4add-aaaa-112233445566',
     title: 'Ciclídeos: Acarás, Ramirezi e Ciclídeos Africanos',
     description: 'Conheça os ciclídeos: acará-bandeira, ramirezi e ciclídeos africanos. Comportamento, território, tamanho do aquário e com quem combinar.',
-    imageUrl: 'assets/images/aquariums/african-lakes-biome.webp',
+    imageUrl: 'assets/images/fish/cichlids-aquarium-guide.webp',
     slug: 'cichlids-aquarium-guide',
     readingTime: '5 min',
     published: false,
