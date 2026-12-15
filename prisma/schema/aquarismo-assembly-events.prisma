@@ -1,0 +1,24 @@
+// Métricas da ferramenta "Monte seu aquário" (painel admin). Sem dados pessoais: não guarda IP, usuário nem
+// identificador de sessão, só o tipo do evento, o bioma e as espécies do projeto.
+
+enum AquarismoAssemblyEventType {
+  /// O leitor escolheu por onde começar (uma vez por projeto, enviado pelo assistente).
+  STARTED
+  /// O projeto chegou à revisão (uma vez por projeto, enviado pelo assistente).
+  COMPLETED
+  /// Um PDF foi gerado (registrado pelo servidor, nunca pelo navegador).
+  PDF
+}
+
+model AquarismoAssemblyEvent {
+  id           String                     @id @default(uuid()) @db.Uuid
+  blogId       String                     @map("blog_id") @db.Uuid
+  type         AquarismoAssemblyEventType
+  /// Slug do bioma do projeto, quando o leitor começou por um bioma.
+  biomeSlug    String?                    @map("biome_slug") @db.VarChar(120)
+  speciesSlugs String[]                   @map("species_slugs")
+  createdAt    DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([blogId, type, createdAt])
+  @@map("aquarismo_assembly_events")
+}

@@ -3,7 +3,7 @@
 API REST multi-tenant que serve os blogs do ecossistema (hoje o principal consumidor é o **blue-fox-aquarismo**). Substitui um backend legado em Spring Boot, por isso alguns comentários citam classes Java.
 
 - **Stack**: NestJS 10, Prisma 5 (Postgres 16), Passport JWT + `jwks-rsa` (Keycloak), Swagger, Terminus, Winston com rotação diária.
-- **Porta**: 8081 · prefixo global `/api` · Swagger em `/api/docs` (desligado em prod via `SWAGGER_ENABLED=false`) · health em `/api/health`.
+- **Porta**: 8081 (em dev, 8082 pelo `.env.dev`: a 8081 local é do Keycloak) · prefixo global `/api` · Swagger em `/api/docs` (desligado em prod via `SWAGGER_ENABLED=false`) · health em `/api/health`.
 - **Produção**: `https://blog-api.bluefoxglobalgroup.com` · containers `blue-fox-blog-back-api` / `blue-fox-blog-back-db`.
 
 ## Estrutura
@@ -19,9 +19,14 @@ src/
     ├── auth/               # jwt.strategy, jwt-auth.guard, roles.guard, @Public, @Roles, @CurrentUser
     ├── tenant/             # TenantContext (AsyncLocalStorage) + TenantMiddleware
     ├── blogs/ authors/ categories/ posts/ comments/   # domínio (controller, service, module, dto/)
+    ├── aquarismo/          # catálogo do Aquarismo: species/ families/ biomes/ equipment/ compatibility/ + common/
+    ├── reports/            # relatos de erro dos leitores (POST público com limite por IP; fila para editores)
+    ├── dashboard/          # GET v1/dashboard/stats: números do painel admin (posts, catálogo, relatos e uso da ferramenta "Monte seu aquário")
+    ├── aquarismo/assembly/ # ferramenta "Monte seu aquário": POST v1/aquarismo/assembly/review (revisão do projeto), /pdf (ficha técnica via Gotenberg, limite por IP) e /events (métricas de uso STARTED/COMPLETED, sem dados pessoais, limite por IP; o PDF é contado pelo servidor); motor puro em assembly.rule.ts, textos em assembly.messages.ts, PDF em pdf/
+    ├── features/           # interruptores de funcionalidades: GET v1/features (público), PUT v1/features/:key (editor); chaves em features.constants.ts
     └── health/
-prisma/schema/*.prisma      # base, blog, author, category, post, comment (prismaSchemaFolder)
-prisma/seeds/*.ts + seed.ts # seeds de blogs, autores, categorias e posts
+prisma/schema/*.prisma      # base, blog, author, category, post, comment, aquarismo-* (prismaSchemaFolder)
+prisma/seeds/*.ts + seed.ts # seeds de blogs, autores, categorias, posts e catálogo do Aquarismo (aquarismo.seed.ts + aquarismo-fish.data.ts: 20 espécies, 8 famílias; tudo REVIEWED)
 logs/YYYY-MM-DD/            # app.log, error.log, actions.log (gerado em runtime)
 ```
 
@@ -39,6 +44,16 @@ logs/YYYY-MM-DD/            # app.log, error.log, actions.log (gerado em runtime
 10. **Publicar um post**: `PUT /api/v1/posts/:id` com `{"published": true}` (papel de editor/admin); isso preenche `publishedAt`. O seed usa `update: {}`, então **nunca** altera posts já existentes no banco.
 11. **Rotas fixas antes de `:id`** no mesmo controller (`all`, `status/:status`...), senão o `ParseUUIDPipe` as captura e responde 400. Há testes HTTP em `posts.controller.spec.ts` cobrindo isso.
 
+12. **Domínio Aquarismo (`modules/aquarismo/`, rotas `v1/aquarismo/*`)**: isolado para poder virar microserviço. Tabelas `aquarismo_*`, arquivos `prisma/schema/aquarismo-*.prisma`; os modelos têm `blogId` (filtrado em toda query, regra 1) mas **sem FK** para `Blog`/`Post`. Não importe `posts`/`comments` aqui; ligação com artigos só por slug (`guideSlug`).
+    - **Traduções**: textos ficam em tabelas `*Translation` (uma linha por `locale`). Idiomas ativos em `common/locale.ts` (`SUPPORTED_LOCALES`, padrão `pt-BR`). A resposta usa `?lang=` ou `Accept-Language` (`@RequestLocale()`) e cai no pt-BR quando falta tradução. Criar uma entidade exige a tradução pt-BR.
+    - **Publicação**: `publication` (`DRAFT | REVIEWED | PUBLISHED`) é separado do `status` (soft delete). O público só vê `PUBLISHED` + `ACTIVE` (`visibilityWhere`/`isVisible` em `common/catalog.utils.ts`); editores e admins veem tudo menos `DELETED`.
+    - **Compatibilidade**: a regra fica **só** em `compatibility/compatibility.rule.ts` (função pura, limiares em `COMPATIBILITY_THRESHOLDS`) e responde `COMPATIBLE | ATTENTION | INCOMPATIBLE` com os motivos no idioma pedido. Exceções manuais por par em `aquarismo_species_compatibility`. `GET v1/aquarismo/compatibility?species=a,b:female,c` (sufixo `:male`/`:female` opcional; repetir uma entrada = mais de um indivíduo). Espécies com comportamento por sexo usam `maleTemperament` + `conspecificAggression`: sem sexo informado, vale **macho** (o caso mais restritivo). Ex.: Betta macho é incompatível com outros peixes e com outros bettas; fêmeas convivem com atenção (inclusive em grupo).
+    - **Seed**: o deploy roda `prisma db seed`; o catálogo entra como `REVIEWED` (não público) e com `update: {}`. Um editor publica pela API depois da conferência dos dados.
+
+13. **Relatos (`modules/reports/`)**: `POST v1/reports` é público e **privado** (nunca devolve dados; só editores listam). Proteções: limite de 5 relatos por IP a cada 10 min (`ReportRateLimiter`, em memória; o IP é o último item do `X-Forwarded-For`, posto pelo nginx) e campo-isca `website` (preenchido = responde sucesso sem gravar). O alvo é `targetType` + `targetSlug`, sem FK, para valer para posts, espécies, biomas, equipamentos e páginas. `PATCH v1/reports/:id` muda status/nota interna (`resolvedAt` acompanha); `DELETE` (admin) apaga de vez, para pedidos de exclusão de e-mail (LGPD).
+
+14. **Idiomas da API (`common/i18n/locale.ts`)**: `SUPPORTED_LOCALES` (pt-BR padrão, en) e `@RequestLocale()` (`?lang=` → `Accept-Language` → pt-BR) valem para posts e para o catálogo (o `aquarismo/common/locale.ts` só reexporta). **Posts e categorias**: o registro principal é pt-BR; outros idiomas ficam em `post_translations` (título/descrição) e `category_translations` (nome). As leituras de posts respondem no idioma pedido (com `locale` servido e `translations` para o painel); a busca procura também nas traduções; `POST`/`PUT` aceitam `translations: [{ locale, title, description }]`. O texto dos artigos em inglês fica no front.
+
 ## Algoritmos de posts
 
 - **Relevância**: `views*0.5 + likes*2 + comments*3 - diasDesdePublicacao*0.1` (`GET v1/posts/most-relevance`).
@@ -49,7 +64,7 @@ logs/YYYY-MM-DD/            # app.log, error.log, actions.log (gerado em runtime
 ## Comandos
 
 ```bash
-npm run start:dev                 # watch, porta 8081
+npm run start:dev                 # watch, porta do PORT (dev: 8082)
 npm run prisma:generate           # gera o client
 npx prisma migrate dev --name x   # nova migration (dev)
 npm run prisma:migrate            # migrate deploy (prod)
