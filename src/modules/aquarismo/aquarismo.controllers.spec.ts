@@ -1,6 +1,6 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import * as request from 'supertest';
+import request from 'supertest';
 import { CompatibilityController } from './compatibility/compatibility.controller';
 import { CompatibilityService } from './compatibility/compatibility.service';
 import { EquipmentController } from './equipment/equipment.controller';

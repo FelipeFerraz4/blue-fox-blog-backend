@@ -1,7 +1,7 @@
 import { HttpException, INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { ReportStatus, ReportTargetType } from '@prisma/client';
-import * as request from 'supertest';
+import request from 'supertest';
 import { PrismaService } from '../../prisma/prisma.service';
 import { TenantContext } from '../tenant/tenant.context';
 import { clientIp, ReportRateLimiter } from './report-rate-limiter';
