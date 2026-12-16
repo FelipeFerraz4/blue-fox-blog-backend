@@ -14,7 +14,7 @@ Enterprise REST API with Prisma ORM for the Blue Fox Blog ecosystem, replacing l
 ├── .github/
 │   └── workflows/
 │       └── quality-gate.yml # Automated Quality Gate & VPS Deployment
-├── Dockerfile              # Multi-stage production build (Node 22 Alpine)
+├── Dockerfile              # Multi-stage production build (Node 24 Alpine)
 ├── package.json            # Dependencies and npm scripts
 ├── tsconfig.json           # Strict TypeScript configuration
 ├── nest-cli.json
