@@ -1,5 +1,5 @@
 # Stage 1: Base
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 
 WORKDIR /app
 
@@ -30,7 +30,7 @@ RUN npx prisma generate
 RUN npm run build
 
 # Stage 4: Production Runtime (lean minimal image)
-FROM node:22-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 
@@ -39,7 +39,7 @@ RUN apk add --no-cache openssl libc6-compat
 ENV NODE_ENV=production
 
 COPY package*.json tsconfig*.json ./
-RUN npm install --omit=dev && npm install -g ts-node typescript@^5.6.2 prisma@^5.20.0
+RUN npm install --omit=dev && npm install -g ts-node typescript@^6.0.0 prisma@^5.20.0
 
 ENV NODE_PATH=/usr/local/lib/node_modules
 

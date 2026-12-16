@@ -17,6 +17,10 @@ import { AuthorsModule } from './modules/authors/authors.module';
 import { PostsModule } from './modules/posts/posts.module';
 import { CommentsModule } from './modules/comments/comments.module';
 import { BlogsModule } from './modules/blogs/blogs.module';
+import { AquarismoModule } from './modules/aquarismo/aquarismo.module';
+import { ReportsModule } from './modules/reports/reports.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { FeaturesModule } from './modules/features/features.module';
 
 @Module({
   imports: [
@@ -35,6 +39,10 @@ import { BlogsModule } from './modules/blogs/blogs.module';
     PostsModule,
     CommentsModule,
     BlogsModule,
+    AquarismoModule,
+    ReportsModule,
+    DashboardModule,
+    FeaturesModule,
   ],
   controllers: [],
   providers: [
@@ -58,6 +66,6 @@ import { BlogsModule } from './modules/blogs/blogs.module';
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(TenantMiddleware).forRoutes('*');
+    consumer.apply(TenantMiddleware).forRoutes('{*splat}');
   }
 }
