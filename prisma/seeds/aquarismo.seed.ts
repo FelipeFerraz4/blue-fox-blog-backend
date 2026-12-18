@@ -35,7 +35,7 @@ const CORE_FAMILIES = [
     scientificName: 'Characidae',
     slug: 'characidae',
     translations: [
-      { locale: 'pt-BR', name: 'Caracídeos (tetras)', description: 'Família dos tetras: peixes pequenos de cardume, quase todos da América do Sul e da África.' },
+      { locale: 'pt-BR', name: 'Caracídeos (tetras)', description: 'Família dos tetras, formada por peixes pequenos de cardume, quase todos da América do Sul e da África.' },
       { locale: 'en', name: 'Characins (tetras)', description: 'The tetra family: small schooling fish, mostly from South America and Africa.' },
     ],
   },
@@ -246,7 +246,7 @@ const CORE_SPECIES = [
         region: 'Ampla distribuição na América do Sul, incluindo a bacia amazônica',
         description:
           'Bagrinho de fundo, pacífico e sociável, que passa o dia revirando o substrato atrás de comida. Precisa de grupo (6 ou mais) e de fundo de areia fina, que não machuca os barbilhões.',
-        careNotes: 'Não é "faxineiro": precisa de alimento próprio que afunde (pastilhas de fundo).',
+        careNotes: 'Não é "faxineiro", pois precisa de alimento próprio que afunde (pastilhas de fundo).',
       },
       {
         locale: 'en',
@@ -300,8 +300,8 @@ const CORE_SPECIES = [
         otherNames: ['Peixe-de-briga', 'Betta splendens'],
         region: 'Arrozais e pântanos do Sudeste Asiático',
         description:
-          'Labirintídeo de nadadeiras longas que respira ar da superfície. O macho é agressivo: briga com outros machos, persegue a fêmea e não deve dividir o aquário com outros peixes. As fêmeas podem conviver com peixes pacíficos e em grupo de 5 ou mais, com atenção. Precisa de água aquecida (26 a 28 °C é o ideal), tampa no aquário e corrente fraca.',
-        careNotes: 'Nada de "beteiras" de 1 a 2 litros: 15 a 20 litros é o ponto de partida. Abaixo de 40 litros, mantenha-o sozinho.',
+          'Labirintídeo de nadadeiras longas que respira ar da superfície. O macho é agressivo. Ele briga com outros machos, persegue a fêmea e não deve dividir o aquário com outros peixes. As fêmeas podem conviver com peixes pacíficos e em grupo de 5 ou mais, com atenção. Precisa de água aquecida (26 a 28 °C é o ideal), tampa no aquário e corrente fraca.',
+        careNotes: 'Nada de "beteiras" de 1 a 2 litros. O ponto de partida é de 15 a 20 litros. Abaixo de 40 litros, mantenha-o sozinho.',
       },
       {
         locale: 'en',
@@ -381,7 +381,7 @@ const EQUIPMENT = [
         locale: 'pt-BR',
         name: 'Iluminação',
         description: 'Luminária de LED para as plantas e para ver os peixes. Em aquário low tech, 6 a 8 horas por dia.',
-        sizingNote: 'Referência para LED em aquário low tech: 0,25 a 0,5 W por litro. A potência real varia com o modelo, a altura do aquário e as plantas; confira o fluxo luminoso do fabricante (cerca de 20 a 40 lúmens por litro para plantas de luz baixa a média).',
+        sizingNote: 'Referência para LED em aquário low tech é de 0,25 a 0,5 W por litro. A potência real varia com o modelo, a altura do aquário e as plantas; confira o fluxo luminoso do fabricante (cerca de 20 a 40 lúmens por litro para plantas de luz baixa a média).',
       },
       {
         locale: 'en',
@@ -423,7 +423,7 @@ const EQUIPMENT = [
       {
         locale: 'pt-BR',
         name: 'Bomba de circulação e aeração',
-        description: 'Bomba de circulação (powerhead) e pedra porosa com compressor: espalham a água e o oxigênio por todo o aquário.',
+        description: 'Bomba de circulação (powerhead) e pedra porosa com compressor, que espalham a água e o oxigênio por todo o aquário.',
         sizingNote: 'A circulação total (filtro + bombas) fica entre 5 e 10 vezes o volume por hora. Só acrescente uma bomba se o filtro sozinho não chegar a isso ou deixar cantos parados.',
       },
       {
@@ -445,8 +445,8 @@ const EQUIPMENT = [
       {
         locale: 'pt-BR',
         name: 'CO₂ e fertilização',
-        description: 'Cilindro, regulador e difusor de CO₂, com fertilizantes líquidos: a base do aquário plantado high tech.',
-        sizingNote: 'Não se dimensiona só pelo volume: o ajuste vem do teste com o drop checker (verde-limão no fim do fotoperíodo) e da resposta dos peixes. Aquário low tech não precisa de CO₂.',
+        description: 'Cilindro, regulador e difusor de CO₂, com fertilizantes líquidos, que são a base do aquário plantado high tech.',
+        sizingNote: 'Não se dimensiona só pelo volume, pois o ajuste vem do teste com o drop checker (verde-limão no fim do fotoperíodo) e da resposta dos peixes. Aquário low tech não precisa de CO₂.',
       },
       {
         locale: 'en',
@@ -467,7 +467,7 @@ const EQUIPMENT = [
         locale: 'pt-BR',
         name: 'Substrato e hardscape',
         description: 'Areia, cascalho ou substrato fértil, mais troncos e rochas que dão forma e abrigo ao aquário.',
-        sizingNote: 'Camada de 3 a 5 cm (mais fina na frente, mais alta atrás). A quantidade depende da área do fundo, não do volume: comprimento × largura × altura da camada.',
+        sizingNote: 'Camada de 3 a 5 cm (mais fina na frente, mais alta atrás). A quantidade depende da área do fundo, não do volume, ou seja, comprimento × largura × altura da camada.',
       },
       {
         locale: 'en',
@@ -491,7 +491,7 @@ const EQUIPMENT = [
         locale: 'pt-BR',
         name: 'Móvel de suporte e local do aquário',
         description: 'Móvel, nivelado e firme, que sustenta o aquário cheio. O local define luz, ruído, tomadas e segurança do piso.',
-        sizingNote: 'Peso total do aquário montado (água, vidro, substrato e decoração): de 1,3 a 1,5 kg por litro. O móvel e o piso precisam suportar esse valor com folga.',
+        sizingNote: 'Peso total do aquário montado (água, vidro, substrato e decoração) é de 1,3 a 1,5 kg por litro. O móvel e o piso precisam suportar esse valor com folga.',
       },
       {
         locale: 'en',
