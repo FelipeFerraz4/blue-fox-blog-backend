@@ -38,7 +38,7 @@ export const CATEGORIES_SEED = [
     id: 'c5555555-28ab-4add-aaaa-112233445566',
     blogId: DEFAULT_BLOG_ID,
     name: 'Biomas do Aquarismo',
-    description: 'Ambientes naturais que inspiram aquários de biótopo: água, decoração, plantas e peixes de cada bioma.',
+    description: 'Ambientes naturais que inspiram aquários de biótopo, com água, decoração, plantas e peixes de cada bioma.',
     slug: 'biomas-do-aquarismo',
     status: Status.ACTIVE,
   },

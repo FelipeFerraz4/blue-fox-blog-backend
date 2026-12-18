@@ -120,7 +120,7 @@ export const MORE_SPECIES = [
         otherNames: ['Cardinal'],
         region: 'Rio Negro e Orinoco (Brasil, Colômbia e Venezuela)',
         description:
-          'Parecido com o neon, mas com a faixa vermelha ocupando todo o comprimento do ventre. É mais exigente: prefere água mais mole, ácida e quente, e sofre com variações bruscas. A maior parte dos exemplares vendidos ainda é capturada na natureza, o que pesa na escolha de onde comprar.',
+          'Parecido com o neon, mas com a faixa vermelha ocupando todo o comprimento do ventre. É mais exigente, pois prefere água mais mole, ácida e quente, e sofre com variações bruscas. A maior parte dos exemplares vendidos ainda é capturada na natureza, o que pesa na escolha de onde comprar.',
         careNotes: 'Exige aquário bem ciclado e TPAs pequenas e frequentes. Em grupos de 8 ou mais, mostra mais cor e menos medo.',
       },
       {
@@ -311,7 +311,7 @@ export const MORE_SPECIES = [
         region: 'Sul da Ásia: Índia, Bangladesh e Nepal',
         description:
           'Peixe listrado, rápido e incansável, que não para de nadar na parte de cima do aquário. Aceita temperaturas mais baixas que a maioria dos peixes tropicais, o que o torna uma opção para quem não usa aquecedor em clima ameno.',
-        careNotes: 'Salta com facilidade: mantenha o aquário tampado. Em grupo pequeno pode perseguir peixes de nadadeiras longas.',
+        careNotes: 'Salta com facilidade, por isso mantenha o aquário tampado. Em grupo pequeno pode perseguir peixes de nadadeiras longas.',
       },
       {
         locale: 'en',
@@ -455,7 +455,7 @@ export const MORE_SPECIES = [
         region: 'Leste do México, Guatemala e Belize',
         description:
           'Vivíparo robusto e calmo, de corpo arredondado e muitas variedades de cor. Prefere água dura e alcalina e tolera temperaturas um pouco mais baixas que o guppy. Um dos peixes mais perdoadores para quem está começando.',
-        careNotes: 'Como o guppy, reproduz-se fácil: mais fêmeas que machos diminui a perseguição entre eles.',
+        careNotes: 'Como o guppy, reproduz-se fácil. Mais fêmeas que machos diminui a perseguição entre eles.',
       },
       {
         locale: 'en',
@@ -551,7 +551,7 @@ export const MORE_SPECIES = [
         region: 'Leste do México, Belize, Guatemala e Honduras',
         description:
           'Vivíparo esguio, cujo macho tem o prolongamento da cauda em forma de espada. É o maior dos poecilídeos do escopo e muito ativo. Os machos disputam território entre si, então convém ter só um macho para várias fêmeas.',
-        careNotes: 'Salta: tampe o aquário. Dê espaço de nado e plantas altas para a fêmea escapar do macho.',
+        careNotes: 'Salta, então tampe o aquário. Dê espaço de nado e plantas altas para a fêmea escapar do macho.',
       },
       {
         locale: 'en',
@@ -598,7 +598,7 @@ export const MORE_SPECIES = [
         otherNames: ['Corydoras panda', 'Hoplisoma panda'],
         region: 'Alto rio Amazonas, no Peru',
         description:
-          'Coridora pequena, branca com manchas pretas nos olhos e na base da cauda, como um panda. Mais delicada que a bronze: prefere água mais mole, um pouco mais fresca, e fundo de areia fina.',
+          'Coridora pequena, branca com manchas pretas nos olhos e na base da cauda, como um panda. Mais delicada que a bronze, pois prefere água mais mole, um pouco mais fresca, e fundo de areia fina.',
         careNotes: 'Só em grupo de 6 ou mais. Alimente com pastilhas de fundo, garantindo que chegue comida para todos.',
       },
       {
@@ -646,7 +646,7 @@ export const MORE_SPECIES = [
         otherNames: ['Otocinclus'],
         region: 'Bacias dos rios Amazonas e Paraguai',
         description:
-          'Bagrinho minúsculo, que passa o dia raspando algas e biofilme de folhas e vidros. Vende-se como "limpador", mas é delicado: muitos exemplares chegam debilitados e morrem de fome em aquários novos, sem biofilme.',
+          'Bagrinho minúsculo, que passa o dia raspando algas e biofilme de folhas e vidros. Vende-se como "limpador", mas é delicado, pois muitos exemplares chegam debilitados e morrem de fome em aquários novos, sem biofilme.',
         careNotes: 'Só em aquário maduro (meses de ciclagem), em grupo de 6 ou mais, e com complemento de pastilhas vegetais e legumes escaldados.',
       },
       {
@@ -745,7 +745,7 @@ export const MORE_SPECIES = [
         region: 'Malásia, Sumatra, Java e Bornéu',
         description:
           'Peixe fino como uma enguia, listrado de amarelo e marrom, que se enterra no substrato e sai principalmente ao entardecer. Bom limpador de restos de comida do fundo, mas só se o substrato for fino e macio, sem pedras cortantes.',
-        careNotes: 'Cubra as entradas do filtro com esponja e tampe o aquário: ele escapa por qualquer fresta. Mantenha em grupo de 5 ou mais.',
+        careNotes: 'Cubra as entradas do filtro com esponja e tampe o aquário, pois ele escapa por qualquer fresta. Mantenha em grupo de 5 ou mais.',
       },
       {
         locale: 'en',
@@ -846,7 +846,7 @@ export const MORE_SPECIES = [
         otherNames: ['Escalar', 'Angelfish'],
         region: 'Bacias dos rios Amazonas, Orinoco e Essequibo',
         description:
-          'Ciclídeo de corpo achatado e nadadeiras longas, que forma pares e defende o território na época de reprodução. Cresce em altura: o aquário precisa ser alto (pelo menos 50 cm). Peixes pequenos, como neons, podem virar comida quando o acará cresce.',
+          'Ciclídeo de corpo achatado e nadadeiras longas, que forma pares e defende o território na época de reprodução. Cresce em altura, por isso o aquário precisa ser alto (pelo menos 50 cm). Peixes pequenos, como neons, podem virar comida quando o acará cresce.',
         careNotes: 'Use aquário de pelo menos 200 L e evite tetras muito pequenos. Nadadeiras longas pedem cuidado com beliscadores.',
       },
       {
@@ -895,7 +895,7 @@ export const MORE_SPECIES = [
         otherNames: ['Ciclídeo-borboleta', 'Ram'],
         region: 'Savanas alagadas do Orinoco (Venezuela e Colômbia)',
         description:
-          'Ciclídeo anão de cores intensas e personalidade tranquila, que escava pequenas áreas do fundo. É o mais exigente da lista: precisa de água quente, estável e limpa, e muitos exemplares comerciais são frágeis.',
+          'Ciclídeo anão de cores intensas e personalidade tranquila, que escava pequenas áreas do fundo. É o mais exigente da lista, pois precisa de água quente, estável e limpa, e muitos exemplares comerciais são frágeis.',
         careNotes: 'Temperatura em 27 a 29 °C e TPAs frequentes. Para iniciantes, prefira exemplares de criação local.',
       },
       {
