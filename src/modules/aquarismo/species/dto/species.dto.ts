@@ -276,6 +276,18 @@ export class CreateSpeciesDto {
 export class UpdateSpeciesDto extends PartialType(CreateSpeciesDto) {}
 
 export class SpeciesQueryDto extends LocaleQueryDto {
+  @ApiPropertyOptional({ enum: ['recent', 'views'], description: 'Order by publication date or views (default: name)' })
+  @IsOptional()
+  @IsIn(['recent', 'views'])
+  sort?: 'recent' | 'views';
+
+  @ApiPropertyOptional({ description: 'Maximum number of species', example: 4 })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(24)
+  limit?: number;
+
   @ApiPropertyOptional({ description: 'Search by common or scientific name' })
   @IsOptional()
   @IsString()

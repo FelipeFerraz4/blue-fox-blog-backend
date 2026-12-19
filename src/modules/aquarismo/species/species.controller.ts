@@ -54,6 +54,17 @@ export class SpeciesController {
     return this.species.findBySlug(slug, locale, canSeeUnpublished(user));
   }
 
+  @Patch('views/:slug')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Increment species views by slug (public)' })
+  @ApiParam({ name: 'slug', example: 'paracheirodon-innesi' })
+  @ApiResponse({ status: 204, description: 'View counted' })
+  @ApiResponse({ status: 404, description: 'Species not found' })
+  incrementViews(@Param('slug') slug: string) {
+    return this.species.incrementViews(slug);
+  }
+
   @Get(':id')
   @Public()
   @ApiOperation({ summary: 'Find species by id' })
