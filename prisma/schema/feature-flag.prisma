@@ -1,6 +1,6 @@
 // Interruptores de funcionalidades do site ("colocar no ar"): o código das funcionalidades novas sobe
 // antes, escondido do público, e um editor liga cada uma pelo painel quando quiser.
-// Sem linha para a chave = desligado. Chaves válidas: ver `FEATURE_KEYS` (modules/features).
+// Sem linha para a chave = padrão de `DEFAULT_FLAGS`. Chaves válidas: ver `FEATURE_KEYS` (modules/features).
 
 model FeatureFlag {
   id        String   @id @default(uuid()) @db.Uuid

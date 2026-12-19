@@ -16,8 +16,13 @@ describe('FeaturesService', () => {
     service = new FeaturesService(prisma as unknown as PrismaService);
   });
 
-  it('reports every known feature as off when nothing was ever set', async () => {
+  it('has the catalog on and the builder off when nothing was ever set', async () => {
     prisma.featureFlag.findMany.mockResolvedValue([]);
+    await expect(service.findAll()).resolves.toEqual({ catalog: true, builder: false });
+  });
+
+  it('keeps the catalog off once an editor turns it off', async () => {
+    prisma.featureFlag.findMany.mockResolvedValue([{ key: 'catalog', enabled: false }]);
     await expect(service.findAll()).resolves.toEqual({ catalog: false, builder: false });
   });
 
