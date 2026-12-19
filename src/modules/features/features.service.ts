@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { TenantContext } from '../tenant/tenant.context';
-import { FEATURE_KEYS, FeatureKey } from './features.constants';
+import { DEFAULT_FLAGS, FEATURE_KEYS, FeatureKey } from './features.constants';
 
 export type FeatureFlags = Record<FeatureKey, boolean>;
 
@@ -9,10 +9,10 @@ export type FeatureFlags = Record<FeatureKey, boolean>;
 export class FeaturesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Todas as chaves conhecidas, desligadas por padrão (sem linha no banco). */
+  /** Todas as chaves conhecidas; sem linha no banco, vale o padrão de `DEFAULT_FLAGS`. */
   async findAll(): Promise<FeatureFlags> {
     const rows = await this.prisma.featureFlag.findMany({ where: { blogId: TenantContext.getTenantId() } });
-    const flags = Object.fromEntries(FEATURE_KEYS.map((k) => [k, false])) as FeatureFlags;
+    const flags: FeatureFlags = { ...DEFAULT_FLAGS };
     for (const row of rows) if ((FEATURE_KEYS as readonly string[]).includes(row.key)) flags[row.key as FeatureKey] = row.enabled;
     return flags;
   }

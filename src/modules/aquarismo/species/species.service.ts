@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { Prisma, Status } from '@prisma/client';
+import { AquarismoPublication, Prisma, Status } from '@prisma/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { TenantContext } from '../../tenant/tenant.context';
 import { assertRange, requireDefaultTranslation, slugify, visibilityWhere } from '../common/catalog.utils';
@@ -40,9 +40,26 @@ export class SpeciesService {
     const species = await this.prisma.aquarismoSpecies.findMany({
       where: { AND: and },
       include: SPECIES_INCLUDE,
-      orderBy: { scientificName: 'asc' },
+      ...this.ordering(query),
     });
     return species.map((s) => toSpeciesView(s, locale, canSeeUnpublished));
+  }
+
+  /** Ordem e limite das listas de destaque; o padrão é a ordem alfabética, sem limite. */
+  private ordering({ sort, limit }: SpeciesQueryDto) {
+    const orderBy: Prisma.AquarismoSpeciesOrderByWithRelationInput[] = [{ scientificName: 'asc' }];
+    if (sort === 'recent') orderBy.unshift({ publishedAt: { sort: 'desc', nulls: 'last' } });
+    if (sort === 'views') orderBy.unshift({ views: 'desc' });
+    return { orderBy, ...(limit && { take: limit }) };
+  }
+
+  /** Soma uma visita à ficha publicada. Em SQL para não mexer no `updatedAt`. */
+  async incrementViews(slug: string) {
+    const blogId = TenantContext.getTenantId();
+    const changed = await this.prisma.$executeRaw`
+      UPDATE aquarismo_species SET views = views + 1
+      WHERE slug = ${slug} AND blog_id = ${blogId}::uuid AND status = 'ACTIVE' AND publication = 'PUBLISHED'`;
+    if (!changed) throw new NotFoundException(`Species not found: ${slug}`);
   }
 
   async findBySlug(slug: string, locale: string, canSeeUnpublished = false) {
@@ -79,6 +96,7 @@ export class SpeciesService {
         ...fields,
         blogId,
         slug,
+        publishedAt: dto.publication === AquarismoPublication.PUBLISHED ? new Date() : undefined,
         lastReviewedAt: lastReviewedAt ? new Date(lastReviewedAt) : undefined,
         translations: { create: translations.map((t) => this.translationData(t)) },
         biomes: biomeIds?.length ? { create: biomeIds.map((biomeId) => ({ biomeId })) } : undefined,
@@ -113,6 +131,7 @@ export class SpeciesService {
         data: {
           ...fields,
           ...(slug && { slug }),
+          ...(fields.publication === AquarismoPublication.PUBLISHED && !current.publishedAt && { publishedAt: new Date() }),
           ...(lastReviewedAt && { lastReviewedAt: new Date(lastReviewedAt) }),
         },
         include: SPECIES_INCLUDE,
