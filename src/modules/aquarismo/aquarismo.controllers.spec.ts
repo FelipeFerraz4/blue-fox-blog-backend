@@ -19,6 +19,7 @@ describe('Aquarismo controllers (HTTP)', () => {
     findAll: jest.fn().mockResolvedValue([]),
     findBySlug: jest.fn().mockResolvedValue({}),
     findById: jest.fn().mockResolvedValue({}),
+    incrementViews: jest.fn().mockResolvedValue(undefined),
   };
   const compatibility = { check: jest.fn().mockResolvedValue({ level: 'COMPATIBLE' }) };
   const equipment = { findAll: jest.fn().mockResolvedValue([]), findBySlug: jest.fn().mockResolvedValue({}) };
@@ -72,6 +73,16 @@ describe('Aquarismo controllers (HTTP)', () => {
     expect(species.findAll.mock.calls[1][0].noFinNippers).toBe(true);
 
     await request(app.getHttpServer()).get('/v1/aquarismo/species?temperament=XYZ').expect(400);
+  });
+
+  it('counts a view and accepts the highlight ordering', async () => {
+    await request(app.getHttpServer()).patch('/v1/aquarismo/species/views/betta-splendens').expect(204);
+    expect(species.incrementViews).toHaveBeenCalledWith('betta-splendens');
+
+    await request(app.getHttpServer()).get('/v1/aquarismo/species?sort=views&limit=4').expect(200);
+    expect(species.findAll.mock.calls[0][0]).toMatchObject({ sort: 'views', limit: 4 });
+    await request(app.getHttpServer()).get('/v1/aquarismo/species?sort=name').expect(400);
+    await request(app.getHttpServer()).get('/v1/aquarismo/species?limit=500').expect(400);
   });
 
   it('only content managers see unpublished items', async () => {

@@ -91,6 +91,9 @@ model AquarismoSpecies {
   sources        String[]
   lastReviewedAt DateTime?            @map("last_reviewed_at") @db.Timestamptz(6)
   publication    AquarismoPublication @default(DRAFT)
+  /// Primeira vez em que a ficha foi publicada (ordena os "adicionados recentemente").
+  publishedAt    DateTime?            @map("published_at") @db.Timestamptz(6)
+  views          Int                  @default(0)
   status         Status               @default(ACTIVE)
   createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
