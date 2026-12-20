@@ -38,6 +38,7 @@ export const MORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Ciprinídeos (rasboras, barbos e danios)', description: 'Peixes ativos de cardume da Ásia, de corpo esguio e água de dureza moderada.' },
       { locale: 'en', name: 'Cyprinids (rasboras, barbs and danios)', description: 'Active schooling fish from Asia, with slender bodies and moderately hard water.' },
+      { locale: 'es', name: 'Ciprínidos (rasboras, barbos y danios)', description: 'Peces activos de cardumen de Asia, de cuerpo esbelto y agua de dureza moderada.' },
     ],
   },
   {
@@ -47,6 +48,7 @@ export const MORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Poecilídeos (guppy, platy, molly e espada)', description: 'Peixes vivíparos da América Central e do Sul, de água dura e alcalina, que se reproduzem com facilidade.' },
       { locale: 'en', name: 'Livebearers (guppy, platy, molly and swordtail)', description: 'Live-bearing fish from Central and South America, from hard, alkaline water, that breed easily.' },
+      { locale: 'es', name: 'Pecílidos (guppy, platy, molly y cola de espada)', description: 'Peces vivíparos de América Central y del Sur, de agua dura y alcalina, que se reproducen con facilidad.' },
     ],
   },
   {
@@ -56,6 +58,7 @@ export const MORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Loricarídeos (cascudos e otocinclos)', description: 'Bagres com a boca em ventosa, que raspam algas e biofilme de plantas, rochas e troncos.' },
       { locale: 'en', name: 'Suckermouth catfishes (plecos and otocinclus)', description: 'Catfish with a sucker mouth that scrape algae and biofilm from plants, rocks and wood.' },
+      { locale: 'es', name: 'Loricáridos (plecos y otocinclus)', description: 'Peces gato con boca en ventosa que raspan algas y biopelícula de plantas, rocas y troncos.' },
     ],
   },
   {
@@ -65,6 +68,7 @@ export const MORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Ciclídeos (acarás e ciclídeos anões)', description: 'Peixes inteligentes que cuidam dos filhotes e demarcam território, da América do Sul, da África e da Ásia.' },
       { locale: 'en', name: 'Cichlids (angelfish and dwarf cichlids)', description: 'Intelligent fish that guard their young and defend territories, from South America, Africa and Asia.' },
+      { locale: 'es', name: 'Cíclidos (peces ángel y cíclidos enanos)', description: 'Peces inteligentes que cuidan de sus crías y defienden territorio, de América del Sur, África y Asia.' },
     ],
   },
   {
@@ -74,6 +78,7 @@ export const MORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Cobitídeos (cobras-kuhli e loaches)', description: 'Peixes alongados e de hábito noturno, que vivem no fundo e se escondem durante o dia.' },
       { locale: 'en', name: 'Loaches (kuhli loaches and relatives)', description: 'Elongated, night-active fish that live on the bottom and hide during the day.' },
+      { locale: 'es', name: 'Cobítidos (lochas kuhli y afines)', description: 'Peces alargados de hábitos nocturnos que viven en el fondo y se esconden durante el día.' },
     ],
   },
 ];
@@ -132,6 +137,15 @@ export const MORE_SPECIES = [
           'Similar to the neon, but with the red stripe running the full length of the belly. It is more demanding: it prefers softer, more acidic and warmer water, and suffers from sudden changes. Most fish sold are still wild-caught, which matters when choosing where to buy.',
         careNotes: 'Needs a well-cycled tank and small, frequent water changes. In groups of 8 or more it shows better colour and less fear.',
       },
+      {
+        locale: 'es',
+        commonName: 'Tetra cardenal',
+        otherNames: ['Cardenal'],
+        region: 'Ríos Negro y Orinoco (Brasil, Colombia y Venezuela)',
+        description:
+          'Parecido al neón, pero con la franja roja ocupando toda la longitud del vientre. Es más exigente, ya que prefiere agua más blanda, ácida y cálida, y sufre con los cambios bruscos. La mayoría de los ejemplares vendidos aún se capturan en la naturaleza, lo que influye al elegir dónde comprar.',
+        careNotes: 'Requiere un acuario bien ciclado y cambios parciales de agua pequeños y frecuentes. En grupos de 8 o más muestra mejor color y menos miedo.',
+      },
     ],
   },
   {
@@ -179,6 +193,15 @@ export const MORE_SPECIES = [
           'A silver tetra with a red head that swims in a tight school, often used to add movement to planted tanks. It is sold as the “rummy-nose”, but the true rummy-nose is another species (Hemigrammus rhodostomus), a little more demanding about warmth. It needs stable, soft water; the colour fades in alkaline water.',
         careNotes: 'The red head fades when the fish is stressed or the water is alkaline, which works as a warning. Prefer groups of 8 to 10 and a long tank.',
       },
+      {
+        locale: 'es',
+        commonName: 'Tetra nariz de borracho',
+        otherNames: ['Borrachito', 'Cabeza roja', 'Hemigrammus bleheri', 'Petitella bleheri'],
+        region: 'Ríos Negro y Meta (Brasil y Colombia)',
+        description:
+          'Tetra de cuerpo plateado y cabeza rojiza que nada en cardumen compacto, muy usado para dar movimiento a acuarios plantados. Es más resistente que el neón y el cardenal y acepta bien el agua de grifo acondicionada, siempre que esté estable.',
+        careNotes: 'El color rojo de la cabeza se apaga cuando el pez está estresado o el agua es alcalina, lo que sirve de alerta. Prefiere grupos de 8 a 10 y un acuario largo.',
+      },
     ],
   },
   {
@@ -225,6 +248,15 @@ export const MORE_SPECIES = [
         description:
           'A yellowish tetra with a black edge on the anal fin and a red iris. It tolerates a wider range of water than its Amazonian cousins, which makes it a good starting point for anyone still learning to keep water stable.',
         careNotes: 'It looks more colourful over a dark bottom and with floating plants softening the light.',
+      },
+      {
+        locale: 'es',
+        commonName: 'Tetra limón',
+        otherNames: ['Limón'],
+        region: 'Cuenca del río Tapajós (Brasil)',
+        description:
+          'Tetra amarillento con el borde de la aleta anal en negro y el iris rojo. Tolera un rango de agua más amplio que sus primos amazónicos, lo que lo convierte en una buena opción inicial para quienes aún están aprendiendo a mantener el agua estable.',
+        careNotes: 'Muestra colores más intensos sobre fondo oscuro y con plantas flotantes que atenúen la luz.',
       },
     ],
   },
@@ -274,6 +306,15 @@ export const MORE_SPECIES = [
           'A copper-coloured schooling fish with a black triangle on the flank. Calm and unobtrusive, it gets along with almost any small, peaceful fish and uses the broad leaves of plants as resting spots.',
         careNotes: 'It prefers the upper half of the tank and feels safe with tall and floating plants.',
       },
+      {
+        locale: 'es',
+        commonName: 'Rasbora arlequín',
+        otherNames: ['Arlequín', 'Rasbora'],
+        region: 'Tailandia, Malasia y Sumatra',
+        description:
+          'Pez de cardumen de color cobrizo con un triángulo negro en el flanco. Tranquilo y discreto, convive bien con casi cualquier pez pequeño y pacífico, y utiliza las hojas anchas de las plantas como punto de descanso.',
+        careNotes: 'Prefiere la mitad superior del acuario y se siente seguro con plantas altas y flotantes.',
+      },
     ],
   },
   {
@@ -322,6 +363,15 @@ export const MORE_SPECIES = [
           'A striped, fast and tireless fish that never stops swimming in the upper part of the tank. It accepts lower temperatures than most tropical fish, which makes it an option for anyone who does not use a heater in a mild climate.',
         careNotes: 'It jumps easily: keep the tank covered. In a small group it may chase long-finned fish.',
       },
+      {
+        locale: 'es',
+        commonName: 'Danio cebra',
+        otherNames: ['Cebrita', 'Pez cebra'],
+        region: 'Sur de Asia: India, Bangladés y Nepal',
+        description:
+          'Pez rayado, rápido e incansable que no deja de nadar en la parte superior del acuario. Acepta temperaturas más bajas que la mayoría de los peces tropicales, lo que lo convierte en una opción para quienes no usan calentador en climas templados.',
+        careNotes: 'Salta con facilidad, por lo que conviene mantener el acuario tapado. En grupos pequeños puede perseguir peces de aletas largas.',
+      },
     ],
   },
   {
@@ -369,6 +419,15 @@ export const MORE_SPECIES = [
         description:
           'A small, shy barb in which the male turns bright red in the courting season. Unlike other barbs, it does not nip its neighbours’ fins, and it is one of the best choices for a community tank.',
         careNotes: 'In a group with more females than males, harassment decreases. It needs dense plants to hide in.',
+      },
+      {
+        locale: 'es',
+        commonName: 'Barbo cereza',
+        otherNames: [],
+        region: 'Arroyos de Sri Lanka',
+        description:
+          'Barbo pequeño y tímido, cuyo macho adquiere un rojo vivo durante el cortejo. A diferencia de otros barbos, no mordisquea las aletas de sus vecinos y es una de las mejores opciones para un acuario comunitario.',
+        careNotes: 'En un grupo con más hembras que machos disminuye el acoso. Necesita plantas densas donde esconderse.',
       },
     ],
   },
@@ -419,6 +478,15 @@ export const MORE_SPECIES = [
           'A colourful, active live-bearing fish, with wide-tailed males and larger, plainer females. It breeds effortlessly, and within months a pair becomes dozens of fish. The water needs to be harder and less acidic than for tetras.',
         careNotes: 'Keep more females than males (2 to 3 per male). If you do not separate the sexes, plan what to do with the fry.',
       },
+      {
+        locale: 'es',
+        commonName: 'Guppy',
+        otherNames: ['Lebistes', 'Pez millón'],
+        region: 'Norte de América del Sur y el Caribe (variedades de cría en todo el mundo)',
+        description:
+          'Pez vivíparo colorido y activo, con machos de cola ancha y hembras más grandes y discretas. Se reproduce sin esfuerzo y en pocos meses una pareja se convierte en decenas de peces. El agua debe ser más dura y menos ácida que la de los tetras.',
+        careNotes: 'Mantén más hembras que machos (2 a 3 por macho). Si no separas los sexos, planifica qué hacer con los alevines.',
+      },
     ],
   },
   {
@@ -466,6 +534,15 @@ export const MORE_SPECIES = [
           'A sturdy, calm live-bearer with a rounded body and many colour varieties. It prefers hard, alkaline water and tolerates slightly lower temperatures than the guppy. One of the most forgiving fish for beginners.',
         careNotes: 'Like the guppy, it breeds easily: more females than males reduces chasing between them.',
       },
+      {
+        locale: 'es',
+        commonName: 'Platy',
+        otherNames: ['Pez platy'],
+        region: 'Este de México, Guatemala y Belice',
+        description:
+          'Vivíparo robusto y tranquilo, de cuerpo redondeado y muchas variedades de color. Prefiere agua dura y alcalina y tolera temperaturas algo más bajas que el guppy. Es uno de los peces más tolerantes para principiantes.',
+        careNotes: 'Al igual que el guppy, se reproduce con facilidad: mantener más hembras que machos reduce la persecución entre ellos.',
+      },
     ],
   },
   {
@@ -512,6 +589,15 @@ export const MORE_SPECIES = [
         description:
           'A live-bearer larger than the guppy and platy, which likes to graze on algae and vegetables. It prefers very hard, alkaline water and can even take a little salt. It is active and males harass females a lot.',
         careNotes: 'It needs a larger tank than its size suggests and a diet with vegetables. More females than males.',
+      },
+      {
+        locale: 'es',
+        commonName: 'Molly',
+        otherNames: ['Molinezia'],
+        region: 'Desde México hasta el norte de Colombia, en agua dulce y salobre',
+        description:
+          'Vivíparo más grande que el guppy y el platy, al que le gusta comer algas y vegetales. Prefiere agua muy dura y alcalina, e incluso tolera un poco de sal. Es activo y los machos acosan bastante a las hembras.',
+        careNotes: 'Necesita un acuario más grande de lo que sugiere su tamaño y una dieta con vegetales. Mantén más hembras que machos.',
       },
     ],
   },
@@ -562,6 +648,15 @@ export const MORE_SPECIES = [
           'A slender live-bearer whose male has a sword-shaped tail extension. It is the largest livebearer in the starter scope and very active. Males compete for territory, so it is best to keep a single male with several females.',
         careNotes: 'It jumps: cover the tank. Give swimming space and tall plants so the female can escape the male.',
       },
+      {
+        locale: 'es',
+        commonName: 'Cola de espada',
+        otherNames: ['Pez espada', 'Xifo'],
+        region: 'Este de México, Belice, Guatemala y Honduras',
+        description:
+          'Vivíparo esbelto cuyo macho tiene una prolongación de la cola en forma de espada. Es el mayor de los pecílidos de esta selección y muy activo. Los machos compiten por territorio, por lo que conviene tener un solo macho con varias hembras.',
+        careNotes: 'Salta, así que tapa el acuario. Brinda espacio para nadar y plantas altas para que las hembras puedan escapar del macho.',
+      },
     ],
   },
   // ---------------------------------------------------------------- Calictídeos
@@ -610,6 +705,15 @@ export const MORE_SPECIES = [
           'A small corydoras, white with black patches around the eyes and at the base of the tail, like a panda. More delicate than the bronze: it prefers softer, slightly cooler water and a fine sand bottom.',
         careNotes: 'Only in a group of 6 or more. Feed with sinking wafers, making sure food reaches everyone.',
       },
+      {
+        locale: 'es',
+        commonName: 'Corydora panda',
+        otherNames: ['Coridora panda', 'Corydoras panda', 'Hoplisoma panda'],
+        region: 'Alto Amazonas, en Perú',
+        description:
+          'Corydora pequeña, blanca con manchas negras en los ojos y en la base de la cola, como un panda. Más delicada que la bronce, ya que prefiere agua más blanda, un poco más fresca y fondo de arena fina.',
+        careNotes: 'Solo en grupos de 6 o más. Alimenta con pastillas de fondo, asegurándote de que llegue comida para todos.',
+      },
     ],
   },
   // ---------------------------------------------------------------- Loricarídeos
@@ -657,6 +761,15 @@ export const MORE_SPECIES = [
         description:
           'A tiny catfish that spends the day grazing algae and biofilm from leaves and glass. It is sold as a “cleaner”, but it is delicate: many arrive in poor condition and starve in new tanks without biofilm.',
         careNotes: 'Only in a mature tank (months after cycling), in a group of 6 or more, with vegetable wafers and blanched vegetables as a supplement.',
+      },
+      {
+        locale: 'es',
+        commonName: 'Otocinclus',
+        otherNames: ['Oto', 'Chupaalgas enano'],
+        region: 'Cuencas de los ríos Amazonas y Paraguay',
+        description:
+          'Pequeño pez gato que pasa el día raspando algas y biopelícula de las hojas y los cristales. Se vende como "limpiador", pero es delicado, ya que muchos ejemplares llegan debilitados y mueren de hambre en acuarios nuevos sin biopelícula.',
+        careNotes: 'Solo en acuarios maduros (con meses de ciclado), en grupos de 6 o más, con pastillas vegetales y verduras escaldadas como complemento.',
       },
     ],
   },
@@ -707,6 +820,15 @@ export const MORE_SPECIES = [
           'A medium-sized pleco, with tentacles on the males’ snouts. It eats algae and wood, but needs supplementary food. Unlike other plecos it does not exceed 12 cm, so it fits in home tanks.',
         careNotes: 'It needs driftwood and caves. Two males in the same tank fight over territory; one male with one or two females usually works well.',
       },
+      {
+        locale: 'es',
+        commonName: 'Ancistrus',
+        otherNames: ['Pleco de cerdas', 'Chupaalgas'],
+        region: 'América del Sur (los ejemplares vendidos suelen ser híbridos de cría)',
+        description:
+          'Pleco de tamaño mediano, con tentáculos en el hocico de los machos. Come algas y madera, pero necesita alimento complementario. A diferencia de otros plecos, no supera los 12 cm, por lo que es apto para acuarios domésticos.',
+        careNotes: 'Necesita troncos y cuevas. Dos machos en el mismo acuario compiten por el territorio; un macho con una o dos hembras suele funcionar bien.',
+      },
     ],
   },
   // ---------------------------------------------------------------- Cobitídeos
@@ -755,6 +877,15 @@ export const MORE_SPECIES = [
         description:
           'An eel-like fish with yellow and brown stripes that burrows into the substrate and comes out mainly at dusk. A good cleaner of leftover food on the bottom, but only if the substrate is fine and soft, with no sharp stones.',
         careNotes: 'Cover filter intakes with sponge and keep the tank covered: it escapes through any gap. Keep in a group of 5 or more.',
+      },
+      {
+        locale: 'es',
+        commonName: 'Locha kuhli',
+        otherNames: ['Kuhli', 'Culebrita kuhli'],
+        region: 'Malasia, Sumatra, Java y Borneo',
+        description:
+          'Pez alargado como una anguila, con franjas amarillas y marrones, que se entierra en el sustrato y sale principalmente al atardecer. Buen limpiador de restos de comida en el fondo, siempre que el sustrato sea fino y suave, sin piedras cortantes.',
+        careNotes: 'Cubre las entradas del filtro con esponja y tapa el acuario, ya que escapa por cualquier rendija. Mantén un grupo de 5 o más.',
       },
     ],
   },
@@ -807,6 +938,15 @@ export const MORE_SPECIES = [
           'A colourful labyrinth fish with calm movements that breathes surface air. It lives well with small, peaceful fish, but is prone to disease when farmed at scale, and the male can be territorial towards other labyrinth fish.',
         careNotes: 'Buy from a trusted shop and quarantine before adding. Floating plants and a lid, so the air it breathes does not get cold.',
       },
+      {
+        locale: 'es',
+        commonName: 'Gurami enano',
+        otherNames: ['Colisa lalia', 'Colisa'],
+        region: 'India, Bangladés y Pakistán',
+        description:
+          'Laberíntido colorido, de movimientos tranquilos, que respira aire de la superficie. Convive bien con peces pequeños y pacíficos, pero es propenso a enfermedades cuando se cría a gran escala, y el macho puede ser territorial con otros laberíntidos.',
+        careNotes: 'Compra en una tienda de confianza y haz cuarentena antes de introducirlo. Plantas flotantes y tapa para que no se enfríe el aire que respira.',
+      },
     ],
   },
   // ---------------------------------------------------------------- Ciclídeos
@@ -858,6 +998,15 @@ export const MORE_SPECIES = [
           'A cichlid with a flat body and long fins that forms pairs and defends territory when breeding. It grows tall: the tank needs to be tall (at least 50 cm). Small fish such as neons can become food once the angelfish grows.',
         careNotes: 'Use a tank of at least 200 L and avoid very small tetras. Long fins call for care with fin nippers.',
       },
+      {
+        locale: 'es',
+        commonName: 'Pez ángel',
+        otherNames: ['Escalar', 'Pez escalar'],
+        region: 'Cuencas de los ríos Amazonas, Orinoco y Esequibo',
+        description:
+          'Cíclido de cuerpo plano y aletas largas que forma parejas y defiende el territorio en época de cría. Crece en altura, por lo que el acuario debe ser alto (al menos 50 cm). Los peces pequeños, como los neones, pueden convertirse en alimento cuando el escalar crece.',
+        careNotes: 'Usa un acuario de al menos 200 L y evita tetras muy pequeños. Sus aletas largas requieren precaución con peces mordisqueadores.',
+      },
     ],
   },
   {
@@ -906,6 +1055,15 @@ export const MORE_SPECIES = [
         description:
           'A dwarf cichlid with intense colours and a quiet personality that digs small patches in the bottom. It is the most demanding on the list: it needs warm, stable and clean water, and many commercial fish are fragile.',
         careNotes: 'Keep the temperature at 27 to 29 °C and do frequent water changes. For beginners, prefer locally bred fish.',
+      },
+      {
+        locale: 'es',
+        commonName: 'Ramirezi',
+        otherNames: ['Cíclido mariposa', 'Ram'],
+        region: 'Sabanas inundadas del Orinoco (Venezuela y Colombia)',
+        description:
+          'Cíclido enano de colores intensos y carácter tranquilo que excava pequeñas zonas del fondo. Es el más exigente de la lista, ya que necesita agua cálida, estable y limpia, y muchos ejemplares comerciales son frágiles.',
+        careNotes: 'Mantén la temperatura entre 27 y 29 °C y realiza cambios de agua frecuentes. Para principiantes, es mejor elegir ejemplares de cría local.',
       },
     ],
   },

@@ -82,54 +82,67 @@ const MESSAGES: Record<CompatibilityReasonCode, Record<string, string>> = {
   WATER_TYPE: {
     'pt-BR': '{a} e {b} vivem em tipos de água diferentes.',
     en: '{a} and {b} live in different water types.',
+    es: '{a} y {b} viven en diferentes tipos de agua.',
   },
   TEMPERATURE_NO_OVERLAP: {
     'pt-BR': 'As faixas de temperatura de {a} e {b} não se sobrepõem.',
     en: 'The temperature ranges of {a} and {b} do not overlap.',
+    es: 'Los rangos de temperatura de {a} y {b} no se superponen.',
   },
   TEMPERATURE_NARROW: {
     'pt-BR': 'A faixa de temperatura em comum é estreita ({overlap} °C): mantenha o termostato no meio dela.',
     en: 'The shared temperature range is narrow ({overlap} °C): keep the thermostat in the middle of it.',
+    es: 'El rango de temperatura en común es estrecho ({overlap} °C): mantén el termostato en el punto medio.',
   },
   PH_NO_OVERLAP: {
     'pt-BR': 'As faixas de pH de {a} e {b} não se sobrepõem.',
     en: 'The pH ranges of {a} and {b} do not overlap.',
+    es: 'Los rangos de pH de {a} y {b} no se superponen.',
   },
   PH_NARROW: {
     'pt-BR': 'A faixa de pH em comum é estreita ({overlap}): exige água estável.',
     en: 'The shared pH range is narrow ({overlap}): it requires stable water.',
+    es: 'El rango de pH en común es estrecho ({overlap}): requiere agua estable.',
   },
   TEMPERAMENT_AGGRESSIVE: {
     'pt-BR': '{a} tem temperamento agressivo e tende a atacar {b}.',
     en: '{a} is aggressive and tends to attack {b}.',
+    es: '{a} tiene temperamento agresivo y tiende a atacar a {b}.',
   },
   TEMPERAMENT_SEMI_AGGRESSIVE: {
     'pt-BR': '{a} tem temperamento semiagressivo e pode perseguir {b}: ofereça espaço e esconderijos.',
     en: '{a} is semi-aggressive and may chase {b}: provide space and hiding places.',
+    es: '{a} tiene temperamento semiagresivo y puede perseguir a {b}: ofrece espacio y escondites.',
   },
   FIN_NIPPING: {
     'pt-BR': '{a} belisca nadadeiras, e {b} tem nadadeiras longas.',
     en: '{a} nips fins, and {b} has long fins.',
+    es: '{a} mordisquea aletas y {b} tiene aletas largas.',
   },
   SIZE_DIFFERENCE: {
     'pt-BR': '{a} fica bem maior que {b} e pode tratá-lo como alimento.',
     en: '{a} grows much larger than {b} and may treat it as food.',
+    es: '{a} crece mucho más que {b} y puede tratarlo como alimento.',
   },
   CONSPECIFIC_AGGRESSION: {
     'pt-BR': 'Machos de {a} brigam entre si: mantenha só um macho.',
     en: '{a} males fight each other: keep a single male.',
+    es: 'Los machos de {a} pelean entre sí: mantén solo un macho.',
   },
   FEMALE_GROUP: {
     'pt-BR': 'Fêmeas de {a} podem viver em grupo, com atenção: 5 ou mais, aquário amplo e bem plantado, e separe as que brigarem.',
     en: '{a} females can live in a group, with care: 5 or more, a roomy, well-planted tank, and separate any that fight.',
+    es: 'Las hembras de {a} pueden vivir en grupo, con precaución: 5 o más, un acuario amplio y bien plantado, y separa a las que peleen.',
   },
   MANUAL_AVOID: {
     'pt-BR': 'Combinação a evitar (exceção cadastrada).',
     en: 'Combination to avoid (registered exception).',
+    es: 'Combinación a evitar (excepción registrada).',
   },
   MANUAL_COMPATIBLE: {
     'pt-BR': 'Combinação aprovada (exceção cadastrada); os avisos acima continuam valendo como cuidado.',
     en: 'Approved combination (registered exception); the warnings above still apply as care notes.',
+    es: 'Combinación aprobada (excepción registrada); las advertencias anteriores siguen aplicando como cuidados.',
   },
 };
 

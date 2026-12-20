@@ -6,7 +6,7 @@ import { createParamDecorator, ExecutionContext } from '@nestjs/common';
  * para ativar um idioma, inclua-o aqui e cadastre as linhas de tradução — sem migration.
  * O primeiro é o padrão e o fallback quando falta tradução.
  */
-export const SUPPORTED_LOCALES = ['pt-BR', 'en'] as const;
+export const SUPPORTED_LOCALES = ['pt-BR', 'en', 'es'] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 export const DEFAULT_LOCALE: SupportedLocale = SUPPORTED_LOCALES[0];
 

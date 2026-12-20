@@ -12,6 +12,7 @@ const orderPair = (x: string, y: string): [string, string] => (x < y ? [x, y] : 
 const SEX_LABEL: Record<string, Record<FishSex, string>> = {
   'pt-BR': { male: 'macho', female: 'fêmea' },
   en: { male: 'male', female: 'female' },
+  es: { male: 'macho', female: 'hembra' },
 };
 
 /** Entrada da checagem: "slug" ou "slug:male" / "slug:female". */
