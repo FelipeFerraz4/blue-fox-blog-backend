@@ -37,6 +37,7 @@ const CORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Caracídeos (tetras)', description: 'Família dos tetras, formada por peixes pequenos de cardume, quase todos da América do Sul e da África.' },
       { locale: 'en', name: 'Characins (tetras)', description: 'The tetra family: small schooling fish, mostly from South America and Africa.' },
+      { locale: 'es', name: 'Carácidos (tetras)', description: 'La familia de los tetras: pequeños peces de cardumen, en su mayoría de América del Sur y África.' },
     ],
   },
   {
@@ -46,6 +47,7 @@ const CORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Calictídeos (coridoras)', description: 'Bagres de fundo com placas ósseas, como as coridoras, que vivem em grupo.' },
       { locale: 'en', name: 'Armoured catfishes (corydoras)', description: 'Bottom-dwelling catfish with bony plates, such as corydoras, that live in groups.' },
+      { locale: 'es', name: 'Calíctidos (corydoras)', description: 'Peces gato de fondo con placas óseas, como las corydoras, que viven en grupo.' },
     ],
   },
   {
@@ -55,6 +57,7 @@ const CORE_FAMILIES = [
     translations: [
       { locale: 'pt-BR', name: 'Osfronemídeos (labirintídeos)', description: 'Peixes que respiram ar da superfície pelo órgão labirinto, como o Betta e os gouramis.' },
       { locale: 'en', name: 'Gouramis (labyrinth fish)', description: 'Fish that breathe surface air through the labyrinth organ, such as the betta and gouramis.' },
+      { locale: 'es', name: 'Osfronémidos (laberíntidos)', description: 'Peces que respiran aire de la superficie mediante el órgano laberinto, como el betta y los guramis.' },
     ],
   },
 ];
@@ -93,6 +96,15 @@ const BIOMES = [
         hardscape: 'Driftwood and roots.',
         plants: 'Few submerged plants; floating plants provide shade.',
       },
+      {
+        locale: 'es',
+        name: 'Amazonía',
+        region: 'Cuenca amazónica, América del Sur',
+        description: 'Ríos y arroyos de agua blanda y ligeramente ácida, con hojas y ramas en el fondo y luz filtrada por la selva.',
+        substrate: 'Arena fina y clara, con hojas secas.',
+        hardscape: 'Troncos y raíces.',
+        plants: 'Pocas plantas sumergidas; las plantas flotantes dan sombra.',
+      },
     ],
   },
   {
@@ -126,6 +138,15 @@ const BIOMES = [
         hardscape: 'Branches and leaves.',
         plants: 'Dense vegetation and floating plants.',
       },
+      {
+        locale: 'es',
+        name: 'Sudeste Asiático',
+        region: 'Tailandia, Camboya, Laos y Vietnam',
+        description: 'Arrozales, pantanos y canales poco profundos de agua cálida y tranquila, con abundante vegetación.',
+        substrate: 'Fondo oscuro y fangoso.',
+        hardscape: 'Ramas y hojas.',
+        plants: 'Vegetación densa y plantas flotantes.',
+      },
     ],
   },
   {
@@ -158,6 +179,15 @@ const BIOMES = [
         substrate: 'Light sand, preferably aragonite or crushed coral.',
         hardscape: 'Piles of stable rocks forming caves and territories.',
         plants: 'Few and tough, such as Anubias and Java fern attached to the rocks.',
+      },
+      {
+        locale: 'es',
+        name: 'Lagos africanos',
+        region: 'Lagos Malaui y Tanganica, Valle del Rift africano',
+        description: 'Agua dura, alcalina y estable, con orillas rocosas, cuevas y fondo de arena clara.',
+        substrate: 'Arena clara, preferiblemente de aragonita o coral triturado.',
+        hardscape: 'Pilas de rocas estables que forman cuevas y territorios.',
+        plants: 'Pocas y resistentes, como Anubias y helecho de Java sujetos a las rocas.',
       },
     ],
   },
@@ -210,6 +240,15 @@ const CORE_SPECIES = [
           'A small schooling tetra with a bright blue stripe and a red rear half. Peaceful and hardy once the tank is cycled, it does best in groups of at least 6 to 10 fish, in long, planted tanks with moderate light.',
         careNotes: 'Only add it to a cycled, stable tank. In small groups it becomes shy and loses its colour.',
       },
+      {
+        locale: 'es',
+        commonName: 'Tetra neón',
+        otherNames: ['Neón'],
+        region: 'Afluentes de los ríos Solimões, Purús y Negro (Amazonía)',
+        description:
+          'Pequeño tetra de cardumen con una franja azul brillante y la mitad trasera roja. Pacífico y resistente una vez ciclado el acuario, vive mejor en grupos de al menos 6 a 10 peces, en acuarios largos, plantados y con luz moderada.',
+        careNotes: 'Introdúcelo solo en un acuario ciclado y estable. En grupos pequeños se vuelve tímido y pierde color.',
+      },
     ],
   },
   {
@@ -256,6 +295,15 @@ const CORE_SPECIES = [
         description:
           'A peaceful, social bottom-dwelling catfish that spends the day sifting the substrate for food. It needs a group (6 or more) and fine sand, which does not hurt its barbels.',
         careNotes: 'It is not a "cleaner": it needs its own sinking food (bottom wafers).',
+      },
+      {
+        locale: 'es',
+        commonName: 'Corydora bronce',
+        otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Corydora'],
+        region: 'Amplia distribución en América del Sur, incluida la cuenca amazónica',
+        description:
+          'Pequeño pez gato de fondo, pacífico y sociable, que pasa el día removiendo el sustrato en busca de alimento. Necesita grupo (6 o más) y fondo de arena fina, que no lastima sus barbillones.',
+        careNotes: 'No es un "limpiador": necesita alimento propio que se hunda (pastillas de fondo).',
       },
     ],
   },
@@ -312,6 +360,15 @@ const CORE_SPECIES = [
           'A long-finned labyrinth fish that breathes air at the surface. The male is aggressive: it fights other males, chases females and should not share the tank with other fish. Females can live with peaceful fish and in groups of 5 or more, with care. It needs heated water (26 to 28 °C is ideal), a lid and a gentle current.',
         careNotes: 'No 1–2 litre bowls: 15 to 20 litres is the starting point. Below 40 litres, keep it alone.',
       },
+      {
+        locale: 'es',
+        commonName: 'Betta',
+        otherNames: ['Pez luchador de Siam', 'Betta splendens'],
+        region: 'Arrozales y pantanos del Sudeste Asiático',
+        description:
+          'Laberíntido de aletas largas que respira aire de la superficie. El macho es agresivo: pelea con otros machos, persigue a las hembras y no debe compartir el acuario con otros peces. Las hembras pueden convivir con peces pacíficos y en grupo de 5 o más, con precaución. Necesita agua calentada (26 a 28 °C es lo ideal), tapa y corriente suave.',
+        careNotes: 'Nada de "betteras" de 1 a 2 litros: el punto de partida es de 15 a 20 litros. Por debajo de 40 litros, mantenlo solo.',
+      },
     ],
   },
 ];
@@ -341,6 +398,12 @@ const EQUIPMENT = [
         description: 'Provides mechanical, biological and chemical filtration. It is the core piece of equipment in the tank.',
         sizingNote: 'Flow of 5 to 10 times the tank volume per hour.',
       },
+      {
+        locale: 'es',
+        name: 'Filtro',
+        description: 'Realiza la filtración mecánica, biológica y química del agua. Es el equipo central del acuario.',
+        sizingNote: 'Caudal de 5 a 10 veces el volumen del acuario por hora.',
+      },
     ],
   },
   {
@@ -364,6 +427,12 @@ const EQUIPMENT = [
         name: 'Heater with thermostat',
         description: 'Keeps the temperature stable, which tropical fish need.',
         sizingNote: '0.5 to 1 W per litre; in cold rooms, stay close to 1 W/L.',
+      },
+      {
+        locale: 'es',
+        name: 'Calentador con termostato',
+        description: 'Mantiene la temperatura estable, esencial para los peces tropicales.',
+        sizingNote: 'De 0,5 a 1 W por litro; en ambientes fríos, acércate a 1 W/L.',
       },
     ],
   },
@@ -389,6 +458,12 @@ const EQUIPMENT = [
         description: 'An LED light for the plants and to see the fish. In a low-tech tank, 6 to 8 hours a day.',
         sizingNote: 'Rule of thumb for LED in a low-tech tank: 0.25 to 0.5 W per litre. Real output varies with the model, tank height and plants; check the manufacturer’s luminous flux (roughly 20 to 40 lumens per litre for low to medium light plants).',
       },
+      {
+        locale: 'es',
+        name: 'Iluminación',
+        description: 'Pantalla LED para las plantas y para ver los peces. En un acuario low tech, de 6 a 8 horas al día.',
+        sizingNote: 'Referencia para LED en acuario low tech: de 0,25 a 0,5 W por litro. La potencia real varía según el modelo, la altura del acuario y las plantas; revisa el flujo luminoso del fabricante (unos 20 a 40 lúmenes por litro para plantas de luz baja a media).',
+      },
     ],
   },
   {
@@ -407,6 +482,11 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Test kit',
         description: 'Ammonia, nitrite, nitrate and pH tests to follow cycling and water quality.',
+      },
+      {
+        locale: 'es',
+        name: 'Kit de pruebas',
+        description: 'Pruebas de amoniaco, nitrito, nitrato y pH para seguir el ciclado y la calidad del agua.',
       },
     ],
   },
@@ -432,6 +512,12 @@ const EQUIPMENT = [
         description: 'A circulation pump (powerhead) and an air stone with a compressor: they spread water and oxygen through the whole tank.',
         sizingNote: 'Total circulation (filter plus pumps) is 5 to 10 times the tank volume per hour. Only add a pump if the filter alone falls short or leaves dead spots.',
       },
+      {
+        locale: 'es',
+        name: 'Bomba de circulación y aireación',
+        description: 'Bomba de circulación (powerhead) y piedra difusora con compresor, que distribuyen el agua y el oxígeno por todo el acuario.',
+        sizingNote: 'La circulación total (filtro + bombas) es de 5 a 10 veces el volumen por hora. Solo añade una bomba si el filtro por sí solo no alcanza o deja zonas estancadas.',
+      },
     ],
   },
   {
@@ -454,6 +540,12 @@ const EQUIPMENT = [
         description: 'A CO₂ cylinder, regulator and diffuser, with liquid fertilisers: the basis of a high-tech planted tank.',
         sizingNote: 'It is not sized by volume alone: the setting comes from the drop checker (lime green at the end of the photoperiod) and from how the fish respond. A low-tech tank does not need CO₂.',
       },
+      {
+        locale: 'es',
+        name: 'CO₂ y fertilización',
+        description: 'Cilindro, regulador y difusor de CO₂, junto con fertilizantes líquidos: la base del acuario plantado high tech.',
+        sizingNote: 'No se dimensiona solo por volumen: el ajuste viene del drop checker (verde lima al final del fotoperíodo) y de la respuesta de los peces. Un acuario low tech no necesita CO₂.',
+      },
     ],
   },
   {
@@ -474,6 +566,12 @@ const EQUIPMENT = [
         name: 'Substrate and hardscape',
         description: 'Sand, gravel or nutrient-rich substrate, plus driftwood and rocks that shape the tank and give shelter.',
         sizingNote: 'A layer of 3 to 5 cm (thinner at the front, higher at the back). The amount depends on the floor area, not the volume: length × width × layer height.',
+      },
+      {
+        locale: 'es',
+        name: 'Sustrato y hardscape',
+        description: 'Arena, grava o sustrato nutritivo, más troncos y rocas que dan forma y refugio al acuario.',
+        sizingNote: 'Capa de 3 a 5 cm (más fina delante, más alta detrás). La cantidad depende del área del fondo, no del volumen: largo × ancho × altura de la capa.',
       },
     ],
   },
@@ -499,6 +597,12 @@ const EQUIPMENT = [
         description: 'A firm, level stand that holds the full tank. The location decides light, noise, sockets and floor safety.',
         sizingNote: 'Total weight of the set-up tank (water, glass, substrate and decoration): 1.3 to 1.5 kg per litre. The stand and the floor must carry that with room to spare.',
       },
+      {
+        locale: 'es',
+        name: 'Mueble de soporte y ubicación del acuario',
+        description: 'Mueble nivelado y firme que sostiene el acuario lleno. La ubicación define la luz, el ruido, los enchufes y la seguridad del suelo.',
+        sizingNote: 'El peso total del acuario montado (agua, vidrio, sustrato y decoración) es de 1,3 a 1,5 kg por litro. El mueble y el suelo deben soportarlo con margen.',
+      },
     ],
   },
 ];
@@ -513,6 +617,13 @@ export async function seedAquarismo(prisma: PrismaClient) {
       update: {},
       create: { ...f, blogId, translations: { create: translations } },
     });
+    for (const t of translations) {
+      await prisma.aquarismoFamilyTranslation.upsert({
+        where: { familyId_locale: { familyId: f.id, locale: t.locale } },
+        update: {},
+        create: { familyId: f.id, ...t },
+      });
+    }
   }
 
   for (const { translations, ...b } of BIOMES) {
@@ -521,6 +632,13 @@ export async function seedAquarismo(prisma: PrismaClient) {
       update: {},
       create: { ...b, blogId, publication: REVIEWED, translations: { create: translations } },
     });
+    for (const t of translations) {
+      await prisma.aquarismoBiomeTranslation.upsert({
+        where: { biomeId_locale: { biomeId: b.id, locale: t.locale } },
+        update: {},
+        create: { biomeId: b.id, ...t },
+      });
+    }
   }
 
   for (const { translations, biomeIds, ...s } of SPECIES) {
@@ -536,6 +654,13 @@ export async function seedAquarismo(prisma: PrismaClient) {
         biomes: { create: biomeIds.map((biomeId) => ({ biomeId })) },
       },
     });
+    for (const t of translations) {
+      await prisma.aquarismoSpeciesTranslation.upsert({
+        where: { speciesId_locale: { speciesId: s.id, locale: t.locale } },
+        update: {},
+        create: { speciesId: s.id, ...t },
+      });
+    }
   }
 
   for (const { translations, ...e } of EQUIPMENT) {
@@ -544,6 +669,13 @@ export async function seedAquarismo(prisma: PrismaClient) {
       update: {},
       create: { ...e, blogId, publication: REVIEWED, translations: { create: translations } },
     });
+    for (const t of translations) {
+      await prisma.aquarismoEquipmentTranslation.upsert({
+        where: { equipmentId_locale: { equipmentId: e.id, locale: t.locale } },
+        update: {},
+        create: { equipmentId: e.id, ...t },
+      });
+    }
   }
 
   console.log(`  ✓ Aquarismo: ${FAMILIES.length} famílias, ${BIOMES.length} biomas, ${SPECIES.length} espécies, ${EQUIPMENT.length} equipamentos.`);
