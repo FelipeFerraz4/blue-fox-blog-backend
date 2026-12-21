@@ -277,7 +277,7 @@ const POSTS_ES: Record<string, { title: string; description: string }> = {
   },
   '9f000016-28ab-4add-bbbb-112233445566': {
     title: 'Ciprínidos: Rasboras, Barbos y Danios en el Acuario',
-    description: 'Conoce los ciprínidos de acuario: rasboras tranquilas, danios incansables y barbos que van desde pacíficos hasta mordedores de aletas. Cuidados y compatibilidad.',
+    description: 'Conoce los ciprínidos de acuario: rasboras tranquilas, danios incansables y barbos desde pacíficos hasta mordedores de aletas. Cuidados y compatibilidad.',
   },
   '9f000017-28ab-4add-bbbb-112233445566': {
     title: 'Poecílidos: Guppy, Platy, Molly y Cola de Espada',
@@ -329,12 +329,12 @@ const POSTS_ES: Record<string, { title: string; description: string }> = {
   },
 };
 
-const POST_LOCALES: Record<string, Record<string, { title: string; description: string }>> = {
+export const POST_LOCALES: Record<string, Record<string, { title: string; description: string }>> = {
   en: POSTS_EN,
   es: POSTS_ES,
 };
 
-const CATEGORY_LOCALES: Record<string, Record<string, { name: string; description: string }>> = {
+export const CATEGORY_LOCALES: Record<string, Record<string, { name: string; description: string }>> = {
   en: CATEGORIES_EN,
   es: CATEGORIES_ES,
 };
