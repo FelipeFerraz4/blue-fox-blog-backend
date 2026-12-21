@@ -16,6 +16,21 @@ jobs:
     name: Quality Gate
     runs-on: ubuntu-latest
 
+    # Banco descartável para ensaiar o que o container faz ao subir em produção (migrate + seed).
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: blog_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -35,6 +50,15 @@ jobs:
 
       - name: Gerar Prisma Client
         run: npx prisma generate
+
+      # Duas vezes: banco vazio e banco já populado, que é o caso de produção.
+      - name: Ensaiar migrations e seed num banco real
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/blog_ci?schema=public
+        run: |
+          npx prisma migrate deploy
+          npx prisma db seed
+          npx prisma db seed
 
       - name: Rodar testes unitários
         run: npm test
@@ -83,10 +107,28 @@ jobs:
             git reset --hard origin/main
 
             echo "🐳 Recriando containers com Docker Compose..."
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod down || true
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d --build
+            # Constrói antes de trocar os containers: se o build falhar, a versão anterior continua no ar.
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod build
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d
+
+            # `up -d` só diz que o container iniciou. A API roda migrate e seed antes de responder.
+            echo "🩺 Esperando a API ficar saudável..."
+            for i in $(seq 36); do
+              STATUS=$(docker inspect -f '{{.State.Health.Status}}' blue-fox-blog-back-api 2>/dev/null || echo ausente)
+              [ "$STATUS" = healthy ] && break
+              sleep 5
+            done
+            if [ "$STATUS" != healthy ]; then
+              echo "❌ [Deploy] A API não subiu (estado: $STATUS). Últimas linhas do log:"
+              docker logs --tail 80 blue-fox-blog-back-api
+              exit 1
+            fi
 
             echo "🧹 Removendo imagens órfãs/antigas..."
             docker image prune -f
 
             echo "✅ [Deploy] Deploy do Blue Fox Blog Backend concluído com sucesso!"
+
+      # Por fora, como um visitante: pega também falha de proxy, DNS ou certificado.
+      - name: Conferir a API pelo endereço público
+        run: curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --max-time 20 https://blog-api.bluefoxglobalgroup.com/api/health
