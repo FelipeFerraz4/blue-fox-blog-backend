@@ -214,12 +214,12 @@ const CORE_SPECIES = [
     temperament: AquarismoTemperament.PEACEFUL,
     layers: [AquarismoSwimLayer.MIDDLE],
     activity: AquarismoLevel.MEDIUM,
-    difficulty: AquarismoDifficulty.BEGINNER,
+    difficulty: AquarismoDifficulty.INTERMEDIATE,
     diet: AquarismoDiet.OMNIVORE,
     needsPlants: true,
     needsHiding: true,
     breeding: AquarismoBreeding.HARD,
-    imageUrl: 'assets/images/fish/tetra-fish.webp',
+    imageUrl: 'assets/images/fish/paracheirodon-innesi.webp',
     sources: ['https://www.seriouslyfish.com/species/paracheirodon-innesi/', 'https://www.fishbase.se/summary/Paracheirodon-innesi.html'],
     translations: [
       {
@@ -228,8 +228,8 @@ const CORE_SPECIES = [
         otherNames: ['Neon'],
         region: 'Afluentes dos rios Solimões, Purus e Negro (Amazônia)',
         description:
-          'Pequeno tetra de cardume com a faixa azul brilhante e a parte de trás vermelha. Pacífico e resistente quando o aquário já está ciclado, vive melhor em grupos de pelo menos 6 a 10 peixes, em aquários compridos, plantados e com luz não muito forte.',
-        careNotes: 'Só introduza em aquário ciclado e estável. Em grupo pequeno fica tímido e perde a cor.',
+          'Pequeno peixe de cardume da família dos tetras (caracídeos), com a faixa azul brilhante e a parte de trás vermelha. É pacífico, mas sensível a mudanças nos parâmetros da água, por isso só deve ir para um aquário já ciclado e estável. Vive melhor em grupos de pelo menos 6 a 10 peixes, em aquários compridos, plantados e com luz não muito forte.',
+        careNotes: 'Faça trocas parciais de água pequenas e regulares, com água tratada na mesma temperatura do aquário, e evite correções bruscas de pH. Em grupo pequeno fica tímido e perde a cor.',
       },
       {
         locale: 'en',
@@ -237,8 +237,8 @@ const CORE_SPECIES = [
         otherNames: ['Neon'],
         region: 'Tributaries of the Solimões, Purus and Negro rivers (Amazon)',
         description:
-          'A small schooling tetra with a bright blue stripe and a red rear half. Peaceful and hardy once the tank is cycled, it does best in groups of at least 6 to 10 fish, in long, planted tanks with moderate light.',
-        careNotes: 'Only add it to a cycled, stable tank. In small groups it becomes shy and loses its colour.',
+          'A small schooling fish from the tetra family (characins), with a bright blue stripe and a red rear half. It is peaceful but sensitive to changes in water parameters, so it should only go into a cycled, stable tank. It does best in groups of at least 6 to 10 fish, in long, planted tanks with moderate light.',
+        careNotes: 'Do small, regular partial water changes with conditioned water at the same temperature as the tank, and avoid sudden pH corrections. In small groups it becomes shy and loses its colour.',
       },
       {
         locale: 'es',
@@ -246,8 +246,8 @@ const CORE_SPECIES = [
         otherNames: ['Neón'],
         region: 'Afluentes de los ríos Solimões, Purús y Negro (Amazonía)',
         description:
-          'Pequeño tetra de cardumen con una franja azul brillante y la mitad trasera roja. Pacífico y resistente una vez ciclado el acuario, vive mejor en grupos de al menos 6 a 10 peces, en acuarios largos, plantados y con luz moderada.',
-        careNotes: 'Introdúcelo solo en un acuario ciclado y estable. En grupos pequeños se vuelve tímido y pierde color.',
+          'Pequeño pez de cardumen de la familia de los tetras (carácidos), con una franja azul brillante y la mitad trasera roja. Es pacífico, pero sensible a los cambios en los parámetros del agua, por lo que solo debe ir a un acuario ya ciclado y estable. Vive mejor en grupos de al menos 6 a 10 peces, en acuarios largos, plantados y con luz moderada.',
+        careNotes: 'Haz cambios parciales de agua pequeños y regulares, con agua acondicionada a la misma temperatura del acuario, y evita correcciones bruscas de pH. En grupos pequeños se vuelve tímido y pierde color.',
       },
     ],
   },
@@ -284,8 +284,8 @@ const CORE_SPECIES = [
         otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Coridora'],
         region: 'Ampla distribuição na América do Sul, incluindo a bacia amazônica',
         description:
-          'Bagrinho de fundo, pacífico e sociável, que passa o dia revirando o substrato atrás de comida. Precisa de grupo (6 ou mais) e de fundo de areia fina, que não machuca os barbilhões.',
-        careNotes: 'Não é "faxineiro", pois precisa de alimento próprio que afunde (pastilhas de fundo).',
+          'Pequeno bagre de fundo do grupo das coridoras (família dos calictídeos), de cor bronze esverdeada, pacífico e sociável. Como os outros bagres, tem barbilhões (os "bigodes" ao redor da boca), que usa para procurar comida revirando o substrato o dia todo, e o corpo coberto por placas ósseas, como uma armadura. De vez em quando sobe rápido à superfície para engolir ar, o que é normal para a espécie. É uma das coridoras mais resistentes e mais criadas em cativeiro, e também existe uma variedade albina.',
+        careNotes: 'Mantenha um grupo de 6 ou mais, porque é em grupo que a coridora se sente segura e passa o dia ativa, à vista. Ela não é "faxineira" e não vive de restos, então dê comida própria que afunde, como pastilhas de fundo, e confira se a comida chega até ela antes que os outros peixes comam tudo. Use areia fina ou cascalho liso e aspire o fundo nas trocas de água, porque cascalho áspero e sujeira acumulada ferem os barbilhões. Ao pegá-la com rede, cuidado com os espinhos das nadadeiras, que se prendem na malha.',
       },
       {
         locale: 'en',
@@ -293,8 +293,8 @@ const CORE_SPECIES = [
         otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Cory'],
         region: 'Widespread in South America, including the Amazon basin',
         description:
-          'A peaceful, social bottom-dwelling catfish that spends the day sifting the substrate for food. It needs a group (6 or more) and fine sand, which does not hurt its barbels.',
-        careNotes: 'It is not a "cleaner": it needs its own sinking food (bottom wafers).',
+          'A small bottom-dwelling catfish from the corydoras group (armoured catfish family), greenish bronze in colour, peaceful and social. Like other catfish it has barbels (the "whiskers" around its mouth), which it uses to search for food by sifting the substrate all day, and its body is covered in bony plates, like armour. Now and then it darts to the surface to gulp air, which is normal for the species. It is one of the hardiest and most widely bred corydoras, and there is also an albino variety.',
+        careNotes: 'Keep a group of 6 or more, because in a group it feels safe and stays active and in view. It is not a "cleaner" and does not live on leftovers, so give it its own sinking food, such as bottom wafers, and check that the food reaches it before the other fish eat everything. Use fine sand or smooth gravel and vacuum the bottom during water changes, because rough gravel and built-up dirt damage the barbels. When catching it with a net, watch out for the fin spines, which get caught in the mesh.',
       },
       {
         locale: 'es',
@@ -302,8 +302,8 @@ const CORE_SPECIES = [
         otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Corydora'],
         region: 'Amplia distribución en América del Sur, incluida la cuenca amazónica',
         description:
-          'Pequeño pez gato de fondo, pacífico y sociable, que pasa el día removiendo el sustrato en busca de alimento. Necesita grupo (6 o más) y fondo de arena fina, que no lastima sus barbillones.',
-        careNotes: 'No es un "limpiador": necesita alimento propio que se hunda (pastillas de fondo).',
+          'Pequeño pez gato de fondo del grupo de las corydoras (familia de los calíctidos), de color bronce verdoso, pacífico y sociable. Como los demás peces gato, tiene barbillas (los "bigotes" alrededor de la boca), que usa para buscar comida removiendo el sustrato todo el día, y el cuerpo cubierto de placas óseas, como una armadura. De vez en cuando sube rápido a la superficie para tragar aire, algo normal en la especie. Es una de las corydoras más resistentes y más criadas en cautividad, y también existe una variedad albina.',
+        careNotes: 'Mantén un grupo de 6 o más, porque en grupo la corydora se siente segura y pasa el día activa y a la vista. No es un "limpiador" ni vive de restos, así que dale alimento propio que se hunda, como pastillas de fondo, y comprueba que le llegue antes de que los demás peces se lo coman todo. Usa arena fina o grava lisa y sifona el fondo en los cambios de agua, porque la grava áspera y la suciedad acumulada dañan las barbillas. Al atraparla con una red, cuidado con las espinas de las aletas, que se enganchan en la malla.',
       },
     ],
   },
@@ -348,8 +348,8 @@ const CORE_SPECIES = [
         otherNames: ['Peixe-de-briga', 'Betta splendens'],
         region: 'Arrozais e pântanos do Sudeste Asiático',
         description:
-          'Labirintídeo de nadadeiras longas que respira ar da superfície. O macho é agressivo. Ele briga com outros machos, persegue a fêmea e não deve dividir o aquário com outros peixes. As fêmeas podem conviver com peixes pacíficos e em grupo de 5 ou mais, com atenção. Precisa de água aquecida (26 a 28 °C é o ideal), tampa no aquário e corrente fraca.',
-        careNotes: 'Nada de "beteiras" de 1 a 2 litros. O ponto de partida é de 15 a 20 litros. Abaixo de 40 litros, mantenha-o sozinho.',
+          'Peixe de nadadeiras longas que, além das brânquias, respira o ar da superfície por meio de um órgão especial chamado labirinto. O macho é agressivo. Ele briga com outros machos, persegue a fêmea e não deve dividir o aquário com outros peixes. As fêmeas podem conviver com peixes pacíficos e em grupo de 5 ou mais, com atenção. Precisa de água aquecida (26 a 28 °C é o ideal), tampa no aquário e corrente fraca.',
+        careNotes: 'Não use "beteiras" de 1 a 2 litros, onde a água suja e esfria rápido. O ponto de partida é um aquário de 15 a 20 litros, com aquecedor e filtro de corrente fraca, porque as nadadeiras longas o tornam um nadador fraco. Abaixo de 40 litros, mantenha-o sozinho.',
       },
       {
         locale: 'en',
@@ -357,8 +357,8 @@ const CORE_SPECIES = [
         otherNames: ['Siamese fighting fish', 'Betta splendens'],
         region: 'Rice paddies and swamps of Southeast Asia',
         description:
-          'A long-finned labyrinth fish that breathes air at the surface. The male is aggressive: it fights other males, chases females and should not share the tank with other fish. Females can live with peaceful fish and in groups of 5 or more, with care. It needs heated water (26 to 28 °C is ideal), a lid and a gentle current.',
-        careNotes: 'No 1–2 litre bowls: 15 to 20 litres is the starting point. Below 40 litres, keep it alone.',
+          'A long-finned fish that, besides its gills, breathes air at the surface through a special organ called the labyrinth. The male is aggressive: it fights other males, chases females and should not share the tank with other fish. Females can live with peaceful fish and in groups of 5 or more, with care. It needs heated water (26 to 28 °C is ideal), a lid and a gentle current.',
+        careNotes: 'Do not use 1 to 2 litre bowls, where the water gets dirty and cold quickly. The starting point is a 15 to 20 litre tank with a heater and a gentle filter, because its long fins make it a weak swimmer. Below 40 litres, keep it alone.',
       },
       {
         locale: 'es',
@@ -366,8 +366,8 @@ const CORE_SPECIES = [
         otherNames: ['Pez luchador de Siam', 'Betta splendens'],
         region: 'Arrozales y pantanos del Sudeste Asiático',
         description:
-          'Laberíntido de aletas largas que respira aire de la superficie. El macho es agresivo: pelea con otros machos, persigue a las hembras y no debe compartir el acuario con otros peces. Las hembras pueden convivir con peces pacíficos y en grupo de 5 o más, con precaución. Necesita agua calentada (26 a 28 °C es lo ideal), tapa y corriente suave.',
-        careNotes: 'Nada de "betteras" de 1 a 2 litros: el punto de partida es de 15 a 20 litros. Por debajo de 40 litros, mantenlo solo.',
+          'Pez de aletas largas que, además de las branquias, respira el aire de la superficie gracias a un órgano especial llamado laberinto. El macho es agresivo: pelea con otros machos, persigue a las hembras y no debe compartir el acuario con otros peces. Las hembras pueden convivir con peces pacíficos y en grupo de 5 o más, con precaución. Necesita agua calentada (26 a 28 °C es lo ideal), tapa y corriente suave.',
+        careNotes: 'No uses "betteras" de 1 a 2 litros, donde el agua se ensucia y se enfría rápido. El punto de partida es un acuario de 15 a 20 litros, con calentador y filtro de corriente suave, porque sus aletas largas lo hacen un nadador débil. Por debajo de 40 litros, mantenlo solo.',
       },
     ],
   },
