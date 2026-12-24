@@ -30,6 +30,27 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Texto para comparar buscas: sem acentos, minúsculo, hífen como espaço e espaços simples.
+ * Assim "limpa vidro", "Limpa-vidro" e "LIMPA-VIDRO" são o mesmo termo, e "limao" acha "Tetra-limão".
+ */
+export function foldSearchText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Algum dos textos contém o termo (comparação de `foldSearchText`). Termo vazio não casa. */
+export function matchesSearch(values: (string | null | undefined)[], term: string): boolean {
+  const q = foldSearchText(term);
+  if (!q) return false;
+  return values.some((v) => !!v && foldSearchText(v).includes(q));
+}
+
 /** Toda entidade nova precisa da tradução no idioma padrão (é o fallback dos outros). */
 export function requireDefaultTranslation(translations: { locale: string }[] | undefined): void {
   if (!translations?.some((t) => t.locale === DEFAULT_LOCALE)) {
