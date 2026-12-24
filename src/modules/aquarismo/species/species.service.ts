@@ -2,13 +2,28 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { AquarismoPublication, Prisma, Status } from '@prisma/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { TenantContext } from '../../tenant/tenant.context';
-import { assertRange, requireDefaultTranslation, slugify, visibilityWhere } from '../common/catalog.utils';
+import { assertRange, matchesSearch, requireDefaultTranslation, slugify, visibilityWhere } from '../common/catalog.utils';
 import { CreateSpeciesDto, SpeciesQueryDto, SpeciesTranslationDto, UpdateSpeciesDto } from './dto/species.dto';
 import { SPECIES_INCLUDE, SpeciesWithRelations, toSpeciesView } from './species.mapper';
 
 @Injectable()
 export class SpeciesService {
   constructor(private readonly prisma: PrismaService) {}
+
+  /**
+   * Ids das espécies do blog cujo nome científico, nome comum ou nome popular (qualquer idioma) contém o termo,
+   * sem diferenciar acentos, caixa e hífen. Filtra em memória: o catálogo tem dezenas de espécies, e o
+   * Postgres não compara arrays (`other_names`) sem caixa nem acento sem extensão.
+   */
+  private async searchIds(blogId: string, term: string): Promise<string[]> {
+    const rows = await this.prisma.aquarismoSpecies.findMany({
+      where: { blogId },
+      select: { id: true, scientificName: true, translations: { select: { commonName: true, otherNames: true } } },
+    });
+    return rows
+      .filter((r) => matchesSearch([r.scientificName, ...r.translations.flatMap((t) => [t.commonName, ...t.otherNames])], term))
+      .map((r) => r.id);
+  }
 
   /** Lista com filtros (todos opcionais e combináveis). */
   async findAll(query: SpeciesQueryDto, locale: string, canSeeUnpublished = false) {
@@ -26,16 +41,7 @@ export class SpeciesService {
     if (query.noFinNippers) and.push({ finNipper: false });
     if (query.family) and.push({ family: { slug: query.family } });
     if (query.biome) and.push({ biomes: { some: { biome: { slug: query.biome } } } });
-    if (query.q?.trim()) {
-      const q = query.q.trim();
-      and.push({
-        OR: [
-          { scientificName: { contains: q, mode: 'insensitive' } },
-          { translations: { some: { commonName: { contains: q, mode: 'insensitive' } } } },
-          { translations: { some: { otherNames: { has: q } } } },
-        ],
-      });
-    }
+    if (query.q?.trim()) and.push({ id: { in: await this.searchIds(blogId, query.q) } });
 
     const species = await this.prisma.aquarismoSpecies.findMany({
       where: { AND: and },
