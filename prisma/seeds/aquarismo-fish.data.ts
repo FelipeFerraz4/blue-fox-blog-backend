@@ -466,7 +466,7 @@ export const MORE_SPECIES = [
         otherNames: ['Lebiste', 'Barrigudinho'],
         region: 'Norte da América do Sul e Caribe (variedades de criação no mundo todo)',
         description:
-          'Peixe vivíparo colorido e ativo, com machos de cauda larga e fêmeas maiores e mais discretas. Reproduz-se sem esforço, e em poucos meses um casal vira dezenas de peixes. A água precisa ser mais dura e menos ácida que a dos tetras.',
+          'Peixe vivíparo colorido e ativo, em que é fácil diferenciar os sexos: o macho é menor (cerca de 3 cm), tem a cauda larga e colorida e a nadadeira anal fina e pontuda (o gonopódio, usado na reprodução); a fêmea chega a 5 cm, tem o corpo mais cheio, cor discreta, geralmente cinza, e uma mancha escura perto da nadadeira anal quando está com filhotes. Reproduz-se sem esforço, e em poucos meses um casal vira dezenas de peixes. A água precisa ser mais dura e menos ácida que a dos tetras.',
         careNotes: 'Mantenha mais fêmeas que machos (2 a 3 para 1). Sem separar os sexos, planeje o destino dos filhotes.',
       },
       {
@@ -475,7 +475,7 @@ export const MORE_SPECIES = [
         otherNames: ['Millionfish'],
         region: 'Northern South America and the Caribbean (farmed varieties worldwide)',
         description:
-          'A colourful, active live-bearing fish, with wide-tailed males and larger, plainer females. It breeds effortlessly, and within months a pair becomes dozens of fish. The water needs to be harder and less acidic than for tetras.',
+          'A colourful, active live-bearing fish in which the sexes are easy to tell apart: the male is smaller (about 3 cm), with a wide, colourful tail and a thin, pointed anal fin (the gonopodium, used for mating); the female reaches 5 cm, has a fuller body and plain colouring, usually grey, and shows a dark spot near the anal fin when carrying fry. It breeds effortlessly, and within months a pair becomes dozens of fish. The water needs to be harder and less acidic than for tetras.',
         careNotes: 'Keep more females than males (2 to 3 per male). If you do not separate the sexes, plan what to do with the fry.',
       },
       {
@@ -484,7 +484,7 @@ export const MORE_SPECIES = [
         otherNames: ['Lebistes', 'Pez millón'],
         region: 'Norte de América del Sur y el Caribe (variedades de cría en todo el mundo)',
         description:
-          'Pez vivíparo colorido y activo, con machos de cola ancha y hembras más grandes y discretas. Se reproduce sin esfuerzo y en pocos meses una pareja se convierte en decenas de peces. El agua debe ser más dura y menos ácida que la de los tetras.',
+          'Pez vivíparo colorido y activo, en el que es fácil distinguir los sexos: el macho es más pequeño (unos 3 cm), tiene la cola ancha y colorida y la aleta anal fina y puntiaguda (el gonopodio, usado en la reproducción); la hembra llega a 5 cm, tiene el cuerpo más lleno, color discreto, por lo general gris, y una mancha oscura cerca de la aleta anal cuando lleva crías. Se reproduce sin esfuerzo y en pocos meses una pareja se convierte en decenas de peces. El agua debe ser más dura y menos ácida que la de los tetras.',
         careNotes: 'Mantén más hembras que machos (2 a 3 por macho). Si no separas los sexos, planifica qué hacer con los alevines.',
       },
     ],
@@ -522,8 +522,8 @@ export const MORE_SPECIES = [
         otherNames: ['Plati'],
         region: 'Leste do México, Guatemala e Belize',
         description:
-          'Vivíparo robusto e calmo, de corpo arredondado e muitas variedades de cor. Prefere água dura e alcalina e tolera temperaturas um pouco mais baixas que o guppy. Um dos peixes mais perdoadores para quem está começando.',
-        careNotes: 'Como o guppy, reproduz-se fácil. Mais fêmeas que machos diminui a perseguição entre eles.',
+          'Peixe vivíparo, robusto e calmo, de corpo arredondado e muitas variedades de cor. Prefere água dura e alcalina e tolera temperaturas um pouco mais baixas que o guppy. É um dos peixes que melhor aceitam os erros de quem está começando.',
+        careNotes: 'Assim como o guppy, reproduz-se com facilidade, e os machos cortejam as fêmeas o tempo todo; por isso, mantenha mais fêmeas que machos (2 a 3 para 1), o que divide a perseguição.',
       },
       {
         locale: 'en',
@@ -531,8 +531,8 @@ export const MORE_SPECIES = [
         otherNames: ['Platy'],
         region: 'Eastern Mexico, Guatemala and Belize',
         description:
-          'A sturdy, calm live-bearer with a rounded body and many colour varieties. It prefers hard, alkaline water and tolerates slightly lower temperatures than the guppy. One of the most forgiving fish for beginners.',
-        careNotes: 'Like the guppy, it breeds easily: more females than males reduces chasing between them.',
+          'A sturdy, calm live-bearing fish with a rounded body and many colour varieties. It prefers hard, alkaline water and tolerates slightly lower temperatures than the guppy. It is one of the fish that best tolerates beginner mistakes.',
+        careNotes: 'Like the guppy, it breeds easily, and males court the females all the time, so keep more females than males (2 to 3 per male) to spread out the chasing.',
       },
       {
         locale: 'es',
@@ -540,8 +540,8 @@ export const MORE_SPECIES = [
         otherNames: ['Pez platy'],
         region: 'Este de México, Guatemala y Belice',
         description:
-          'Vivíparo robusto y tranquilo, de cuerpo redondeado y muchas variedades de color. Prefiere agua dura y alcalina y tolera temperaturas algo más bajas que el guppy. Es uno de los peces más tolerantes para principiantes.',
-        careNotes: 'Al igual que el guppy, se reproduce con facilidad: mantener más hembras que machos reduce la persecución entre ellos.',
+          'Pez vivíparo, robusto y tranquilo, de cuerpo redondeado y muchas variedades de color. Prefiere agua dura y alcalina y tolera temperaturas algo más bajas que el guppy. Es uno de los peces que mejor toleran los errores de quien empieza.',
+        careNotes: 'Al igual que el guppy, se reproduce con facilidad y los machos cortejan a las hembras todo el tiempo; por eso, mantén más hembras que machos (2 a 3 por macho), lo que reparte la persecución.',
       },
     ],
   },
@@ -578,7 +578,7 @@ export const MORE_SPECIES = [
         otherNames: ['Molinésia'],
         region: 'México até o norte da Colômbia, em água doce e salobra',
         description:
-          'Vivíparo maior que o guppy e o platy, que gosta de comer algas e vegetais. Prefere água muito dura e alcalina, podendo até receber um pouco de sal. É ativo e os machos assediam bastante as fêmeas.',
+          'Peixe vivíparo maior que o guppy e o platy, que gosta de comer algas e vegetais. Prefere água muito dura e alcalina, podendo até receber um pouco de sal. É ativo e os machos assediam bastante as fêmeas.',
         careNotes: 'Precisa de aquário maior do que sugere seu tamanho e de dieta com vegetais. Mais fêmeas que machos.',
       },
       {
@@ -587,7 +587,7 @@ export const MORE_SPECIES = [
         otherNames: ['Molly'],
         region: 'Mexico to northern Colombia, in fresh and brackish water',
         description:
-          'A live-bearer larger than the guppy and platy, which likes to graze on algae and vegetables. It prefers very hard, alkaline water and can even take a little salt. It is active and males harass females a lot.',
+          'A live-bearing fish larger than the guppy and platy, which likes to graze on algae and vegetables. It prefers very hard, alkaline water and can even take a little salt. It is active and males harass females a lot.',
         careNotes: 'It needs a larger tank than its size suggests and a diet with vegetables. More females than males.',
       },
       {
@@ -596,7 +596,7 @@ export const MORE_SPECIES = [
         otherNames: ['Molinezia'],
         region: 'Desde México hasta el norte de Colombia, en agua dulce y salobre',
         description:
-          'Vivíparo más grande que el guppy y el platy, al que le gusta comer algas y vegetales. Prefiere agua muy dura y alcalina, e incluso tolera un poco de sal. Es activo y los machos acosan bastante a las hembras.',
+          'Pez vivíparo más grande que el guppy y el platy, al que le gusta comer algas y vegetales. Prefiere agua muy dura y alcalina, e incluso tolera un poco de sal. Es activo y los machos acosan bastante a las hembras.',
         careNotes: 'Necesita un acuario más grande de lo que sugiere su tamaño y una dieta con vegetales. Mantén más hembras que machos.',
       },
     ],
@@ -636,7 +636,7 @@ export const MORE_SPECIES = [
         otherNames: ['Espada', 'Swordtail'],
         region: 'Leste do México, Belize, Guatemala e Honduras',
         description:
-          'Vivíparo esguio, cujo macho tem o prolongamento da cauda em forma de espada. É o maior dos poecilídeos do escopo e muito ativo. Os machos disputam território entre si, então convém ter só um macho para várias fêmeas.',
+          'Peixe vivíparo esguio, cujo macho tem o prolongamento da cauda em forma de espada. É o maior dos poecilídeos do escopo e muito ativo. Os machos disputam território entre si, então convém ter só um macho para várias fêmeas.',
         careNotes: 'Salta, então tampe o aquário. Dê espaço de nado e plantas altas para a fêmea escapar do macho.',
       },
       {
@@ -645,7 +645,7 @@ export const MORE_SPECIES = [
         otherNames: ['Swordtail'],
         region: 'Eastern Mexico, Belize, Guatemala and Honduras',
         description:
-          'A slender live-bearer whose male has a sword-shaped tail extension. It is the largest livebearer in the starter scope and very active. Males compete for territory, so it is best to keep a single male with several females.',
+          'A slender live-bearing fish whose male has a sword-shaped tail extension. It is the largest livebearer in the starter scope and very active. Males compete for territory, so it is best to keep a single male with several females.',
         careNotes: 'It jumps: cover the tank. Give swimming space and tall plants so the female can escape the male.',
       },
       {
@@ -654,7 +654,7 @@ export const MORE_SPECIES = [
         otherNames: ['Pez espada', 'Xifo'],
         region: 'Este de México, Belice, Guatemala y Honduras',
         description:
-          'Vivíparo esbelto cuyo macho tiene una prolongación de la cola en forma de espada. Es el mayor de los pecílidos de esta selección y muy activo. Los machos compiten por territorio, por lo que conviene tener un solo macho con varias hembras.',
+          'Pez vivíparo esbelto cuyo macho tiene una prolongación de la cola en forma de espada. Es el mayor de los pecílidos de esta selección y muy activo. Los machos compiten por territorio, por lo que conviene tener un solo macho con varias hembras.',
         careNotes: 'Salta, así que tapa el acuario. Brinda espacio para nadar y plantas altas para que las hembras puedan escapar del macho.',
       },
     ],
@@ -926,7 +926,7 @@ export const MORE_SPECIES = [
         otherNames: ['Colisa', 'Dwarf gourami'],
         region: 'Índia, Bangladesh e Paquistão',
         description:
-          'Labirintídeo colorido, de movimentos calmos, que respira ar da superfície. Convive bem com peixes pequenos e pacíficos, mas é sensível a doenças quando criado em escala comercial, e o macho pode ser territorial com outros labirintídeos.',
+          'Peixe labirintídeo, colorido e de movimentos calmos, que respira ar da superfície. Convive bem com peixes pequenos e pacíficos, mas é sensível a doenças quando criado em escala comercial, e o macho pode ser territorial com outros labirintídeos.',
         careNotes: 'Compre em loja de confiança e quarentene antes de juntar. Plantas flutuantes e tampa, para não esfriar o ar que ele respira.',
       },
       {
@@ -944,7 +944,7 @@ export const MORE_SPECIES = [
         otherNames: ['Colisa lalia', 'Colisa'],
         region: 'India, Bangladés y Pakistán',
         description:
-          'Laberíntido colorido, de movimientos tranquilos, que respira aire de la superficie. Convive bien con peces pequeños y pacíficos, pero es propenso a enfermedades cuando se cría a gran escala, y el macho puede ser territorial con otros laberíntidos.',
+          'Pez laberíntido, colorido y de movimientos tranquilos, que respira aire de la superficie. Convive bien con peces pequeños y pacíficos, pero es propenso a enfermedades cuando se cría a gran escala, y el macho puede ser territorial con otros laberíntidos.',
         careNotes: 'Compra en una tienda de confianza y haz cuarentena antes de introducirlo. Plantas flotantes y tapa para que no se enfríe el aire que respira.',
       },
     ],

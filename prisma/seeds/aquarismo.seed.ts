@@ -348,7 +348,7 @@ const CORE_SPECIES = [
         otherNames: ['Peixe-de-briga', 'Betta splendens'],
         region: 'Arrozais e pântanos do Sudeste Asiático',
         description:
-          'Labirintídeo de nadadeiras longas que respira ar da superfície. O macho é agressivo. Ele briga com outros machos, persegue a fêmea e não deve dividir o aquário com outros peixes. As fêmeas podem conviver com peixes pacíficos e em grupo de 5 ou mais, com atenção. Precisa de água aquecida (26 a 28 °C é o ideal), tampa no aquário e corrente fraca.',
+          'Peixe labirintídeo de nadadeiras longas, que respira ar da superfície. O macho é agressivo. Ele briga com outros machos, persegue a fêmea e não deve dividir o aquário com outros peixes. As fêmeas podem conviver com peixes pacíficos e em grupo de 5 ou mais, com atenção. Precisa de água aquecida (26 a 28 °C é o ideal), tampa no aquário e corrente fraca.',
         careNotes: 'Nada de "beteiras" de 1 a 2 litros. O ponto de partida é de 15 a 20 litros. Abaixo de 40 litros, mantenha-o sozinho.',
       },
       {
@@ -366,7 +366,7 @@ const CORE_SPECIES = [
         otherNames: ['Pez luchador de Siam', 'Betta splendens'],
         region: 'Arrozales y pantanos del Sudeste Asiático',
         description:
-          'Laberíntido de aletas largas que respira aire de la superficie. El macho es agresivo: pelea con otros machos, persigue a las hembras y no debe compartir el acuario con otros peces. Las hembras pueden convivir con peces pacíficos y en grupo de 5 o más, con precaución. Necesita agua calentada (26 a 28 °C es lo ideal), tapa y corriente suave.',
+          'Pez laberíntido de aletas largas, que respira aire de la superficie. El macho es agresivo: pelea con otros machos, persigue a las hembras y no debe compartir el acuario con otros peces. Las hembras pueden convivir con peces pacíficos y en grupo de 5 o más, con precaución. Necesita agua calentada (26 a 28 °C es lo ideal), tapa y corriente suave.',
         careNotes: 'Nada de "betteras" de 1 a 2 litros: el punto de partida es de 15 a 20 litros. Por debajo de 40 litros, mantenlo solo.',
       },
     ],
