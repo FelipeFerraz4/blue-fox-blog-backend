@@ -68,6 +68,7 @@ const BIOMES = [
   {
     id: 'ab000001-28ab-4add-aaaa-112233445566',
     slug: 'amazonia',
+    imageUrl: 'assets/images/aquariums/aquarium5.webp',
     tempMinC: 24,
     tempMaxC: 28,
     phMin: 5,
@@ -110,6 +111,7 @@ const BIOMES = [
   {
     id: 'ab000002-28ab-4add-aaaa-112233445566',
     slug: 'sudeste-asiatico',
+    imageUrl: 'assets/images/fish/betta_fish_natural_habitat.webp',
     tempMinC: 24,
     tempMaxC: 30,
     phMin: 6,
@@ -152,6 +154,7 @@ const BIOMES = [
   {
     id: 'ab000003-28ab-4add-aaaa-112233445566',
     slug: 'lagos-africanos',
+    imageUrl: 'assets/images/aquariums/african-lakes-biome.webp',
     tempMinC: 24,
     tempMaxC: 28,
     phMin: 7.7,
