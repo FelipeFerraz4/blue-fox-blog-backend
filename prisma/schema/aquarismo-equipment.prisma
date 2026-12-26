@@ -18,6 +18,8 @@ model AquarismoEquipment {
   sizingMax   Float?                 @map("sizing_max")
   /// Slug do artigo-guia do Aquarismo (ligação só por slug, sem FK para posts).
   guideSlug   String?                @map("guide_slug") @db.VarChar(255)
+  /// Caminho da imagem do equipamento (ex.: assets/images/equipment/filtro.webp).
+  imageUrl    String?                @map("image_url") @db.VarChar(255)
   publication AquarismoPublication   @default(DRAFT)
   status      Status                 @default(ACTIVE)
   createdAt   DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
