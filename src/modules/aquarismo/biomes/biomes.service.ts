@@ -74,6 +74,15 @@ export class BiomesService {
     await this.prisma.aquarismoBiome.update({ where: { id }, data: { status } });
   }
 
+  /** Soma uma visita à página publicada. Em SQL para não mexer no `updatedAt`. */
+  async incrementViews(slug: string) {
+    const blogId = TenantContext.getTenantId();
+    const changed = await this.prisma.$executeRaw`
+      UPDATE aquarismo_biomes SET views = views + 1
+      WHERE slug = ${slug} AND blog_id = ${blogId}::uuid AND status = 'ACTIVE' AND publication = 'PUBLISHED'`;
+    if (!changed) throw new NotFoundException(`Biome not found: ${slug}`);
+  }
+
   private async getOne(where: { id?: string; slug?: string }, canSeeUnpublished: boolean) {
     const blogId = TenantContext.getTenantId();
     const biome = await this.prisma.aquarismoBiome.findFirst({

@@ -20,6 +20,7 @@ model AquarismoBiome {
 
   techLevel   AquarismoTechLevel   @default(LOW) @map("tech_level")
   imageUrl    String?              @map("image_url") @db.VarChar(255)
+  views       Int                  @default(0)
   publication AquarismoPublication @default(DRAFT)
   status      Status               @default(ACTIVE)
   createdAt   DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
