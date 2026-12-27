@@ -382,6 +382,7 @@ const EQUIPMENT = [
   {
     id: 'ae000001-28ab-4add-aaaa-112233445566',
     slug: 'filtro',
+    imageUrl: 'assets/images/equipment/filtro.webp',
     type: AquarismoEquipmentType.FILTER,
     waterTypes: [AquarismoWaterType.FRESH],
     sizingUnit: AquarismoSizingUnit.TURNOVER_PER_HOUR,
@@ -412,6 +413,7 @@ const EQUIPMENT = [
   {
     id: 'ae000002-28ab-4add-aaaa-112233445566',
     slug: 'aquecedor',
+    imageUrl: 'assets/images/equipment/aquecedor.webp',
     type: AquarismoEquipmentType.HEATER,
     waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
     sizingUnit: AquarismoSizingUnit.WATTS_PER_LITER,
@@ -442,6 +444,7 @@ const EQUIPMENT = [
   {
     id: 'ae000003-28ab-4add-aaaa-112233445566',
     slug: 'iluminacao',
+    imageUrl: 'assets/images/equipment/iluminacao.webp',
     type: AquarismoEquipmentType.LIGHTING,
     waterTypes: [AquarismoWaterType.FRESH],
     sizingUnit: AquarismoSizingUnit.WATTS_PER_LITER,
@@ -472,6 +475,7 @@ const EQUIPMENT = [
   {
     id: 'ae000004-28ab-4add-aaaa-112233445566',
     slug: 'kit-de-testes',
+    imageUrl: 'assets/images/equipment/kit-de-testes.webp',
     type: AquarismoEquipmentType.TEST_KIT,
     waterTypes: [AquarismoWaterType.FRESH],
     guideSlug: 'water-test-kits-conditioners-guide',
@@ -496,6 +500,7 @@ const EQUIPMENT = [
   {
     id: 'ae000005-28ab-4add-aaaa-112233445566',
     slug: 'bomba-de-circulacao',
+    imageUrl: 'assets/images/equipment/bomba-de-circulacao.webp',
     type: AquarismoEquipmentType.PUMP,
     waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
     sizingUnit: AquarismoSizingUnit.TURNOVER_PER_HOUR,
@@ -526,6 +531,7 @@ const EQUIPMENT = [
   {
     id: 'ae000006-28ab-4add-aaaa-112233445566',
     slug: 'co2-e-fertilizacao',
+    imageUrl: 'assets/images/equipment/co2-e-fertilizacao.webp',
     type: AquarismoEquipmentType.CO2,
     waterTypes: [AquarismoWaterType.FRESH],
     techLevel: AquarismoTechLevel.HIGH,
@@ -554,6 +560,7 @@ const EQUIPMENT = [
   {
     id: 'ae000007-28ab-4add-aaaa-112233445566',
     slug: 'substrato-e-hardscape',
+    imageUrl: 'assets/images/equipment/substrato-e-hardscape.webp',
     type: AquarismoEquipmentType.SUBSTRATE,
     waterTypes: [AquarismoWaterType.FRESH],
     guideSlug: 'aquarium-substrate-hardscape-guide',
@@ -581,6 +588,7 @@ const EQUIPMENT = [
   {
     id: 'ae000008-28ab-4add-aaaa-112233445566',
     slug: 'movel-de-suporte',
+    imageUrl: 'assets/images/equipment/movel-de-suporte.webp',
     type: AquarismoEquipmentType.OTHER,
     waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
     sizingUnit: AquarismoSizingUnit.KG_PER_LITER,
