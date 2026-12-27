@@ -15,7 +15,7 @@ export class DashboardController {
   @ApiOperation({
     summary: 'Admin dashboard numbers',
     description:
-      'Posts by category (published/drafts) and most read; species by publication, family and biome, ' +
+      'Posts by category (published/drafts, views); views of every public page (total, average, top-5 average, ranking); content by publication status; species by publication, family and biome, ' +
       'and species without review for months; "Build your aquarium" usage (started, completed, PDFs, top biomes and species); ' +
       'reports by status, pending and latest.',
   })

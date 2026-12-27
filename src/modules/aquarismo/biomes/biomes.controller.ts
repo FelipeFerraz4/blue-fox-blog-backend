@@ -37,6 +37,17 @@ export class BiomesController {
     return this.biomes.findBySlug(slug, locale, canSeeUnpublished(user));
   }
 
+  @Patch('views/:slug')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Increment biome views by slug (public)' })
+  @ApiParam({ name: 'slug', example: 'amazonia' })
+  @ApiResponse({ status: 204, description: 'View counted' })
+  @ApiResponse({ status: 404, description: 'Biome not found' })
+  incrementViews(@Param('slug') slug: string) {
+    return this.biomes.incrementViews(slug);
+  }
+
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @Roles(...WRITE_ROLES)

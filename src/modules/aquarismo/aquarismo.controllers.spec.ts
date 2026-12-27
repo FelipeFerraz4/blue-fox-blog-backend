@@ -22,7 +22,7 @@ describe('Aquarismo controllers (HTTP)', () => {
     incrementViews: jest.fn().mockResolvedValue(undefined),
   };
   const compatibility = { check: jest.fn().mockResolvedValue({ level: 'COMPATIBLE' }) };
-  const equipment = { findAll: jest.fn().mockResolvedValue([]), findBySlug: jest.fn().mockResolvedValue({}), update: jest.fn().mockResolvedValue({}) };
+  const equipment = { findAll: jest.fn().mockResolvedValue([]), findBySlug: jest.fn().mockResolvedValue({}), update: jest.fn().mockResolvedValue({}), incrementViews: jest.fn().mockResolvedValue(undefined) };
   const UUID = '9f000004-28ab-4add-bbbb-112233445566';
 
   beforeAll(async () => {
@@ -109,5 +109,10 @@ describe('Aquarismo controllers (HTTP)', () => {
     await request(app.getHttpServer()).put(`/v1/aquarismo/equipment/${UUID}`).send({ imageUrl: 'assets/images/equipment/filtro.webp' }).expect(200);
     expect(equipment.update.mock.calls[0][1]).toMatchObject({ imageUrl: 'assets/images/equipment/filtro.webp' });
     await request(app.getHttpServer()).put(`/v1/aquarismo/equipment/${UUID}`).send({ imageUrl: 'x'.repeat(256) }).expect(400);
+  });
+
+  it('counts a view of an equipment page by slug', async () => {
+    await request(app.getHttpServer()).patch('/v1/aquarismo/equipment/views/aquecedor').expect(204);
+    expect(equipment.incrementViews).toHaveBeenCalledWith('aquecedor');
   });
 });
