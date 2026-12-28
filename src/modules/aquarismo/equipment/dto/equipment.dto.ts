@@ -107,6 +107,12 @@ export class CreateEquipmentDto {
   @MaxLength(255)
   guideSlug?: string;
 
+  @ApiPropertyOptional({ example: 'assets/images/equipment/filtro.webp' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  imageUrl?: string;
+
   @ApiPropertyOptional({ enum: AquarismoPublication, default: AquarismoPublication.DRAFT })
   @IsOptional()
   @IsEnum(AquarismoPublication)

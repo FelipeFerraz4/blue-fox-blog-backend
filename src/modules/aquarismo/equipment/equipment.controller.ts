@@ -46,6 +46,17 @@ export class EquipmentController {
     return this.equipment.findBySlug(slug, locale, canSeeUnpublished(user), query.volume);
   }
 
+  @Patch('views/:slug')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Increment equipment views by slug (public)' })
+  @ApiParam({ name: 'slug', example: 'aquecedor' })
+  @ApiResponse({ status: 204, description: 'View counted' })
+  @ApiResponse({ status: 404, description: 'Equipment not found' })
+  incrementViews(@Param('slug') slug: string) {
+    return this.equipment.incrementViews(slug);
+  }
+
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @Roles(...WRITE_ROLES)
