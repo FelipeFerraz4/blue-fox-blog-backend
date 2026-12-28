@@ -118,7 +118,15 @@ export class EquipmentService {
   }
 
   private translationData(t: EquipmentTranslationDto) {
-    return { locale: t.locale, name: t.name, description: t.description, sizingNote: t.sizingNote ?? null };
+    return {
+      locale: t.locale,
+      name: t.name,
+      description: t.description,
+      sizingNote: t.sizingNote ?? null,
+      howItWorks: t.howItWorks ?? null,
+      types: t.types ?? null,
+      howToUse: t.howToUse ?? null,
+    };
   }
 
   private toView(e: EquipmentWithTranslations, locale: string, volume?: number) {
@@ -130,6 +138,9 @@ export class EquipmentService {
       name: t?.name ?? e.slug,
       description: t?.description ?? '',
       sizingNote: t?.sizingNote ?? null,
+      howItWorks: t?.howItWorks ?? null,
+      types: t?.types ?? null,
+      howToUse: t?.howToUse ?? null,
       recommended: volume != null ? recommendedFor(e, volume) : null,
     };
   }
