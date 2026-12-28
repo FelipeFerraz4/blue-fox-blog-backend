@@ -48,6 +48,21 @@ export class EquipmentTranslationDto {
   @IsOptional()
   @IsString()
   sizingNote?: string;
+
+  @ApiPropertyOptional({ description: 'What it is and how it works; one paragraph per line.' })
+  @IsOptional()
+  @IsString()
+  howItWorks?: string;
+
+  @ApiPropertyOptional({ description: 'Types and the ranges you find; one item per line.' })
+  @IsOptional()
+  @IsString()
+  types?: string;
+
+  @ApiPropertyOptional({ description: 'How to use it, step by step; one step per line.' })
+  @IsOptional()
+  @IsString()
+  howToUse?: string;
 }
 
 export class CreateEquipmentDto {

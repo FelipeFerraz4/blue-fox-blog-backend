@@ -40,6 +40,12 @@ model AquarismoEquipmentTranslation {
   name        String  @db.VarChar(160)
   description String  @db.Text
   sizingNote  String? @map("sizing_note") @db.Text
+  /// O que é e como funciona (um parágrafo por linha).
+  howItWorks  String? @map("how_it_works") @db.Text
+  /// Tipos e faixas que se encontram (um item por linha).
+  types       String? @db.Text
+  /// Como usar, passo a passo (um passo por linha).
+  howToUse    String? @map("how_to_use") @db.Text
 
   equipment AquarismoEquipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 
