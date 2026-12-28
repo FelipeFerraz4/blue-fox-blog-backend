@@ -138,6 +138,8 @@ export class BiomesService {
           slug: s.slug,
           scientificName: s.scientificName,
           commonName: pickTranslation(s.translations, locale)?.commonName ?? s.scientificName,
+          imageUrl: s.imageUrl,
+          adultSizeCm: s.adultSizeCm,
         })),
     };
   }
