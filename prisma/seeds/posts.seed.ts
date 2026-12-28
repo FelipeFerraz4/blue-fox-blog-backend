@@ -303,7 +303,7 @@ export const POSTS_SEED = [
     categoryId: 'c5555555-28ab-4add-aaaa-112233445566',
     title: 'Aquário dos Lagos Africanos: Rochas, Água Dura e Ciclídeos',
     description: 'Monte um aquário inspirado nos lagos Malawi e Tanganica, com água dura e alcalina, rochas, filtragem generosa e ciclídeos coloridos.',
-    imageUrl: 'assets/images/aquariums/african-lakes-biome.webp',
+    imageUrl: 'assets/images/aquariums/african-lakes-rockscape-cichlids.webp',
     slug: 'african-lakes-biome-aquarium',
     readingTime: '4 min',
     published: false,
