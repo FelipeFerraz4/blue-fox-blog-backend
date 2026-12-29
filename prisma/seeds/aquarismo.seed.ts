@@ -161,6 +161,8 @@ const BIOMES = [
     phMax: 8.6,
     ghMin: 10,
     ghMax: 20,
+    khMin: 6,
+    khMax: 10,
     current: AquarismoLevel.MEDIUM,
     light: AquarismoLevel.MEDIUM,
     techLevel: AquarismoTechLevel.LOW,
