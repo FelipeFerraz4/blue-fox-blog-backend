@@ -534,7 +534,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000014-28ab-4add-aaaa-112233445566',
     slug: 'filtro-sump',
-    imageUrl: 'assets/images/equipment/sump-filter1.webp',
+    imageUrl: 'assets/images/equipment/filtro-sump.webp',
     type: AquarismoEquipmentType.FILTER,
     waterTypes: FRESH_SALT,
     techLevel: AquarismoTechLevel.HIGH,
