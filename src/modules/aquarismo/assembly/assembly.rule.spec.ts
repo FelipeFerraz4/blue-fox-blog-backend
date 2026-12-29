@@ -176,13 +176,14 @@ describe('buildReview', () => {
   it('collapses several filter types into one item and leaves out CO2, fertilizer and hardscape', () => {
     const filter = (slug: string, name: string): AssemblyEquipment => ({ type: 'FILTER', slug, name, description: '', sizingNote: null, guideSlug: 'how-to-choose-aquarium-filter', recommended: { volumeL: 100, min: 500, max: 1000, unit: 'L/h' } });
     const other = (type: string, slug: string): AssemblyEquipment => ({ type, slug, name: slug, description: '', sizingNote: null, guideSlug: null, recommended: null });
-    const equipment = [filter('filtro-esponja', 'Filtro de esponja'), filter('filtro-hang-on', 'Filtro hang-on'), heater, other('CO2', 'co2-liquido'), other('FERTILIZER', 'fertilizante-liquido'), other('HARDSCAPE', 'hardscape')];
+    const equipment = [filter('filtro-esponja', 'Filtro de esponja'), filter('filtro-hang-on', 'Filtro hang-on'), heater, other('CO2', 'co2-liquido'), other('FERTILIZER', 'fertilizante-liquido'), other('HARDSCAPE', 'rochas')];
     const r = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 100 }, [neon], { equipment });
     const keys = r.shoppingList.map((s) => s.key);
     expect(keys.filter((k) => k === 'filter')).toHaveLength(1);
     expect(keys).not.toEqual(expect.arrayContaining(['filtro-esponja']));
     expect(keys).not.toEqual(expect.arrayContaining(['co2-liquido']));
     expect(keys).not.toEqual(expect.arrayContaining(['fertilizante-liquido']));
+    expect(keys).not.toContain('rochas');
     expect(keys.filter((k) => k === 'hardscape')).toHaveLength(1);
     expect(r.shoppingList.find((s) => s.key === 'filter')).toMatchObject({
       label: 'Filtro',
