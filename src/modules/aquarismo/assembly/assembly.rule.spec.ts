@@ -173,6 +173,30 @@ describe('buildReview', () => {
     expect(r.shoppingList.filter((s) => s.key === 'substrate')).toHaveLength(1);
   });
 
+  it('collapses several filter types into one item and leaves out CO2, fertilizer and hardscape', () => {
+    const filter = (slug: string, name: string): AssemblyEquipment => ({ type: 'FILTER', slug, name, description: '', sizingNote: null, guideSlug: 'how-to-choose-aquarium-filter', recommended: { volumeL: 100, min: 500, max: 1000, unit: 'L/h' } });
+    const other = (type: string, slug: string): AssemblyEquipment => ({ type, slug, name: slug, description: '', sizingNote: null, guideSlug: null, recommended: null });
+    const equipment = [filter('filtro-esponja', 'Filtro de esponja'), filter('filtro-hang-on', 'Filtro hang-on'), heater, other('CO2', 'co2-liquido'), other('FERTILIZER', 'fertilizante-liquido'), other('HARDSCAPE', 'hardscape')];
+    const r = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 100 }, [neon], { equipment });
+    const keys = r.shoppingList.map((s) => s.key);
+    expect(keys.filter((k) => k === 'filter')).toHaveLength(1);
+    expect(keys).not.toEqual(expect.arrayContaining(['filtro-esponja']));
+    expect(keys).not.toEqual(expect.arrayContaining(['co2-liquido']));
+    expect(keys).not.toEqual(expect.arrayContaining(['fertilizante-liquido']));
+    expect(keys.filter((k) => k === 'hardscape')).toHaveLength(1);
+    expect(r.shoppingList.find((s) => s.key === 'filter')).toMatchObject({
+      label: 'Filtro',
+      guideSlug: 'how-to-choose-aquarium-filter',
+      detail: '500–1000 L/h. Opções para este volume: Filtro de esponja, Filtro hang-on. Escolha pelo guia de filtros.',
+    });
+  });
+
+  it('keeps a single filter as its own item', () => {
+    const only: AssemblyEquipment = { type: 'FILTER', slug: 'filtro-canister', name: 'Filtro externo', description: '', sizingNote: null, guideSlug: null, recommended: { volumeL: 100, min: 500, max: 1000, unit: 'L/h' } };
+    const r = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 100 }, [neon], { equipment: [only] });
+    expect(r.shoppingList.find((s) => s.key === 'filtro-canister')!.label).toBe('Filtro externo');
+  });
+
   it('plans cycling and stocking in two groups, splitting each species in half', () => {
     const r = review({ species: [{ slug: 'neon', count: 9 }, { slug: 'angel', count: 1 }], volumeL: 300 }, [neon, angel]);
     expect(r.schedule.map((s) => s.key)).toEqual(['SETUP', 'CYCLING', 'FIRST_GROUP', 'SECOND_GROUP', 'ROUTINE']);
