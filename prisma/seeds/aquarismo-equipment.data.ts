@@ -619,7 +619,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000015-28ab-4add-aaaa-112233445566',
     slug: 'bomba-de-ar',
-    imageUrl: 'assets/images/equipment/aquarium-air-pump1.webp',
+    imageUrl: 'assets/images/equipment/bomba-de-ar.webp',
     type: AquarismoEquipmentType.PUMP,
     waterTypes: FRESH_SALT,
     sizingUnit: AquarismoSizingUnit.NONE,
@@ -700,7 +700,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000016-28ab-4add-aaaa-112233445566',
     slug: 'co2-pressurizado',
-    imageUrl: 'assets/images/equipment/co2-drop-checker-diffuser.webp',
+    imageUrl: 'assets/images/equipment/co2-pressurizado.webp',
     type: AquarismoEquipmentType.CO2,
     waterTypes: FRESH,
     techLevel: AquarismoTechLevel.HIGH,
@@ -786,7 +786,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000017-28ab-4add-aaaa-112233445566',
     slug: 'co2-liquido',
-    imageUrl: null,
+    imageUrl: 'assets/images/equipment/co2-liquido.webp',
     type: AquarismoEquipmentType.CO2,
     waterTypes: FRESH,
     sizingUnit: AquarismoSizingUnit.NONE,
@@ -866,7 +866,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000018-28ab-4add-aaaa-112233445566',
     slug: 'fertilizante-liquido',
-    imageUrl: null,
+    imageUrl: 'assets/images/equipment/fertilizante-liquido.webp',
     type: AquarismoEquipmentType.FERTILIZER,
     waterTypes: FRESH,
     sizingUnit: AquarismoSizingUnit.NONE,
@@ -949,7 +949,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000019-28ab-4add-aaaa-112233445566',
     slug: 'fertilizante-de-raiz',
-    imageUrl: null,
+    imageUrl: 'assets/images/equipment/fertilizante-de-raiz.webp',
     type: AquarismoEquipmentType.FERTILIZER,
     waterTypes: FRESH,
     sizingUnit: AquarismoSizingUnit.NONE,
@@ -1030,7 +1030,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000020-28ab-4add-aaaa-112233445566',
     slug: 'substrato',
-    imageUrl: null,
+    imageUrl: 'assets/images/equipment/substrato.webp',
     type: AquarismoEquipmentType.SUBSTRATE,
     waterTypes: FRESH,
     guideSlug: 'aquarium-substrate-hardscape-guide',
@@ -1112,7 +1112,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000021-28ab-4add-aaaa-112233445566',
     slug: 'rochas',
-    imageUrl: null,
+    imageUrl: 'assets/images/equipment/rochas.webp',
     type: AquarismoEquipmentType.HARDSCAPE,
     waterTypes: FRESH,
     guideSlug: 'aquarium-substrate-hardscape-guide',
@@ -1191,7 +1191,7 @@ export const MORE_EQUIPMENT = [
   {
     id: 'ae000022-28ab-4add-aaaa-112233445566',
     slug: 'tronco',
-    imageUrl: null,
+    imageUrl: 'assets/images/equipment/tronco.webp',
     type: AquarismoEquipmentType.HARDSCAPE,
     waterTypes: FRESH,
     guideSlug: 'aquarium-substrate-hardscape-guide',
