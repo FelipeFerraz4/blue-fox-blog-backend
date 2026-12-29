@@ -26,6 +26,9 @@ export const ASSEMBLY_THRESHOLDS = {
   sandKgPerLiter: 1.5,
 } as const;
 
+/** Tipos de equipamento que entram na lista de compras do "Monte seu aquário". */
+const SHOPPING_TYPES = ['FILTER', 'HEATER', 'LIGHTING', 'TEST_KIT', 'PUMP', 'OTHER'];
+
 export type AlertLevel = 'PROBLEM' | 'ATTENTION' | 'INFO';
 export type CompatLevel = 'COMPATIBLE' | 'ATTENTION' | 'INCOMPATIBLE';
 
@@ -225,6 +228,19 @@ export function buildReview(ctx: ReviewContext) {
     guideSlug: e.guideSlug,
     optional: e.type === 'PUMP',
   });
+  // Só entram na lista os tipos que todo projeto precisa. CO₂, fertilizante, substrato e hardscape têm item próprio
+  // ou ficam fora (a ferramenta cobre low tech). Havendo mais de um tipo de filtro para o volume (esponja, interno,
+  // hang-on...), vira um único item "Filtro" com as opções, para não parecer que é preciso comprar todos.
+  const filters = equipment.filter((e) => e.type === 'FILTER');
+  const equipmentLines = equipment
+    .filter((e) => SHOPPING_TYPES.includes(e.type))
+    .flatMap((e) => {
+      if (e.type !== 'FILTER' || filters.length < 2) return [equipmentLine(e)];
+      if (e !== filters[0]) return [];
+      const r = filters[0].recommended;
+      const options = text(locale, 'shop.filter.options', { names: filters.map((f) => f.name).join(', ') });
+      return [{ key: 'filter', label: text(locale, 'shop.filter'), detail: r ? `${r.min}–${r.max} ${r.unit}. ${options}` : options, guideSlug: filters[0].guideSlug, optional: false }];
+    });
   const shoppingList = [
     { key: 'tank', label: text(locale, 'shop.tank'), detail: text(locale, 'shop.tank.detail', { volume: Math.max(volumeL, minVolumeL) }), guideSlug: 'aquarium-selection-guide', optional: false },
     {
@@ -234,7 +250,7 @@ export function buildReview(ctx: ReviewContext) {
       guideSlug: null,
       optional: false,
     },
-    ...equipment.filter((e) => e.type !== 'SUBSTRATE').map(equipmentLine),
+    ...equipmentLines,
     { key: 'substrate', label: text(locale, 'shop.substrate'), detail: substrate, guideSlug: 'aquarium-substrate-hardscape-guide', optional: false },
     { key: 'hardscape', label: text(locale, 'shop.hardscape'), detail: null, guideSlug: 'aquarium-substrate-hardscape-guide', optional: false },
     ...(input.planted ? [{ key: 'plants', label: text(locale, 'shop.plants'), detail: text(locale, 'shop.plants.detail'), guideSlug: 'aquatic-plants-guide', optional: false }] : []),

@@ -73,6 +73,8 @@ enum AquarismoEquipmentType {
   PUMP
   TEST_KIT
   SUBSTRATE
+  FERTILIZER
+  HARDSCAPE
   OTHER
 }
 

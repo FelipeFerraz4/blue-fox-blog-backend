@@ -15,6 +15,8 @@ model AquarismoBiome {
   phMax    Float          @map("ph_max")
   ghMin    Int?           @map("gh_min")
   ghMax    Int?           @map("gh_max")
+  khMin    Int?           @map("kh_min")
+  khMax    Int?           @map("kh_max")
   current  AquarismoLevel @default(LOW)
   light    AquarismoLevel @default(MEDIUM)
 
