@@ -107,6 +107,20 @@ export class CreateBiomeDto {
   @Max(50)
   ghMax?: number;
 
+  @ApiPropertyOptional({ example: 6, description: 'Carbonate hardness (KH), °dKH' })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(50)
+  khMin?: number;
+
+  @ApiPropertyOptional({ example: 10 })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(50)
+  khMax?: number;
+
   @ApiPropertyOptional({ enum: AquarismoLevel, default: AquarismoLevel.LOW })
   @IsOptional()
   @IsEnum(AquarismoLevel)

@@ -99,10 +99,11 @@ export class BiomesService {
     if (conflict) throw new ConflictException(`Biome already exists: ${slug}`);
   }
 
-  private validateRanges(d: { tempMinC?: number; tempMaxC?: number; phMin?: number; phMax?: number; ghMin?: number | null; ghMax?: number | null }) {
+  private validateRanges(d: { tempMinC?: number; tempMaxC?: number; phMin?: number; phMax?: number; ghMin?: number | null; ghMax?: number | null; khMin?: number | null; khMax?: number | null }) {
     assertRange('temperature', d.tempMinC, d.tempMaxC);
     assertRange('pH', d.phMin, d.phMax);
     assertRange('GH', d.ghMin, d.ghMax);
+    assertRange('KH', d.khMin, d.khMax);
   }
 
   private translationData(t: BiomeTranslationDto) {
