@@ -14,6 +14,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UpdateStatusDto } from '../../../common/dto/update-status.dto';
+import { SuspendDto } from '../common/dto/suspend.dto';
 import { canSeeUnpublished } from '../../auth/content-visibility';
 import { CurrentUser } from '../../auth/current-user.decorator';
 import { KeycloakUser } from '../../auth/jwt.strategy';
@@ -139,4 +140,29 @@ export class SpeciesController {
   softDelete(@Param('id', ParseUUIDPipe) id: string) {
     return this.species.softDelete(id);
   }
+  @Patch(':id/suspend')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Roles(...WRITE_ROLES)
+  @ApiBearerAuth('JWT-auth')
+  @ApiOperation({ summary: 'Suspend species (hidden from the public, kept with the reason)' })
+  @ApiParam({ name: 'id', description: 'Species id (UUID)' })
+  @ApiResponse({ status: 204, description: 'Suspended' })
+  @ApiResponse({ status: 400, description: 'Missing or too short reason' })
+  @ApiResponse({ status: 404, description: 'Species not found' })
+  suspend(@Param('id', ParseUUIDPipe) id: string, @Body() dto: SuspendDto) {
+    return this.species.suspend(id, dto.reason);
+  }
+
+  @Patch(':id/reactivate')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Roles(...WRITE_ROLES)
+  @ApiBearerAuth('JWT-auth')
+  @ApiOperation({ summary: 'Reactivate a suspended species' })
+  @ApiParam({ name: 'id', description: 'Species id (UUID)' })
+  @ApiResponse({ status: 204, description: 'Reactivated' })
+  @ApiResponse({ status: 404, description: 'Species not found' })
+  reactivate(@Param('id', ParseUUIDPipe) id: string) {
+    return this.species.reactivate(id);
+  }
+
 }

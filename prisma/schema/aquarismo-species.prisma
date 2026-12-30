@@ -86,17 +86,20 @@ model AquarismoSpecies {
   suitableForBreedingSale Boolean           @default(false) @map("suitable_for_breeding_sale")
 
   // Conteúdo
-  imageUrl       String?              @map("image_url") @db.VarChar(255)
+  imageUrl         String?              @map("image_url") @db.VarChar(255)
   /// URLs das fontes consultadas (FishBase, Seriously Fish...).
-  sources        String[]
-  lastReviewedAt DateTime?            @map("last_reviewed_at") @db.Timestamptz(6)
-  publication    AquarismoPublication @default(DRAFT)
+  sources          String[]
+  lastReviewedAt   DateTime?            @map("last_reviewed_at") @db.Timestamptz(6)
+  publication      AquarismoPublication @default(DRAFT)
   /// Primeira vez em que a ficha foi publicada (ordena os "adicionados recentemente").
-  publishedAt    DateTime?            @map("published_at") @db.Timestamptz(6)
-  views          Int                  @default(0)
-  status         Status               @default(ACTIVE)
-  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  publishedAt      DateTime?            @map("published_at") @db.Timestamptz(6)
+  views            Int                  @default(0)
+  status           Status               @default(ACTIVE)
+  /// Motivo informado ao suspender (só com status SUSPENDED).
+  suspensionReason String?              @map("suspension_reason") @db.Text
+  suspendedAt      DateTime?            @map("suspended_at") @db.Timestamptz(6)
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   family         AquarismoFamily?                @relation(fields: [familyId], references: [id], onDelete: SetNull)
   translations   AquarismoSpeciesTranslation[]
