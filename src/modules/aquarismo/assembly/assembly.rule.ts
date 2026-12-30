@@ -27,7 +27,7 @@ export const ASSEMBLY_THRESHOLDS = {
 } as const;
 
 /** Tipos de equipamento que entram na lista de compras do "Monte seu aquário". */
-const SHOPPING_TYPES = ['FILTER', 'HEATER', 'LIGHTING', 'TEST_KIT', 'PUMP', 'OTHER'];
+const SHOPPING_TYPES = ['FILTER', 'HEATER', 'LIGHTING', 'TEST_KIT', 'PUMP', 'FURNITURE', 'OTHER'];
 
 export type AlertLevel = 'PROBLEM' | 'ATTENTION' | 'INFO';
 export type CompatLevel = 'COMPATIBLE' | 'ATTENTION' | 'INCOMPATIBLE';

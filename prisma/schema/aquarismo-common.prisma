@@ -75,6 +75,7 @@ enum AquarismoEquipmentType {
   SUBSTRATE
   FERTILIZER
   HARDSCAPE
+  FURNITURE
   OTHER
 }
 

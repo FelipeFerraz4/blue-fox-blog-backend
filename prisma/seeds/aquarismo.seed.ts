@@ -644,7 +644,7 @@ const EQUIPMENT = [
     id: 'ae000008-28ab-4add-aaaa-112233445566',
     slug: 'movel-de-suporte',
     imageUrl: 'assets/images/equipment/movel-de-suporte.webp',
-    type: AquarismoEquipmentType.OTHER,
+    type: AquarismoEquipmentType.FURNITURE,
     waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
     sizingUnit: AquarismoSizingUnit.KG_PER_LITER,
     sizingMin: 1.3,
