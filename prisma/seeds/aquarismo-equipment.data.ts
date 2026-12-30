@@ -627,7 +627,7 @@ export const MORE_EQUIPMENT = [
     translations: [
       {
         locale: 'pt-BR',
-        name: 'Bomba de ar (compressor) e pedra porosa',
+        name: 'Bomba de ar (compressor)',
         description: 'Compressor de ar que solta bolhas por uma pedra porosa, para oxigenar a água, agitar a superfície e mover filtros de esponja.',
         sizingNote: 'Escolha pela vazão de ar (L/min) e pelo número de saídas: uma pedra ou filtro de esponja pequeno pede pouco, e vários pedem um compressor maior.',
         howItWorks: lines([
@@ -650,7 +650,7 @@ export const MORE_EQUIPMENT = [
       },
       {
         locale: 'en',
-        name: 'Air pump (compressor) and air stone',
+        name: 'Air pump (compressor)',
         description: 'An air compressor that releases bubbles through an air stone, to oxygenate the water, stir the surface and run sponge filters.',
         sizingNote: 'Choose by air output (L/min) and the number of outlets: one stone or a small sponge filter needs little, and several need a larger compressor.',
         howItWorks: lines([
@@ -673,7 +673,7 @@ export const MORE_EQUIPMENT = [
       },
       {
         locale: 'es',
-        name: 'Bomba de aire (compresor) y piedra difusora',
+        name: 'Bomba de aire (compresor)',
         description: 'Compresor de aire que suelta burbujas por una piedra difusora, para oxigenar el agua, agitar la superficie y mover filtros de esponja.',
         sizingNote: 'Elige según el caudal de aire (L/min) y el número de salidas: una piedra o un filtro de esponja pequeño pide poco, y varios piden un compresor mayor.',
         howItWorks: lines([
