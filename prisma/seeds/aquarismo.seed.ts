@@ -561,6 +561,7 @@ const EQUIPMENT = [
         locale: 'pt-BR',
         name: 'Kit de testes',
         description: 'Testes de amônia, nitrito, nitrato e pH para acompanhar a ciclagem e a qualidade da água.',
+        sizingNote: 'Não depende do volume do aquário: um kit serve para qualquer tamanho. Escolha pelo que ele mede (amônia, nitrito, nitrato e pH) e pelo número de testes por embalagem. Teste todo dia durante a ciclagem e depois uma vez por semana.',
         howItWorks: [
           'O kit mede o que não dá para ver na água. O aquário pode parecer limpo e estar com amônia ou nitrito, que são tóxicos para os peixes. Os testes mostram como está a ciclagem (a transformação de amônia em nitrito e depois em nitrato) e se a água está estável.',
           'Cada teste usa um reagente que muda a cor da água, e você compara o resultado com uma tabela de cores.',
@@ -584,6 +585,7 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Test kit',
         description: 'Ammonia, nitrite, nitrate and pH tests to follow cycling and water quality.',
+        sizingNote: 'It does not depend on the tank volume: one kit works for any size. Choose it by what it measures (ammonia, nitrite, nitrate and pH) and by the number of tests per pack. Test daily during cycling and then once a week.',
         howItWorks: [
           'The kit measures what you cannot see in the water. A tank can look clean and still have ammonia or nitrite, which are toxic to fish. The tests show how the cycle is going (the conversion of ammonia into nitrite and then nitrate) and whether the water is stable.',
           'Each test uses a reagent that changes the color of the water, and you compare the result with a color chart.',
@@ -607,6 +609,7 @@ const EQUIPMENT = [
         locale: 'es',
         name: 'Kit de pruebas',
         description: 'Pruebas de amoniaco, nitrito, nitrato y pH para seguir el ciclado y la calidad del agua.',
+        sizingNote: 'No depende del volumen del acuario: un kit sirve para cualquier tamaño. Elígelo por lo que mide (amoníaco, nitrito, nitrato y pH) y por el número de pruebas por envase. Prueba a diario durante el ciclado y después una vez por semana.',
         howItWorks: [
           'El kit mide lo que no se ve en el agua. El acuario puede parecer limpio y tener amoníaco o nitrito, que son tóxicos para los peces. Las pruebas muestran cómo va el ciclado (la transformación de amoníaco en nitrito y luego en nitrato) y si el agua es estable.',
           'Cada prueba usa un reactivo que cambia el color del agua, y comparas el resultado con una tabla de colores.',
