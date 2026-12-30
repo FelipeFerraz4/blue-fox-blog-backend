@@ -11,6 +11,7 @@ describe('DashboardService: "Build your aquarium" metrics', () => {
     aquarismoFamily: { findMany: jest.fn().mockResolvedValue([]) },
     aquarismoBiome: { findMany: jest.fn().mockResolvedValue([]), groupBy: jest.fn().mockResolvedValue([]) },
     aquarismoEquipment: { findMany: jest.fn().mockResolvedValue([]), groupBy: jest.fn().mockResolvedValue([]) },
+    aquarismoPlant: { findMany: jest.fn().mockResolvedValue([]), groupBy: jest.fn().mockResolvedValue([]) },
     report: { groupBy: jest.fn().mockResolvedValue([]), findMany: jest.fn().mockResolvedValue([]) },
     aquarismoAssemblyEvent: { groupBy: jest.fn() },
     $queryRaw: jest.fn().mockResolvedValue([]),

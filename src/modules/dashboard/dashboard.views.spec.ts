@@ -12,6 +12,7 @@ describe('DashboardService: views and content situation', () => {
     aquarismoFamily: { findMany: jest.fn() },
     aquarismoBiome: { findMany: jest.fn(), groupBy: jest.fn() },
     aquarismoEquipment: { findMany: jest.fn(), groupBy: jest.fn() },
+    aquarismoPlant: { findMany: jest.fn().mockResolvedValue([]), groupBy: jest.fn().mockResolvedValue([]) },
     report: { groupBy: jest.fn().mockResolvedValue([]), findMany: jest.fn().mockResolvedValue([]) },
     aquarismoAssemblyEvent: { groupBy: jest.fn().mockResolvedValue([]) },
     $queryRaw: jest.fn().mockResolvedValue([]),

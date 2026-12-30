@@ -14,6 +14,7 @@ import {
 } from '@prisma/client';
 import { CIRCULATION_PUMP_TRANSLATIONS, MORE_EQUIPMENT } from './aquarismo-equipment.data';
 import { MORE_FAMILIES, MORE_SPECIES } from './aquarismo-fish.data';
+import { PLANTS } from './aquarismo-plants.data';
 import { DEFAULT_BLOG_ID } from './blogs.seed';
 
 /**
@@ -732,7 +733,7 @@ const EQUIPMENT = [
 ];
 
 export async function seedAquarismo(prisma: PrismaClient) {
-  console.log('  → Populando catálogo do Aquarismo (famílias, biomas, espécies, equipamentos)...');
+  console.log('  → Populando catálogo do Aquarismo (famílias, biomas, espécies, plantas, equipamentos)...');
   const blogId = DEFAULT_BLOG_ID;
 
   for (const { translations, ...f } of FAMILIES) {
@@ -787,6 +788,21 @@ export async function seedAquarismo(prisma: PrismaClient) {
     }
   }
 
+  for (const { translations, ...p } of PLANTS) {
+    await prisma.aquarismoPlant.upsert({
+      where: { id: p.id },
+      update: {},
+      create: { ...p, blogId, publication: REVIEWED, lastReviewedAt: REVIEWED_AT, translations: { create: translations } },
+    });
+    for (const t of translations) {
+      await prisma.aquarismoPlantTranslation.upsert({
+        where: { plantId_locale: { plantId: p.id, locale: t.locale } },
+        update: {},
+        create: { plantId: p.id, ...t },
+      });
+    }
+  }
+
   for (const { translations, ...e } of EQUIPMENT) {
     await prisma.aquarismoEquipment.upsert({
       where: { id: e.id },
@@ -802,5 +818,5 @@ export async function seedAquarismo(prisma: PrismaClient) {
     }
   }
 
-  console.log(`  ✓ Aquarismo: ${FAMILIES.length} famílias, ${BIOMES.length} biomas, ${SPECIES.length} espécies, ${EQUIPMENT.length} equipamentos.`);
+  console.log(`  ✓ Aquarismo: ${FAMILIES.length} famílias, ${BIOMES.length} biomas, ${SPECIES.length} espécies, ${PLANTS.length} plantas, ${EQUIPMENT.length} equipamentos.`);
 }
