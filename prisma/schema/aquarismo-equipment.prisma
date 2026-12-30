@@ -5,26 +5,29 @@
 // ============================================================================
 
 model AquarismoEquipment {
-  id          String                 @id @default(uuid()) @db.Uuid
-  blogId      String                 @map("blog_id") @db.Uuid
-  slug        String                 @db.VarChar(160)
-  type        AquarismoEquipmentType
-  waterTypes  AquarismoWaterType[]   @map("water_types")
-  techLevel   AquarismoTechLevel     @default(LOW) @map("tech_level")
-  minVolumeL  Int?                   @map("min_volume_l")
-  maxVolumeL  Int?                   @map("max_volume_l")
-  sizingUnit  AquarismoSizingUnit    @default(NONE) @map("sizing_unit")
-  sizingMin   Float?                 @map("sizing_min")
-  sizingMax   Float?                 @map("sizing_max")
+  id               String                 @id @default(uuid()) @db.Uuid
+  blogId           String                 @map("blog_id") @db.Uuid
+  slug             String                 @db.VarChar(160)
+  type             AquarismoEquipmentType
+  waterTypes       AquarismoWaterType[]   @map("water_types")
+  techLevel        AquarismoTechLevel     @default(LOW) @map("tech_level")
+  minVolumeL       Int?                   @map("min_volume_l")
+  maxVolumeL       Int?                   @map("max_volume_l")
+  sizingUnit       AquarismoSizingUnit    @default(NONE) @map("sizing_unit")
+  sizingMin        Float?                 @map("sizing_min")
+  sizingMax        Float?                 @map("sizing_max")
   /// Slug do artigo-guia do Aquarismo (ligação só por slug, sem FK para posts).
-  guideSlug   String?                @map("guide_slug") @db.VarChar(255)
+  guideSlug        String?                @map("guide_slug") @db.VarChar(255)
   /// Caminho da imagem do equipamento (ex.: assets/images/equipment/filtro.webp).
-  imageUrl    String?                @map("image_url") @db.VarChar(255)
-  views       Int                    @default(0)
-  publication AquarismoPublication   @default(DRAFT)
-  status      Status                 @default(ACTIVE)
-  createdAt   DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+  imageUrl         String?                @map("image_url") @db.VarChar(255)
+  views            Int                    @default(0)
+  publication      AquarismoPublication   @default(DRAFT)
+  status           Status                 @default(ACTIVE)
+  /// Motivo informado ao suspender (só com status SUSPENDED).
+  suspensionReason String?                @map("suspension_reason") @db.Text
+  suspendedAt      DateTime?              @map("suspended_at") @db.Timestamptz(6)
+  createdAt        DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   translations AquarismoEquipmentTranslation[]
 

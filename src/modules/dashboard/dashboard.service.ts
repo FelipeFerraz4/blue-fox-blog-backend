@@ -23,6 +23,8 @@ export class DashboardService {
   async stats(now = new Date()) {
     const blogId = TenantContext.getTenantId();
     const notDeleted = { not: Status.DELETED };
+    // Fichas suspensas ficam fora das contagens que pedem ação (revisar, publicar).
+    const live = { notIn: [Status.DELETED, Status.SUSPENDED] };
     const staleBefore = new Date(now);
     staleBefore.setMonth(staleBefore.getMonth() - STALE_REVIEW_MONTHS);
 
@@ -38,7 +40,7 @@ export class DashboardService {
           where: { blogId, published: true, status: Status.ACTIVE },
           select: { title: true, slug: true, views: true, categoryId: true },
         }),
-        this.prisma.aquarismoSpecies.groupBy({ by: ['publication'], where: { blogId, status: notDeleted }, _count: { _all: true } }),
+        this.prisma.aquarismoSpecies.groupBy({ by: ['publication'], where: { blogId, status: live }, _count: { _all: true } }),
         this.prisma.aquarismoFamily.findMany({
           where: { blogId, status: notDeleted },
           select: {
@@ -66,7 +68,7 @@ export class DashboardService {
           select: { id: true, targetType: true, targetSlug: true, targetTitle: true, message: true, status: true, createdAt: true },
         }),
         this.prisma.aquarismoSpecies.findMany({
-          where: { blogId, status: notDeleted, OR: [{ lastReviewedAt: null }, { lastReviewedAt: { lt: staleBefore } }] },
+          where: { blogId, status: live, OR: [{ lastReviewedAt: null }, { lastReviewedAt: { lt: staleBefore } }] },
           orderBy: { lastReviewedAt: { sort: 'asc', nulls: 'first' } },
           select: {
             id: true,
@@ -105,12 +107,12 @@ export class DashboardService {
             biomes: { select: { biome: { select: { slug: true } } } },
           },
         }),
-        this.prisma.aquarismoBiome.groupBy({ by: ['publication'], where: { blogId, status: notDeleted }, _count: { _all: true } }),
+        this.prisma.aquarismoBiome.groupBy({ by: ['publication'], where: { blogId, status: live }, _count: { _all: true } }),
         this.prisma.aquarismoBiome.findMany({
           where: { blogId, status: Status.ACTIVE, publication: AquarismoPublication.PUBLISHED },
           select: { slug: true, views: true, translations: { where: { locale: 'pt-BR' }, select: { name: true } } },
         }),
-        this.prisma.aquarismoEquipment.groupBy({ by: ['publication'], where: { blogId, status: notDeleted }, _count: { _all: true } }),
+        this.prisma.aquarismoEquipment.groupBy({ by: ['publication'], where: { blogId, status: live }, _count: { _all: true } }),
         this.prisma.aquarismoEquipment.findMany({
           where: { blogId, status: Status.ACTIVE, publication: AquarismoPublication.PUBLISHED },
           select: { slug: true, views: true, translations: { where: { locale: 'pt-BR' }, select: { name: true } } },

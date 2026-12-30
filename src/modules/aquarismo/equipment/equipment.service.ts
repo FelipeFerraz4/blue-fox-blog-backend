@@ -84,7 +84,21 @@ export class EquipmentService {
 
   async updateStatus(id: string, status: Status) {
     await this.getOne({ id }, true);
-    await this.prisma.aquarismoEquipment.update({ where: { id }, data: { status } });
+    // O motivo só vale enquanto a ficha está suspensa.
+    const clear = status === Status.SUSPENDED ? {} : { suspensionReason: null, suspendedAt: null };
+    await this.prisma.aquarismoEquipment.update({ where: { id }, data: { status, ...clear } });
+  }
+
+  /** Tira a ficha do ar sem apagar nem mudar a situação editorial; o motivo fica guardado para quem edita. */
+  async suspend(id: string, reason: string) {
+    await this.getOne({ id }, true);
+    await this.prisma.aquarismoEquipment.update({ where: { id }, data: { status: Status.SUSPENDED, suspensionReason: reason, suspendedAt: new Date() } });
+  }
+
+  /** Volta a ficha suspensa ao estado de antes (a situação editorial nunca mudou). */
+  async reactivate(id: string) {
+    await this.getOne({ id }, true);
+    await this.prisma.aquarismoEquipment.update({ where: { id }, data: { status: Status.ACTIVE, suspensionReason: null, suspendedAt: null } });
   }
 
   /** Soma uma visita à página publicada. Em SQL para não mexer no `updatedAt`. */
