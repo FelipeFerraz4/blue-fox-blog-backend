@@ -22,7 +22,7 @@ src/
     ├── aquarismo/          # catálogo do Aquarismo: species/ plants/ families/ biomes/ equipment/ compatibility/ + common/
     ├── reports/            # relatos de erro dos leitores (POST público com limite por IP; fila para editores)
     ├── dashboard/          # GET v1/dashboard/stats: números do painel admin (posts, catálogo, relatos e uso da ferramenta "Monte seu aquário")
-    ├── aquarismo/assembly/ # ferramenta "Monte seu aquário": POST v1/aquarismo/assembly/review (revisão do projeto), /pdf (ficha técnica via Gotenberg, limite por IP) e /events (métricas de uso STARTED/COMPLETED, sem dados pessoais, limite por IP; o PDF é contado pelo servidor); motor puro em assembly.rule.ts, textos em assembly.messages.ts, PDF em pdf/
+    ├── aquarismo/assembly/ # ferramenta "Monte seu aquário": POST v1/aquarismo/assembly/review (revisão do projeto), /pdf (ficha técnica via Gotenberg, limite por IP) e /events (métricas de uso STARTED/COMPLETED, sem dados pessoais, limite por IP; o PDF é contado pelo servidor); motor puro em assembly.rule.ts (em projeto plantado sugere até 2 plantas por posição do catálogo de plantas, só low tech, que aceitam a água em comum, a altura do aquário e, havendo peixe que come plantas, só epífitas: `suggestPlants`), textos em assembly.messages.ts, PDF em pdf/
     ├── features/           # interruptores de funcionalidades: GET v1/features (público), PUT v1/features/:key (editor); chaves em features.constants.ts
     └── health/
 prisma/schema/*.prisma      # base, blog, author, category, post, comment, aquarismo-* (prismaSchemaFolder)

@@ -9,11 +9,13 @@ const neon: AssemblySpecies = {
   temperament: 'PEACEFUL', needsPlants: false, eatsPlants: false, jumps: false, biomes: [{ slug: 'amazonia', name: 'Amazônia' }],
 };
 const meta = { origin: 'https://bluefoxaquarismo.space', now: new Date('2026-11-30T12:00:00Z'), docId: 'BF-20261130-ABCD' };
+const javaFern = { slug: 'microsorum-pteropus', scientificName: 'Microsorum pteropus', commonName: 'Samambaia-java', growthForm: 'EPIPHYTE', placement: 'MIDGROUND', maxHeightCm: 30, tempMinC: 20, tempMaxC: 28, phMin: 6, phMax: 7.5, light: 'LOW', co2: 'NOT_NEEDED', difficulty: 'BEGINNER', rootFeeder: false, imageUrl: null };
 const make = (locale: string, over: Partial<AssemblySpecies> = {}) =>
   buildReview({
     locale,
     input: { species: [{ slug: 'neon', count: 10 }], volumeL: 100, planted: true },
     species: [{ ...neon, ...over }],
+    plants: [javaFern],
     compat: null,
     equipment: [{ type: 'HEATER', slug: 'aquecedor', name: 'Aquecedor', description: '', sizingNote: null, guideSlug: 'aquarium-heater-guide', recommended: { volumeL: 100, min: 50, max: 100, unit: 'W' } }],
     biome: { slug: 'amazonia', name: 'Amazônia' },
@@ -35,6 +37,18 @@ describe('renderAssemblyPdf', () => {
     expect(html).toContain('130 – 150 kg');
     expect(html).toContain('https://bluefoxaquarismo.space/articles/aquarium-cycling-guide');
     expect(html).not.toMatch(/<script|<img|<canvas/i);
+  });
+
+  it('lists the suggested plants in the population section, in the document language', () => {
+    const pt = renderAssemblyPdf(make('pt-BR'), meta).html;
+    expect(pt).toContain('Plantas sugeridas');
+    expect(pt).toContain('Samambaia-java');
+    expect(pt).toContain('<th scope="col">Posição</th>');
+    const en = renderAssemblyPdf(make('en'), meta).html;
+    expect(en).toContain('Suggested plants');
+    expect(en).toContain('Midground');
+    const decorative = buildReview({ locale: 'pt-BR', input: { species: [{ slug: 'neon', count: 10 }], volumeL: 100 }, species: [neon], compat: null, equipment: [], plants: [javaFern], biome: null });
+    expect(renderAssemblyPdf(decorative, meta).html).not.toContain('Plantas sugeridas');
   });
 
   it('shows alert levels as text, not only colour', () => {

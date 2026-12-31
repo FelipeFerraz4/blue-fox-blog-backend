@@ -3,9 +3,11 @@ import {
   ASSEMBLY_THRESHOLDS,
   AssemblyCompat,
   AssemblyEquipment,
+  AssemblyPlant,
   AssemblySpecies,
   buildReview,
   resolveVolume,
+  suggestPlants,
   usableVolumeFromDimensions,
 } from './assembly.rule';
 
@@ -44,10 +46,72 @@ const heater: AssemblyEquipment = {
   recommended: { volumeL: 100, min: 50, max: 100, unit: 'W' },
 };
 
-const review = (over: { species: { slug: string; count: number; sex?: 'male' | 'female' }[]; volumeL?: number; lengthCm?: number; widthCm?: number; heightCm?: number; planted?: boolean; biomeSlug?: string }, list: AssemblySpecies[], extra: { compat?: AssemblyCompat | null; equipment?: AssemblyEquipment[]; locale?: string; biome?: { slug: string; name: string } | null } = {}) =>
-  buildReview({ locale: extra.locale ?? 'pt-BR', input: over, species: list, compat: extra.compat ?? null, equipment: extra.equipment ?? [], biome: extra.biome ?? null });
+const review = (over: { species: { slug: string; count: number; sex?: 'male' | 'female' }[]; volumeL?: number; lengthCm?: number; widthCm?: number; heightCm?: number; planted?: boolean; biomeSlug?: string }, list: AssemblySpecies[], extra: { compat?: AssemblyCompat | null; equipment?: AssemblyEquipment[]; plants?: AssemblyPlant[]; locale?: string; biome?: { slug: string; name: string } | null } = {}) =>
+  buildReview({ locale: extra.locale ?? 'pt-BR', input: over, species: list, compat: extra.compat ?? null, equipment: extra.equipment ?? [], plants: extra.plants, biome: extra.biome ?? null });
 
 const codes = (r: ReturnType<typeof review>) => r.alerts.map((a) => a.code);
+
+const plant = (over: Partial<AssemblyPlant> & Pick<AssemblyPlant, 'slug' | 'commonName'>): AssemblyPlant => ({
+  scientificName: over.slug,
+  growthForm: 'STEM',
+  placement: 'MIDGROUND',
+  maxHeightCm: 30,
+  tempMinC: 22,
+  tempMaxC: 28,
+  phMin: 6,
+  phMax: 7.5,
+  light: 'LOW',
+  co2: 'NOT_NEEDED',
+  difficulty: 'BEGINNER',
+  rootFeeder: false,
+  imageUrl: null,
+  ...over,
+});
+
+const anubias = plant({ slug: 'anubias', commonName: 'Anúbias-nana', growthForm: 'EPIPHYTE', placement: 'FOREGROUND', maxHeightCm: 12 });
+const javaFern = plant({ slug: 'java-fern', commonName: 'Samambaia-java', growthForm: 'EPIPHYTE', placement: 'MIDGROUND' });
+const sword = plant({ slug: 'sword', commonName: 'Espada-amazônica', growthForm: 'ROSETTE', placement: 'BACKGROUND', maxHeightCm: 50, light: 'MEDIUM', rootFeeder: true });
+const vallis = plant({ slug: 'vallis', commonName: 'Valisnéria', growthForm: 'ROSETTE', placement: 'BACKGROUND', maxHeightCm: 50, light: 'MEDIUM', phMin: 6.5, phMax: 8, rootFeeder: true });
+const hornwort = plant({ slug: 'hornwort', commonName: 'Ceratófilo', placement: 'BACKGROUND', maxHeightCm: 60 });
+const frogbit = plant({ slug: 'frogbit', commonName: 'Frogbit', growthForm: 'FLOATING', placement: 'SURFACE', maxHeightCm: 3 });
+const salvinia = plant({ slug: 'salvinia', commonName: 'Salvínia', growthForm: 'FLOATING', placement: 'SURFACE', maxHeightCm: 3 });
+const rotala = plant({ slug: 'rotala', commonName: 'Rotala', placement: 'BACKGROUND', co2: 'RECOMMENDED', difficulty: 'INTERMEDIATE' });
+const carpet = plant({ slug: 'carpet', commonName: 'Tapete', growthForm: 'CARPET', placement: 'FOREGROUND', maxHeightCm: 3, light: 'HIGH', difficulty: 'INTERMEDIATE' });
+const warm = plant({ slug: 'warm', commonName: 'Planta quente', tempMinC: 28, tempMaxC: 32, placement: 'MIDGROUND' });
+const allPlants = [anubias, javaFern, sword, vallis, hornwort, frogbit, salvinia, rotala, carpet, warm];
+const water = { temperatureC: { min: 22, max: 26 }, ph: { min: 6, max: 7 } };
+
+describe('suggestPlants', () => {
+  it('keeps only low-tech plants (no CO2, up to medium light) that accept the common water', () => {
+    const slugs = suggestPlants(allPlants, { ...water, eatsPlants: false }).map((p) => p.slug);
+    expect(slugs).not.toContain('rotala');
+    expect(slugs).not.toContain('carpet');
+    expect(slugs).not.toContain('warm');
+    expect(slugs).toEqual(expect.arrayContaining(['anubias', 'java-fern', 'frogbit']));
+  });
+
+  it('takes at most two per position (one on the surface), from the back to the front', () => {
+    const picked = suggestPlants(allPlants, { ...water, eatsPlants: false });
+    expect(picked.map((p) => p.placement)).toEqual(['BACKGROUND', 'BACKGROUND', 'MIDGROUND', 'FOREGROUND', 'SURFACE']);
+    expect(picked.filter((p) => p.placement === 'SURFACE')).toHaveLength(1);
+  });
+
+  it('leaves out plants taller than the tank by more than a quarter', () => {
+    const slugs = suggestPlants(allPlants, { ...water, heightCm: 35, eatsPlants: false }).map((p) => p.slug);
+    expect(slugs).not.toContain('sword');
+    expect(slugs).not.toContain('hornwort');
+    expect(slugs).toContain('anubias');
+  });
+
+  it('suggests only plants attached to rocks and wood when a fish eats plants', () => {
+    const picked = suggestPlants(allPlants, { ...water, eatsPlants: true });
+    expect(picked.map((p) => p.slug).sort()).toEqual(['anubias', 'java-fern']);
+  });
+
+  it('suggests nothing without a common water range', () => {
+    expect(suggestPlants(allPlants, { temperatureC: null, ph: water.ph, eatsPlants: false })).toEqual([]);
+  });
+});
 
 describe('usableVolumeFromDimensions / resolveVolume', () => {
   it('uses 90% of the gross volume of the dimensions', () => {
@@ -160,6 +224,42 @@ describe('buildReview', () => {
     expect(r.shoppingList.find((s) => s.key === 'substrate')!.detail).toContain('16 L');
     const decorative = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 100 }, [neon]);
     expect(decorative.shoppingList.map((s) => s.key)).not.toContain('plants');
+  });
+
+  it('puts the suggested plants in the review, in the shopping list and asks for root tabs when needed', () => {
+    const r = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 120, planted: true }, [neon], { plants: allPlants });
+    expect(r.plants.map((p) => p.slug)).toEqual(['hornwort', 'sword', 'java-fern', 'anubias', 'frogbit']);
+    const shop = r.shoppingList.find((s) => s.key === 'plants')!;
+    expect(shop.detail).toContain('Espada-amazônica');
+    expect(shop.detail).toContain('catálogo de plantas');
+    const tabs = r.shoppingList.find((s) => s.key === 'root-tabs')!;
+    expect(tabs).toMatchObject({ optional: true });
+    expect(tabs.detail).toContain('Espada-amazônica');
+    expect(tabs.detail).not.toContain('Ceratófilo');
+    expect(tabs.detail).not.toContain('Anúbias');
+  });
+
+  it('suggests no plants and no root tabs in a decorative tank', () => {
+    const r = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 120, planted: false }, [neon], { plants: allPlants });
+    expect(r.plants).toEqual([]);
+    expect(r.shoppingList.map((s) => s.key)).not.toContain('root-tabs');
+  });
+
+  it('warns when no catalog plant fits, and explains the choice when a fish eats plants', () => {
+    const none = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 120, planted: true }, [neon], { plants: [warm] });
+    expect(codes(none)).toContain('PLANTS_NONE');
+    expect(none.shoppingList.find((s) => s.key === 'plants')!.detail).toContain('baixa tecnologia');
+
+    const eater = sp({ slug: 'eater', commonName: 'Comedor', eatsPlants: true });
+    const r = review({ species: [{ slug: 'eater', count: 6 }], volumeL: 120, planted: true }, [eater], { plants: allPlants });
+    expect(codes(r)).toEqual(expect.arrayContaining(['EATS_PLANTS', 'PLANTS_FOR_EATERS']));
+    expect(r.plants.map((p) => p.slug).sort()).toEqual(['anubias', 'java-fern']);
+  });
+
+  it('says nothing about plants when the catalog has none yet', () => {
+    const r = review({ species: [{ slug: 'neon', count: 10 }], volumeL: 120, planted: true }, [neon]);
+    expect(codes(r)).not.toContain('PLANTS_NONE');
+    expect(r.plants).toEqual([]);
   });
 
   it('marks the pump as optional and does not repeat the substrate item', () => {

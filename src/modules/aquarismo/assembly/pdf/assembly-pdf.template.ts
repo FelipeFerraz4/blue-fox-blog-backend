@@ -90,6 +90,17 @@ export function renderAssemblyPdf(review: AssemblyReview, meta: PdfMeta): { html
     ]),
   );
 
+  const plantRows = review.plants.map((p) =>
+    row([
+      td(p.commonName),
+      `<td><em>${esc(p.scientificName)}</em></td>`,
+      td(t(`placement.${p.placement}`)),
+      td(`${n(p.maxHeightCm)} cm`, 'num'),
+      td(t(`light.${p.light}`)),
+      td(t(`difficulty.${p.difficulty}`)),
+    ]),
+  );
+
   const paramRows = [
     ...review.fish.map((f) => row([td(f.commonName), td(range(L, f.temperatureC, '—'), 'num'), td(range(L, f.ph, '—'), 'num'), td(f.gh ? range(L, f.gh, '—') : '—', 'num')])),
     `<tr class="total">${td(t('row.common'))}${td(range(L, review.parameters.temperatureC, t('p.noCommon')), 'num')}${td(range(L, review.parameters.ph, t('p.noCommon')), 'num')}${td(review.parameters.gh ? range(L, review.parameters.gh, t('p.noCommon')) : '—', 'num')}</tr>`,
@@ -148,6 +159,9 @@ export function renderAssemblyPdf(review: AssemblyReview, meta: PdfMeta): { html
 
 <h2>${esc(t('sec.2'))}</h2>
 <table><thead>${row([t('th.species'), t('th.scientific'), t('th.qty'), t('th.sex'), t('th.size'), t('th.group'), t('th.layer'), t('th.temperament'), t('th.difficulty')].map(esc), true)}</thead><tbody>${fishRows.join('')}</tbody></table>
+${plantRows.length ? `<p class="note"><strong>${esc(t('plants.title'))}</strong></p>
+<table><thead>${row([t('th.plant'), t('th.scientific'), t('th.placement'), t('th.height'), t('th.light'), t('th.difficulty')].map(esc), true)}</thead><tbody>${plantRows.join('')}</tbody></table>
+<p class="note">${esc(t('plants.note'))}</p>` : ''}
 
 <h2>${esc(t('sec.3'))}</h2>
 <table><thead>${row([t('th.species'), t('th.temp'), t('th.ph'), t('th.gh')].map(esc), true)}</thead><tbody>${paramRows.join('')}</tbody></table>
