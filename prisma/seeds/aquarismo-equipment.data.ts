@@ -551,7 +551,7 @@ export const MORE_EQUIPMENT = [
         sizingNote: 'Vazão da bomba de retorno de 5 a 10 vezes o volume do aquário por hora. O sump precisa de espaço no móvel e comporta um volume extra de água.',
         howItWorks: lines([
           'No sump, a água sai do aquário por um ladrão (um furo no vidro com uma torre, ou um ladrão externo), cai por gravidade no reservatório de baixo, passa por compartimentos (meia ou esponja, cerâmica ou bio-bolas, câmara de retorno) e uma bomba a devolve ao aquário.',
-          'Ele aumenta o volume total de água e cabe muito material filtrante. Também esconde equipamentos como aquecedor e sonda, e facilita repor a água que evapora. É a solução mais flexível e a mais complexa: exige um aquário furado ou ladrão externo, hidráulica bem calculada e atenção ao que acontece se faltar energia, porque a água que está nos tubos volta para o sump e ele precisa ter espaço para recebê-la.',
+          'Ele aumenta o volume total de água e comporta muito material filtrante. Também esconde equipamentos como aquecedor e sonda, e facilita repor a água que evapora. É a solução mais flexível e a mais complexa: exige um aquário furado ou ladrão externo, hidráulica bem calculada e atenção ao que acontece se faltar energia, porque a água que está nos tubos volta para o sump e ele precisa ter espaço para recebê-la.',
         ]),
         types: lines([
           'Sump de vidro, feito sob medida ou comprado pronto, dividido em compartimentos por chicanas.',
@@ -627,7 +627,7 @@ export const MORE_EQUIPMENT = [
     translations: [
       {
         locale: 'pt-BR',
-        name: 'Bomba de ar (compressor) e pedra porosa',
+        name: 'Bomba de ar (compressor)',
         description: 'Compressor de ar que solta bolhas por uma pedra porosa, para oxigenar a água, agitar a superfície e mover filtros de esponja.',
         sizingNote: 'Escolha pela vazão de ar (L/min) e pelo número de saídas: uma pedra ou filtro de esponja pequeno pede pouco, e vários pedem um compressor maior.',
         howItWorks: lines([
@@ -650,7 +650,7 @@ export const MORE_EQUIPMENT = [
       },
       {
         locale: 'en',
-        name: 'Air pump (compressor) and air stone',
+        name: 'Air pump (compressor)',
         description: 'An air compressor that releases bubbles through an air stone, to oxygenate the water, stir the surface and run sponge filters.',
         sizingNote: 'Choose by air output (L/min) and the number of outlets: one stone or a small sponge filter needs little, and several need a larger compressor.',
         howItWorks: lines([
@@ -673,7 +673,7 @@ export const MORE_EQUIPMENT = [
       },
       {
         locale: 'es',
-        name: 'Bomba de aire (compresor) y piedra difusora',
+        name: 'Bomba de aire (compresor)',
         description: 'Compresor de aire que suelta burbujas por una piedra difusora, para oxigenar el agua, agitar la superficie y mover filtros de esponja.',
         sizingNote: 'Elige según el caudal de aire (L/min) y el número de salidas: una piedra o un filtro de esponja pequeño pide poco, y varios piden un compresor mayor.',
         howItWorks: lines([
@@ -804,7 +804,7 @@ export const MORE_EQUIPMENT = [
         types: lines([
           'Carbono líquido à base de glutaraldeído ou de composto semelhante: o mais comum.',
           'Suplemento de carbono sem glutaraldeído, de formulação própria: costuma ser mais suave.',
-          'Atenção às plantas sensíveis: vallisneria, hornwort (ceratófilo), elódea e alguns musgos podem murchar ou derreter, mesmo em dose baixa.',
+          'Atenção às plantas sensíveis: vallisneria, ceratófilo (rabo-de-raposa), elódea e alguns musgos podem murchar ou derreter, mesmo em dose baixa.',
           'Faixa: a dose é pequena e vem no rótulo, geralmente em mililitros por volume de água, uma vez ao dia.',
         ]),
         howToUse: lines([
@@ -850,7 +850,7 @@ export const MORE_EQUIPMENT = [
         types: lines([
           'Carbono líquido a base de glutaraldehído o de un compuesto parecido: el más común.',
           'Suplemento de carbono sin glutaraldehído, de formulación propia: suele ser más suave.',
-          'Atención a las plantas sensibles: vallisneria, hornwort (ceratófilo), elodea y algunos musgos pueden marchitarse o derretirse, incluso con dosis bajas.',
+          'Atención a las plantas sensibles: vallisneria, ceratófilo (cola de zorro), elodea y algunos musgos pueden marchitarse o derretirse, incluso con dosis bajas.',
           'Rango: la dosis es pequeña y viene en la etiqueta, normalmente en mililitros por volumen de agua, una vez al día.',
         ]),
         howToUse: lines([
@@ -974,7 +974,7 @@ export const MORE_EQUIPMENT = [
           'Escolha as plantas que se beneficiam: espadas, criptocorines e vallisneria. Não adianta para plantas de rizoma e flutuantes.',
           'Enterre a pastilha a uns 2 a 3 cm de profundidade, a alguns centímetros da base da planta, para as raízes alcançarem.',
           'Cubra bem o buraco com o substrato, para a pastilha não soltar nutrientes na água nem ser desenterrada por peixes que escavam.',
-          'Em aquários com peixes que reviram o fundo, como os corydoras, enterre mais fundo ou prefira cápsulas.',
+          'Em aquários com peixes que reviram o fundo, como as coridoras, enterre mais fundo ou prefira cápsulas.',
           'Reponha a cada 2 a 3 meses, perto das raízes, sem mexer demais no substrato.',
         ]),
       },
@@ -990,7 +990,7 @@ export const MORE_EQUIPMENT = [
         types: lines([
           'Clay tablets with nutrients: the most common, in different sizes.',
           'Sticks or capsules: similar in use and effect.',
-          'Nutrient substrate: not the same sheet here, because it forms the whole bottom and is covered under substrate.',
+          'Nutrient substrate: covered in the substrate sheet instead, because it forms the whole bottom.',
           'Range: one tablet per large root plant, or one every 10 to 15 cm of bottom, replaced every 2 to 3 months.',
         ]),
         howToUse: lines([
@@ -1020,7 +1020,7 @@ export const MORE_EQUIPMENT = [
           'Elige las plantas que se benefician: espadas, criptocorines y vallisneria. No sirve para plantas de rizoma ni flotantes.',
           'Entierra la pastilla a unos 2 a 3 cm de profundidad, a unos centímetros de la base de la planta, para que las raíces lleguen.',
           'Tapa bien el agujero con sustrato, para que la pastilla no suelte nutrientes al agua ni sea desenterrada por peces que escarban.',
-          'En acuarios con peces que remueven el fondo, como los corydoras, entierra más hondo o prefiere cápsulas.',
+          'En acuarios con peces que remueven el fondo, como las corydoras, entierra más hondo o prefiere cápsulas.',
           'Repón cada 2 a 3 meses, cerca de las raíces, sin remover demasiado el sustrato.',
         ]),
       },
@@ -1045,7 +1045,7 @@ export const MORE_EQUIPMENT = [
           'Alguns materiais mudam a água: aragonita e coral triturado liberam minerais e elevam o pH e a dureza, enquanto substratos férteis de argila costumam baixar o pH e deixar a água mais mole. Areia e cascalho comuns são inertes e não alteram nada.',
         ]),
         types: lines([
-          'Areia: grãos finos, de uns 0,5 a 2 mm. É fácil de limpar e boa para peixes que reviram o fundo, como os corydoras.',
+          'Areia: grãos finos, de uns 0,5 a 2 mm. É fácil de limpar e boa para peixes que reviram o fundo, como as coridoras.',
           'Cascalho: grãos de uns 2 a 5 mm. Deixa a água circular entre os grãos, mas restos de comida podem se acumular.',
           'Substrato fértil: feito de argila ou solo ativo, para aquários plantados. Libera nutrientes às raízes e costuma baixar o pH. Dura alguns anos.',
           'Aragonita ou coral triturado: eleva o pH e a dureza, usado em aquários de ciclídeos africanos.',
@@ -1056,7 +1056,7 @@ export const MORE_EQUIPMENT = [
           'Lave a areia ou o cascalho até a água sair quase limpa. Não lave o substrato fértil: siga a instrução do fabricante.',
           'Com substrato fértil, espalhe-o primeiro e cubra com uma camada de areia ou cascalho. A altura total fica de 3 a 5 cm, mais fina na frente e mais alta atrás.',
           'Encha o aquário devagar, despejando a água sobre um prato ou um saco, para não revolver o fundo.',
-          'Em aquário ciclídeo africano ou de água dura, use aragonita; em plantado de água mole, prefira um substrato fértil.',
+          'Em aquário de ciclídeos africanos ou de água dura, use aragonita; em plantado de água mole, prefira um substrato fértil.',
         ]),
       },
       {
@@ -1093,7 +1093,7 @@ export const MORE_EQUIPMENT = [
           'Algunos materiales cambian el agua: la aragonita y el coral triturado liberan minerales y elevan el pH y la dureza, mientras que los sustratos fértiles de arcilla suelen bajar el pH y ablandar el agua. La arena y la grava comunes son inertes y no cambian nada.',
         ]),
         types: lines([
-          'Arena: granos finos, de unos 0,5 a 2 mm. Es fácil de limpiar y buena para peces que remueven el fondo, como los corydoras.',
+          'Arena: granos finos, de unos 0,5 a 2 mm. Es fácil de limpiar y buena para peces que remueven el fondo, como las corydoras.',
           'Grava: granos de unos 2 a 5 mm. Deja circular el agua entre los granos, pero pueden acumularse restos de comida.',
           'Sustrato fértil: hecho de arcilla o suelo activo, para acuarios plantados. Libera nutrientes a las raíces y suele bajar el pH. Dura algunos años.',
           'Aragonita o coral triturado: eleva el pH y la dureza, usado en acuarios de cíclidos africanos.',
@@ -1216,7 +1216,7 @@ export const MORE_EQUIPMENT = [
           'Deixe a peça de molho em um balde, trocando a água, até parar de soltar cor e até afundar. Ferver por algumas horas acelera o processo.',
           'Se a peça boiar, prenda-a no fundo com uma pedra, um peso ou fixe-a antes de colocar o substrato, até encharcar.',
           'Prenda plantas de rizoma e musgos na madeira com fio ou cola própria, sem enterrar o rizoma.',
-          'Uma película branca de fungo pode aparecer nas primeiras semanas; é inofensiva e some sozinha, ou com uma escovada, e peixes como o plecostomus costumam comê-la.',
+          'Uma película branca de fungo pode aparecer nas primeiras semanas; é inofensiva e some sozinha, ou com uma escovada, e peixes como os cascudos costumam comê-la.',
         ]),
       },
       {
@@ -1229,8 +1229,8 @@ export const MORE_EQUIPMENT = [
           'Wood releases tannins, which turn the water yellowish or amber and lower the pH a little. This is natural and harmless, common in blackwater rivers, and can be reduced by soaking the piece before use.',
         ]),
         types: lines([
-          'Mopani: dark, heavy wood with two-tone colouring, which sinks easily and releases a lot of tannin at first.',
-          'Spiderwood (branching root): thin, twisted branches in a light colour, good for designs with many tips. It usually floats until waterlogged.',
+          'Mopani: dark, heavy wood with two-tone coloring, which sinks easily and releases a lot of tannin at first.',
+          'Spiderwood (branching root): thin, twisted branches in a light color, good for designs with many tips. It usually floats until waterlogged.',
           'Bog wood: dense, dark, rounded pieces; it sinks and lasts a long time.',
           'Range: one or two well-chosen pieces, without taking up the swimming space.',
         ]),

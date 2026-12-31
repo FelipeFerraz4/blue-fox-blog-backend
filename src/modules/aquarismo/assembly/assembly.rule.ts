@@ -27,7 +27,7 @@ export const ASSEMBLY_THRESHOLDS = {
 } as const;
 
 /** Tipos de equipamento que entram na lista de compras do "Monte seu aquário". */
-const SHOPPING_TYPES = ['FILTER', 'HEATER', 'LIGHTING', 'TEST_KIT', 'PUMP', 'OTHER'];
+const SHOPPING_TYPES = ['FILTER', 'HEATER', 'LIGHTING', 'TEST_KIT', 'PUMP', 'FURNITURE', 'OTHER'];
 
 export type AlertLevel = 'PROBLEM' | 'ATTENTION' | 'INFO';
 export type CompatLevel = 'COMPATIBLE' | 'ATTENTION' | 'INCOMPATIBLE';
@@ -74,6 +74,54 @@ export interface AssemblyEquipment {
   recommended: { volumeL: number; min: number; max: number; unit: string } | null;
 }
 
+/** Campos da planta que o motor usa (subconjunto da visão de planta da API). */
+export interface AssemblyPlant {
+  slug: string;
+  scientificName: string;
+  commonName: string;
+  growthForm: string;
+  placement: string;
+  maxHeightCm: number;
+  tempMinC: number;
+  tempMaxC: number;
+  phMin: number;
+  phMax: number;
+  light: string;
+  co2: string;
+  difficulty: string;
+  rootFeeder: boolean;
+  imageUrl: string | null;
+}
+
+/** Quantas plantas sugerir por posição no aquário (e o teto geral). */
+export const PLANT_SUGGESTIONS = { perPlacement: 2, surface: 1 } as const;
+
+const PLACEMENT_ORDER = ['BACKGROUND', 'MIDGROUND', 'FOREGROUND', 'SURFACE'];
+const DIFFICULTY_ORDER: Record<string, number> = { BEGINNER: 0, INTERMEDIATE: 1, ADVANCED: 2 };
+
+/**
+ * Plantas para o aquário plantado de baixa tecnologia: sem CO₂ e com luz até média, que aceitam a faixa de
+ * temperatura e de pH em comum dos peixes, que cabem na altura do aquário (com folga de 25% para a poda) e,
+ * havendo peixe que come plantas, só as epífitas (presas a pedras e troncos), que quase ninguém ataca.
+ * Entram as mais fáceis primeiro, no máximo duas por posição (uma na superfície), do fundo para a frente.
+ */
+export function suggestPlants(
+  plants: AssemblyPlant[],
+  opts: { temperatureC: { min: number; max: number } | null; ph: { min: number; max: number } | null; heightCm?: number | null; eatsPlants: boolean },
+): AssemblyPlant[] {
+  const { temperatureC, ph, heightCm, eatsPlants } = opts;
+  if (!temperatureC || !ph) return [];
+  const fit = plants
+    .filter((p) => p.co2 === 'NOT_NEEDED' && p.light !== 'HIGH')
+    .filter((p) => p.tempMinC <= temperatureC.max && p.tempMaxC >= temperatureC.min && p.phMin <= ph.max && p.phMax >= ph.min)
+    .filter((p) => !heightCm || p.maxHeightCm <= heightCm * 1.25)
+    .filter((p) => !eatsPlants || p.growthForm === 'EPIPHYTE')
+    .sort((a, b) => (DIFFICULTY_ORDER[a.difficulty] ?? 3) - (DIFFICULTY_ORDER[b.difficulty] ?? 3) || a.slug.localeCompare(b.slug));
+  return PLACEMENT_ORDER.flatMap((place) =>
+    fit.filter((p) => p.placement === place).slice(0, place === 'SURFACE' ? PLANT_SUGGESTIONS.surface : PLANT_SUGGESTIONS.perPlacement),
+  );
+}
+
 export interface AssemblyCompat {
   level: CompatLevel;
   pairs: { a: string; b: string; level: CompatLevel; reasons: { level: CompatLevel; code: string; message: string }[] }[];
@@ -95,6 +143,8 @@ export interface ReviewContext {
   species: AssemblySpecies[];
   compat: AssemblyCompat | null;
   equipment: AssemblyEquipment[];
+  /** Plantas publicadas candidatas (só usadas em projeto plantado). */
+  plants?: AssemblyPlant[];
   biome: { slug: string; name: string } | null;
 }
 
@@ -118,6 +168,7 @@ export function resolveVolume(input: AssemblyInput, species: Pick<AssemblySpecie
 
 export function buildReview(ctx: ReviewContext) {
   const { locale, input, species, compat, equipment, biome } = ctx;
+  const plantCandidates = ctx.plants ?? [];
   const bySlug = new Map(species.map((s) => [s.slug, s]));
   const items = input.species.map((i) => ({ ...i, sp: bySlug.get(i.slug)! }));
   const alerts: AssemblyAlert[] = [];
@@ -182,6 +233,16 @@ export function buildReview(ctx: ReviewContext) {
     /** Ponto de partida dentro da faixa comum: o meio, em passos de 0,5 °C. */
     suggestedTemperatureC: temp ? Math.round(((temp.min + temp.max) / 2) * 2) / 2 : null,
   };
+
+  // --- plantas (só em projeto plantado)
+  const eaters = items.filter((i) => i.sp.eatsPlants).map((i) => i.sp.commonName);
+  const suggestedPlants = input.planted
+    ? suggestPlants(plantCandidates, { temperatureC: temp, ph, heightCm: input.heightCm, eatsPlants: eaters.length > 0 })
+    : [];
+  if (input.planted && parametersOk && plantCandidates.length) {
+    if (!suggestedPlants.length) add('ATTENTION', 'PLANTS_NONE');
+    else if (eaters.length) add('INFO', 'PLANTS_FOR_EATERS', { names: eaters.join(', ') });
+  }
 
   // --- compatibilidade (regra única, por pares)
   for (const pair of compat?.pairs ?? []) {
@@ -253,7 +314,28 @@ export function buildReview(ctx: ReviewContext) {
     ...equipmentLines,
     { key: 'substrate', label: text(locale, 'shop.substrate'), detail: substrate, guideSlug: 'aquarium-substrate-hardscape-guide', optional: false },
     { key: 'hardscape', label: text(locale, 'shop.hardscape'), detail: null, guideSlug: 'aquarium-substrate-hardscape-guide', optional: false },
-    ...(input.planted ? [{ key: 'plants', label: text(locale, 'shop.plants'), detail: text(locale, 'shop.plants.detail'), guideSlug: 'aquatic-plants-guide', optional: false }] : []),
+    ...(input.planted
+      ? [
+          {
+            key: 'plants',
+            label: text(locale, 'shop.plants'),
+            detail: suggestedPlants.length ? text(locale, 'shop.plants.list', { names: suggestedPlants.map((p) => p.commonName).join(', ') }) : text(locale, 'shop.plants.detail'),
+            guideSlug: 'aquatic-plants-guide',
+            optional: false,
+          },
+        ]
+      : []),
+    ...(suggestedPlants.some((p) => p.rootFeeder)
+      ? [
+          {
+            key: 'root-tabs',
+            label: text(locale, 'shop.roottabs'),
+            detail: text(locale, 'shop.roottabs.detail', { names: suggestedPlants.filter((p) => p.rootFeeder).map((p) => p.commonName).join(', ') }),
+            guideSlug: 'aquarium-co2-fertilization-guide',
+            optional: true,
+          },
+        ]
+      : []),
     { key: 'thermometer', label: text(locale, 'shop.thermometer'), detail: null, guideSlug: 'aquarium-heater-guide', optional: false },
     { key: 'conditioner', label: text(locale, 'shop.conditioner'), detail: null, guideSlug: 'water-test-kits-conditioners-guide', optional: false },
     ...(equipment.some((e) => e.type === 'TEST_KIT') ? [] : [{ key: 'tests', label: text(locale, 'shop.tests'), detail: null, guideSlug: 'water-test-kits-conditioners-guide', optional: false }]),
@@ -319,6 +401,19 @@ export function buildReview(ctx: ReviewContext) {
     })),
     biome,
     planted: !!input.planted,
+    plants: suggestedPlants.map((p) => ({
+      slug: p.slug,
+      commonName: p.commonName,
+      scientificName: p.scientificName,
+      growthForm: p.growthForm,
+      placement: p.placement,
+      maxHeightCm: p.maxHeightCm,
+      light: p.light,
+      co2: p.co2,
+      difficulty: p.difficulty,
+      rootFeeder: p.rootFeeder,
+      imageUrl: p.imageUrl,
+    })),
     equipment: equipment.map((e) => ({ ...e })),
     shoppingList,
     schedule,

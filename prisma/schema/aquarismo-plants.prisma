@@ -1,0 +1,107 @@
+// ============================================================================
+// Aquarismo: plantas aquáticas (fichas do catálogo, no mesmo molde das espécies de peixes).
+// Faixas de água são as toleradas em aquário. Textos visíveis ficam em AquarismoPlantTranslation.
+// ============================================================================
+
+/// Como a planta cresce e é plantada.
+enum AquarismoPlantGrowthForm {
+  /// Folhas saindo de uma coroa no substrato (espadas, criptocorines).
+  ROSETTE
+  /// Haste com folhas ao longo do caule (bacopa, rotala).
+  STEM
+  /// Prende-se a pedras e troncos, sem enterrar o rizoma (anúbias, samambaia-java).
+  EPIPHYTE
+  /// Forma tapete no fundo.
+  CARPET
+  /// Flutua na superfície.
+  FLOATING
+  /// Musgo.
+  MOSS
+}
+
+/// Onde a planta fica no aquário.
+enum AquarismoPlantPlacement {
+  FOREGROUND
+  MIDGROUND
+  BACKGROUND
+  SURFACE
+}
+
+/// Necessidade de CO₂ injetado.
+enum AquarismoCo2Need {
+  NOT_NEEDED
+  RECOMMENDED
+  REQUIRED
+}
+
+model AquarismoPlant {
+  id              String             @id @default(uuid()) @db.Uuid
+  blogId          String             @map("blog_id") @db.Uuid
+  slug            String             @db.VarChar(160)
+  /// Nome científico (ex.: Anubias barteri var. nana). Não se traduz; chave única por blog.
+  scientificName  String             @map("scientific_name") @db.VarChar(160)
+  /// Família botânica (ex.: Araceae), em texto.
+  botanicalFamily String?            @map("botanical_family") @db.VarChar(120)
+  waterType       AquarismoWaterType @default(FRESH) @map("water_type")
+
+  growthForm  AquarismoPlantGrowthForm @map("growth_form")
+  placement   AquarismoPlantPlacement
+  /// Altura adulta no aquário (cm).
+  maxHeightCm Float                    @map("max_height_cm")
+
+  // Parâmetros da água (faixa tolerada)
+  tempMinC Float @map("temp_min_c")
+  tempMaxC Float @map("temp_max_c")
+  phMin    Float @map("ph_min")
+  phMax    Float @map("ph_max")
+  ghMin    Int?  @map("gh_min")
+  ghMax    Int?  @map("gh_max")
+
+  // Cultivo
+  light      AquarismoLevel
+  co2        AquarismoCo2Need
+  growthRate AquarismoLevel      @map("growth_rate")
+  difficulty AquarismoDifficulty
+  /// Come principalmente pelas raízes (pede substrato nutritivo ou pastilhas de raiz).
+  rootFeeder Boolean             @default(false) @map("root_feeder")
+
+  // Conteúdo
+  imageUrl         String?              @map("image_url") @db.VarChar(255)
+  /// URLs das fontes consultadas.
+  sources          String[]
+  lastReviewedAt   DateTime?            @map("last_reviewed_at") @db.Timestamptz(6)
+  publication      AquarismoPublication @default(DRAFT)
+  /// Primeira vez em que a ficha foi publicada.
+  publishedAt      DateTime?            @map("published_at") @db.Timestamptz(6)
+  views            Int                  @default(0)
+  status           Status               @default(ACTIVE)
+  /// Motivo informado ao suspender (só com status SUSPENDED).
+  suspensionReason String?              @map("suspension_reason") @db.Text
+  suspendedAt      DateTime?            @map("suspended_at") @db.Timestamptz(6)
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  translations AquarismoPlantTranslation[]
+
+  @@unique([blogId, slug])
+  @@unique([blogId, scientificName])
+  @@index([blogId, publication, status])
+  @@map("aquarismo_plants")
+}
+
+model AquarismoPlantTranslation {
+  id          String   @id @default(uuid()) @db.Uuid
+  plantId     String   @map("plant_id") @db.Uuid
+  locale      String   @db.VarChar(10)
+  commonName  String   @map("common_name") @db.VarChar(160)
+  otherNames  String[] @map("other_names")
+  /// Região de origem em texto (ex.: "África Ocidental").
+  region      String?  @db.VarChar(255)
+  description String   @db.Text
+  careNotes   String?  @map("care_notes") @db.Text
+
+  plant AquarismoPlant @relation(fields: [plantId], references: [id], onDelete: Cascade)
+
+  @@unique([plantId, locale])
+  @@map("aquarismo_plant_translations")
+}

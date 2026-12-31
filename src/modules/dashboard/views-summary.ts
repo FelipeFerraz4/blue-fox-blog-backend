@@ -1,5 +1,5 @@
 /** Tipos de página pública que contam visualizações. */
-export const VIEW_KINDS = ['article', 'species', 'biome', 'equipment'] as const;
+export const VIEW_KINDS = ['article', 'species', 'biome', 'equipment', 'plant'] as const;
 export type ViewKind = (typeof VIEW_KINDS)[number];
 
 /** Uma página pública publicada e quantas vezes foi aberta. */

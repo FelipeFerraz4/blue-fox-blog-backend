@@ -14,6 +14,7 @@ import {
 } from '@prisma/client';
 import { CIRCULATION_PUMP_TRANSLATIONS, MORE_EQUIPMENT } from './aquarismo-equipment.data';
 import { MORE_FAMILIES, MORE_SPECIES } from './aquarismo-fish.data';
+import { PLANTS } from './aquarismo-plants.data';
 import { DEFAULT_BLOG_ID } from './blogs.seed';
 
 /**
@@ -130,7 +131,7 @@ const BIOMES = [
         description: 'Arrozais, pântanos e canais rasos de água parada e quente, com muita vegetação. No verão a água esquenta e perde oxigênio, e por isso muitos peixes dali, como o Betta e os gouramis, respiram ar da superfície por um órgão chamado labirinto. Na estação das chuvas, rios e arrozais se encontram e os peixes se espalham pelos campos alagados.',
         substrate: 'Fundo escuro e lodoso, de lama macia e rica em matéria orgânica de folhas e raízes em decomposição. Nos arrozais o fundo é argila e lama, com pouca correnteza para revolvê-lo. No aquário, use areia fina escura ou cascalho fino; para as plantas de raiz, como as criptocorines, vale uma camada de substrato nutritivo por baixo.',
         hardscape: 'Galhos finos e folhas. Nos canais e pântanos se acumulam galhos de árvores de beira d’água, folhas caídas e, nos arrozais, talos e palha do cultivo. No aquário, galhos finos e retorcidos funcionam bem, assim como folhas secas de amendoeira-da-praia (catappa, árvore de origem asiática e hoje comum em costas tropicais do mundo todo), que soltam taninos e deixam a água levemente âmbar.',
-        plants: 'Vegetação densa, em camadas. Na superfície há plantas flutuantes, como a samambaia-d’água (Ceratopteris), e sob elas o Betta costuma prender seu ninho de bolhas. No meio da coluna d’água crescem plantas de haste e, no fundo, as criptocorines (Cryptocoryne) e a vallisneria formam um gramado. Quanto mais fechada a vegetação, mais esconderijos e menos estresse para os peixes.',
+        plants: 'Vegetação densa, em camadas. Na superfície há plantas flutuantes, como a samambaia-d’água (Ceratopteris), e sob elas o Betta costuma prender seu ninho de bolhas. No meio da coluna d’água crescem plantas de haste e, no fundo, as criptocorines (Cryptocoryne) cobrem o chão e a vallisneria cresce alta, como uma cortina. Quanto mais fechada a vegetação, mais esconderijos e menos estresse para os peixes.',
       },
       {
         locale: 'en',
@@ -139,7 +140,7 @@ const BIOMES = [
         description: 'Rice paddies, swamps and shallow canals with warm, still water and plenty of vegetation. In summer the water heats up and loses oxygen, which is why many fish there, such as the betta and the gouramis, breathe surface air through an organ called the labyrinth. In the rainy season, rivers and paddies meet and the fish spread over the flooded fields.',
         substrate: 'A dark, muddy bottom of soft silt rich in organic matter from decaying leaves and roots. In rice paddies the bottom is clay and mud, with little current to stir it up. In the aquarium, use fine dark sand or fine gravel; for rooted plants, such as cryptocorynes, a layer of nutritive substrate underneath helps.',
         hardscape: 'Thin branches and leaves. Canals and swamps collect branches from waterside trees, fallen leaves and, in rice paddies, stalks and straw from the crop. In the aquarium, thin, twisted branches work well, as do dried leaves of Indian almond (catappa, a tree of Asian origin now common on tropical coasts worldwide), which release tannins and give the water a slight amber tint.',
-        plants: 'Dense, layered vegetation. On the surface there are floating plants, such as water sprite (Ceratopteris), and under them the betta often anchors its bubble nest. In the middle of the water column grow stem plants and, on the bottom, cryptocorynes (Cryptocoryne) and vallisneria form a lawn. The denser the vegetation, the more hiding places and the less stress for the fish.',
+        plants: 'Dense, layered vegetation. On the surface there are floating plants, such as water sprite (Ceratopteris), and under them the betta often anchors its bubble nest. In the middle of the water column grow stem plants and, on the bottom, cryptocorynes (Cryptocoryne) cover the floor and vallisneria grows tall, like a curtain. The denser the vegetation, the more hiding places and the less stress for the fish.',
       },
       {
         locale: 'es',
@@ -148,7 +149,7 @@ const BIOMES = [
         description: 'Arrozales, pantanos y canales poco profundos de agua cálida y tranquila, con abundante vegetación. En verano el agua se calienta y pierde oxígeno, y por eso muchos peces de allí, como el betta y los guramis, respiran aire de la superficie con un órgano llamado laberinto. En la estación de lluvias, ríos y arrozales se unen y los peces se dispersan por los campos inundados.',
         substrate: 'Fondo oscuro y fangoso, de lodo blando y rico en materia orgánica de hojas y raíces en descomposición. En los arrozales el fondo es arcilla y barro, con poca corriente que lo remueva. En el acuario, usa arena fina oscura o grava fina; para las plantas de raíz, como las criptocorinas, conviene una capa de sustrato nutritivo debajo.',
         hardscape: 'Ramas finas y hojas. En los canales y pantanos se acumulan ramas de árboles de la orilla, hojas caídas y, en los arrozales, tallos y paja del cultivo. En el acuario funcionan bien las ramas finas y retorcidas, y también las hojas secas de almendro de la India (catappa, árbol de origen asiático y hoy común en costas tropicales de todo el mundo), que sueltan taninos y dan al agua un leve tono ámbar.',
-        plants: 'Vegetación densa y en capas. En la superficie hay plantas flotantes, como el helecho de agua (Ceratopteris), y bajo ellas el betta suele sujetar su nido de burbujas. En el medio de la columna de agua crecen plantas de tallo y, en el fondo, las criptocorinas (Cryptocoryne) y la vallisneria forman un césped. Cuanto más cerrada la vegetación, más escondites y menos estrés para los peces.',
+        plants: 'Vegetación densa y en capas. En la superficie hay plantas flotantes, como el helecho de agua (Ceratopteris), y bajo ellas el betta suele sujetar su nido de burbujas. En el medio de la columna de agua crecen plantas de tallo y, en el fondo, las criptocorinas (Cryptocoryne) cubren el suelo y la vallisneria crece alta, como una cortina. Cuanto más cerrada la vegetación, más escondites y menos estrés para los peces.',
       },
     ],
   },
@@ -172,7 +173,7 @@ const BIOMES = [
         locale: 'pt-BR',
         name: 'Lagos africanos',
         region: 'Lagos Malawi e Tanganica, Vale do Rift africano',
-        description: 'Água alcalina, rica em minerais e muito estável, com margens rochosas, cavernas e fundo de areia clara. Os lagos Malawi e Tanganica são enormes e muito antigos, e a água quase não muda ao longo do ano. Neles vivem centenas de espécies de ciclídeos que não existem em nenhum outro lugar: no Malawi, os mbuna, peixes coloridos e territorialistas que vivem entre as rochas; no Tanganica, espécies que moram na areia e em conchas vazias de caracol.',
+        description: 'Água alcalina, rica em minerais e muito estável, com margens rochosas, cavernas e fundo de areia clara. Os lagos Malawi e Tanganica são enormes e muito antigos, e a água quase não muda ao longo do ano. Neles vivem centenas de espécies de ciclídeos que não existem em nenhum outro lugar: no Malawi, os mbuna, peixes coloridos e territorialistas que vivem entre as rochas; no Tanganica, espécies que moram na areia e em conchas vazias de caracol. Os parâmetros de referência deste bioma seguem o Lago Malawi; o Tanganica é ainda mais alcalino (pH em torno de 8,6 a 9,2 e KH de 12 a 18), então confira a espécie antes de montar o aquário.',
         substrate: 'Areia clara, de preferência de aragonita ou coral triturado. Os lagos são alcalinos, com muitos minerais dissolvidos que mantêm o pH alto e estável. No aquário, a aragonita libera cálcio e carbonatos aos poucos e ajuda a manter o pH e a dureza altos e estáveis. Muitos ciclídeos escavam o tempo todo, então prefira uma camada de areia que não seja muito fina. Para as espécies do Tanganica que vivem em conchas, espalhe conchas vazias de caracol sobre a areia.',
         hardscape: 'Pilhas de rochas estáveis, formando cavernas, fendas e arcos. É nesses abrigos que cada macho defende seu território e que as fêmeas se escondem. No aquário, rochas calcárias também ajudam a manter o pH alto, e rochas inertes, como a ardósia, funcionam bem; o mais importante é a estabilidade. Apoie as rochas direto no vidro do fundo, antes de colocar a areia, porque peixes que escavam podem derrubar pilhas apoiadas só na areia.',
         plants: 'Poucas e resistentes. A água alcalina e mineralizada do aquário e os peixes que escavam e arrancam plantas deixam quase tudo de fora. Anubias e samambaia-java funcionam bem presas às rochas, e não plantadas no chão, onde seriam desenterradas; a vallisneria também cresce bem em água dura.',
@@ -181,7 +182,7 @@ const BIOMES = [
         locale: 'en',
         name: 'African lakes',
         region: 'Lakes Malawi and Tanganyika, African Rift Valley',
-        description: 'Alkaline, mineral-rich and very stable water, with rocky shores, caves and a bottom of light sand. Lakes Malawi and Tanganyika are huge and very old, and the water barely changes through the year. Hundreds of cichlid species live there that exist nowhere else: in Malawi, the mbuna, colorful, territorial fish that live among the rocks; in Tanganyika, species that live in the sand and in empty snail shells.',
+        description: 'Alkaline, mineral-rich and very stable water, with rocky shores, caves and a bottom of light sand. Lakes Malawi and Tanganyika are huge and very old, and the water barely changes through the year. Hundreds of cichlid species live there that exist nowhere else: in Malawi, the mbuna, colorful, territorial fish that live among the rocks; in Tanganyika, species that live in the sand and in empty snail shells. The reference parameters for this biome follow Lake Malawi; Tanganyika is even more alkaline (pH around 8.6 to 9.2 and KH of 12 to 18), so check the species before setting up the tank.',
         substrate: 'Light sand, preferably aragonite or crushed coral. The lakes are alkaline, with many dissolved minerals that keep the pH high and stable. In the aquarium, aragonite slowly releases calcium and carbonates and helps keep pH and hardness high and stable. Many cichlids dig all the time, so prefer a layer of sand that is not too fine. For the Tanganyika species that live in shells, scatter empty snail shells over the sand.',
         hardscape: 'Piles of stable rocks forming caves, crevices and arches. These shelters are where each male defends his territory and where the females hide. In the aquarium, limestone rocks also help keep the pH high, and inert rocks, such as slate, work well; the most important thing is stability. Rest the rocks directly on the bottom glass, before adding the sand, because digging fish can topple piles resting only on sand.',
         plants: 'Few and tough. Alkaline, mineral-rich aquarium water and fish that dig and uproot plants rule out almost everything. Anubias and Java fern work well attached to the rocks, rather than planted in the bottom, where they would be dug up; vallisneria also grows well in hard water.',
@@ -190,7 +191,7 @@ const BIOMES = [
         locale: 'es',
         name: 'Lagos africanos',
         region: 'Lagos Malaui y Tanganica, Valle del Rift africano',
-        description: 'Agua alcalina, rica en minerales y muy estable, con orillas rocosas, cuevas y fondo de arena clara. Los lagos Malaui y Tanganica son enormes y muy antiguos, y el agua casi no cambia a lo largo del año. En ellos viven cientos de especies de cíclidos que no existen en ningún otro lugar: en Malaui, los mbuna, peces coloridos y territoriales que viven entre las rocas; en Tanganica, especies que habitan en la arena y en conchas vacías de caracol.',
+        description: 'Agua alcalina, rica en minerales y muy estable, con orillas rocosas, cuevas y fondo de arena clara. Los lagos Malaui y Tanganica son enormes y muy antiguos, y el agua casi no cambia a lo largo del año. En ellos viven cientos de especies de cíclidos que no existen en ningún otro lugar: en Malaui, los mbuna, peces coloridos y territoriales que viven entre las rocas; en Tanganica, especies que habitan en la arena y en conchas vacías de caracol. Los parámetros de referencia de este bioma siguen al lago Malaui; el Tanganica es aún más alcalino (pH de alrededor de 8,6 a 9,2 y KH de 12 a 18), así que comprueba la especie antes de montar el acuario.',
         substrate: 'Arena clara, preferiblemente de aragonita o coral triturado. Los lagos son alcalinos, con muchos minerales disueltos que mantienen el pH alto y estable. En el acuario, la aragonita libera calcio y carbonatos poco a poco y ayuda a mantener el pH y la dureza altos y estables. Muchos cíclidos excavan todo el tiempo, así que prefiere una capa de arena que no sea demasiado fina. Para las especies de Tanganica que viven en conchas, reparte conchas vacías de caracol sobre la arena.',
         hardscape: 'Pilas de rocas estables que forman cuevas, grietas y arcos. En esos refugios cada macho defiende su territorio y las hembras se esconden. En el acuario, las rocas calcáreas también ayudan a mantener el pH alto, y las rocas inertes, como la pizarra, funcionan bien; lo más importante es la estabilidad. Apoya las rocas directamente en el vidrio del fondo, antes de poner la arena, porque los peces que excavan pueden derribar pilas apoyadas solo en la arena.',
         plants: 'Pocas y resistentes. El agua alcalina y mineralizada del acuario y los peces que excavan y arrancan plantas dejan fuera casi todo. Las anubias y el helecho de Java funcionan bien sujetos a las rocas, y no plantados en el fondo, donde los desenterrarían; la vallisneria también crece bien en agua dura.',
@@ -244,7 +245,7 @@ const CORE_SPECIES = [
         region: 'Tributaries of the Solimões, Purus and Negro rivers (Amazon)',
         description:
           'A small schooling fish from the tetra family (characins), with a bright blue stripe and a red rear half. It is peaceful but sensitive to changes in water parameters, so it should only go into a cycled, stable tank. It does best in groups of at least 6 to 10 fish, in long, planted tanks with moderate light.',
-        careNotes: 'Do small, regular partial water changes with conditioned water at the same temperature as the tank, and avoid sudden pH corrections. In small groups it becomes shy and loses its colour.',
+        careNotes: 'Do small, regular partial water changes with conditioned water at the same temperature as the tank, and avoid sudden pH corrections. In small groups it becomes shy and loses its color.',
       },
       {
         locale: 'es',
@@ -299,7 +300,7 @@ const CORE_SPECIES = [
         otherNames: ['Corydoras aeneus', 'Osteogaster aenea', 'Cory'],
         region: 'Widespread in South America, including the Amazon basin',
         description:
-          'A small bottom-dwelling catfish from the corydoras group (armoured catfish family), greenish bronze in colour, peaceful and social. Like other catfish it has barbels (the "whiskers" around its mouth), which it uses to search for food by sifting the substrate all day, and its body is covered in bony plates, like armour. Now and then it darts to the surface to gulp air, which is normal for the species. It is one of the hardiest and most widely bred corydoras, and there is also an albino variety.',
+          'A small bottom-dwelling catfish from the corydoras group (armoured catfish family), greenish bronze in color, peaceful and social. Like other catfish it has barbels (the "whiskers" around its mouth), which it uses to search for food by sifting the substrate all day, and its body is covered in bony plates, like armour. Now and then it darts to the surface to gulp air, which is normal for the species. It is one of the hardiest and most widely bred corydoras, and there is also an albino variety.',
         careNotes: 'Keep a group of 6 or more, because in a group it feels safe and stays active and in view. It is not a "cleaner" and does not live on leftovers, so give it its own sinking food, such as bottom wafers, and check that the food reaches it before the other fish eat everything. Use fine sand or smooth gravel and vacuum the bottom during water changes, because rough gravel and built-up dirt damage the barbels. When catching it with a net, watch out for the fin spines, which get caught in the mesh.',
       },
       {
@@ -364,7 +365,7 @@ const CORE_SPECIES = [
         region: 'Rice paddies and swamps of Southeast Asia',
         description:
           'A long-finned fish that, besides its gills, breathes air at the surface through a special organ called the labyrinth. The male is aggressive: it fights other males, chases females and should not share the tank with other fish. Females can live with peaceful fish and in groups of 5 or more, with care. It needs heated water (26 to 28 °C is ideal), a lid and a gentle current.',
-        careNotes: 'Do not use 1 to 2 litre bowls, where the water gets dirty and cold quickly. The starting point is a 15 to 20 litre tank with a heater and a gentle filter, because its long fins make it a weak swimmer. Below 40 litres, keep it alone.',
+        careNotes: 'Do not use 1 to 2 liter bowls, where the water gets dirty and cold quickly. The starting point is a 15 to 20 liter tank with a heater and a gentle filter, because its long fins make it a weak swimmer. Below 40 liters, keep it alone.',
       },
       {
         locale: 'es',
@@ -421,7 +422,7 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Heater with thermostat',
         description: 'Keeps the temperature stable, which tropical fish need.',
-        sizingNote: '0.5 to 1 W per litre; in cold rooms, stay close to 1 W/L.',
+        sizingNote: '0.5 to 1 W per liter; in cold rooms, stay close to 1 W/L.',
         howItWorks: [
           'The heater has an electric element inside a glass tube and a thermostat that switches the element on and off to hold the temperature you chose. Most tropical fish do well between 24 and 28 °C, and the water in a home can get much colder than that at night or in winter.',
           'Its job is to keep the temperature steady, not to make the water hot. What hurts fish is a sudden swing.',
@@ -505,7 +506,7 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Lighting',
         description: 'An LED light for the plants and to see the fish. In a low-tech tank, 6 to 8 hours a day.',
-        sizingNote: 'Rule of thumb for LED in a low-tech tank: 0.25 to 0.5 W per litre. Real output varies with the model, tank height and plants; check the manufacturer’s luminous flux (roughly 20 to 40 lumens per litre for low to medium light plants).',
+        sizingNote: 'Rule of thumb for LED in a low-tech tank: 0.25 to 0.5 W per liter. Real output varies with the model, tank height and plants; check the manufacturer’s luminous flux (roughly 20 to 40 lumens per liter for low to medium light plants).',
         howItWorks: [
           'The light lets you see the fish and is also the plants’ energy: with light they photosynthesize, grow and compete with algae for nutrients. Today almost everything is LED, which uses little power and gives off little heat.',
           'More light is not better. Too much light, or light left on for too many hours, is the main cause of algae.',
@@ -561,6 +562,7 @@ const EQUIPMENT = [
         locale: 'pt-BR',
         name: 'Kit de testes',
         description: 'Testes de amônia, nitrito, nitrato e pH para acompanhar a ciclagem e a qualidade da água.',
+        sizingNote: 'Não depende do volume do aquário: um kit serve para qualquer tamanho. Escolha pelo que ele mede (amônia, nitrito, nitrato e pH) e pelo número de testes por embalagem. Teste todo dia durante a ciclagem e depois uma vez por semana.',
         howItWorks: [
           'O kit mede o que não dá para ver na água. O aquário pode parecer limpo e estar com amônia ou nitrito, que são tóxicos para os peixes. Os testes mostram como está a ciclagem (a transformação de amônia em nitrito e depois em nitrato) e se a água está estável.',
           'Cada teste usa um reagente que muda a cor da água, e você compara o resultado com uma tabela de cores.',
@@ -584,6 +586,7 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Test kit',
         description: 'Ammonia, nitrite, nitrate and pH tests to follow cycling and water quality.',
+        sizingNote: 'It does not depend on the tank volume: one kit works for any size. Choose it by what it measures (ammonia, nitrite, nitrate and pH) and by the number of tests per pack. Test daily during cycling and then once a week.',
         howItWorks: [
           'The kit measures what you cannot see in the water. A tank can look clean and still have ammonia or nitrite, which are toxic to fish. The tests show how the cycle is going (the conversion of ammonia into nitrite and then nitrate) and whether the water is stable.',
           'Each test uses a reagent that changes the color of the water, and you compare the result with a color chart.',
@@ -606,7 +609,8 @@ const EQUIPMENT = [
       {
         locale: 'es',
         name: 'Kit de pruebas',
-        description: 'Pruebas de amoniaco, nitrito, nitrato y pH para seguir el ciclado y la calidad del agua.',
+        description: 'Pruebas de amoníaco, nitrito, nitrato y pH para seguir el ciclado y la calidad del agua.',
+        sizingNote: 'No depende del volumen del acuario: un kit sirve para cualquier tamaño. Elígelo por lo que mide (amoníaco, nitrito, nitrato y pH) y por el número de pruebas por envase. Prueba a diario durante el ciclado y después una vez por semana.',
         howItWorks: [
           'El kit mide lo que no se ve en el agua. El acuario puede parecer limpio y tener amoníaco o nitrito, que son tóxicos para los peces. Las pruebas muestran cómo va el ciclado (la transformación de amoníaco en nitrito y luego en nitrato) y si el agua es estable.',
           'Cada prueba usa un reactivo que cambia el color del agua, y comparas el resultado con una tabla de colores.',
@@ -644,7 +648,7 @@ const EQUIPMENT = [
     id: 'ae000008-28ab-4add-aaaa-112233445566',
     slug: 'movel-de-suporte',
     imageUrl: 'assets/images/equipment/movel-de-suporte.webp',
-    type: AquarismoEquipmentType.OTHER,
+    type: AquarismoEquipmentType.FURNITURE,
     waterTypes: [AquarismoWaterType.FRESH, AquarismoWaterType.SALT],
     sizingUnit: AquarismoSizingUnit.KG_PER_LITER,
     sizingMin: 1.3,
@@ -679,7 +683,7 @@ const EQUIPMENT = [
         locale: 'en',
         name: 'Stand and tank location',
         description: 'A firm, level stand that holds the full tank. The location decides light, noise, sockets and floor safety.',
-        sizingNote: 'Total weight of the set-up tank (water, glass, substrate and decoration): 1.3 to 1.5 kg per litre. The stand and the floor must carry that with room to spare.',
+        sizingNote: 'Total weight of the set-up tank (water, glass, substrate and decoration): 1.3 to 1.5 kg per liter. The stand and the floor must carry that with room to spare.',
         howItWorks: [
           'The stand holds a full tank, which weighs much more than it looks: 100 liters of water weigh 100 kg, and with glass, substrate and decoration the whole is over 130 kg. The stand has to carry this weight for years and spread it evenly, and the floor has to hold it too.',
           'The location you choose sets how much light the tank gets, the noise, the access to outlets and the risk of accidents.',
@@ -729,7 +733,7 @@ const EQUIPMENT = [
 ];
 
 export async function seedAquarismo(prisma: PrismaClient) {
-  console.log('  → Populando catálogo do Aquarismo (famílias, biomas, espécies, equipamentos)...');
+  console.log('  → Populando catálogo do Aquarismo (famílias, biomas, espécies, plantas, equipamentos)...');
   const blogId = DEFAULT_BLOG_ID;
 
   for (const { translations, ...f } of FAMILIES) {
@@ -784,6 +788,21 @@ export async function seedAquarismo(prisma: PrismaClient) {
     }
   }
 
+  for (const { translations, ...p } of PLANTS) {
+    await prisma.aquarismoPlant.upsert({
+      where: { id: p.id },
+      update: {},
+      create: { ...p, blogId, publication: REVIEWED, lastReviewedAt: REVIEWED_AT, translations: { create: translations } },
+    });
+    for (const t of translations) {
+      await prisma.aquarismoPlantTranslation.upsert({
+        where: { plantId_locale: { plantId: p.id, locale: t.locale } },
+        update: {},
+        create: { plantId: p.id, ...t },
+      });
+    }
+  }
+
   for (const { translations, ...e } of EQUIPMENT) {
     await prisma.aquarismoEquipment.upsert({
       where: { id: e.id },
@@ -799,5 +818,5 @@ export async function seedAquarismo(prisma: PrismaClient) {
     }
   }
 
-  console.log(`  ✓ Aquarismo: ${FAMILIES.length} famílias, ${BIOMES.length} biomas, ${SPECIES.length} espécies, ${EQUIPMENT.length} equipamentos.`);
+  console.log(`  ✓ Aquarismo: ${FAMILIES.length} famílias, ${BIOMES.length} biomas, ${SPECIES.length} espécies, ${PLANTS.length} plantas, ${EQUIPMENT.length} equipamentos.`);
 }

@@ -5,13 +5,15 @@ import { BiomesService } from '../biomes/biomes.service';
 import { CompatibilityService } from '../compatibility/compatibility.service';
 import { EquipmentService } from '../equipment/equipment.service';
 import { EquipmentQueryDto } from '../equipment/dto/equipment.dto';
+import { PlantQueryDto } from '../plants/dto/plants.dto';
+import { PlantsService } from '../plants/plants.service';
 import { SpeciesService } from '../species/species.service';
 import { toSpeciesView } from '../species/species.mapper';
 import { AssemblyInputDto } from './dto/assembly.dto';
 import { AssemblyEventsService } from './assembly-events.service';
 import { GotenbergClient } from './pdf/gotenberg.client';
 import { renderAssemblyPdf } from './pdf/assembly-pdf.template';
-import { AssemblyEquipment, AssemblySpecies, buildReview, resolveVolume } from './assembly.rule';
+import { AssemblyEquipment, AssemblyPlant, AssemblySpecies, buildReview, resolveVolume } from './assembly.rule';
 
 /** Origem pública do site: as referências do PDF apontam para os artigos. */
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? 'https://bluefoxaquarismo.space';
@@ -22,6 +24,7 @@ export class AssemblyService {
     private readonly species: SpeciesService,
     private readonly compatibility: CompatibilityService,
     private readonly equipment: EquipmentService,
+    private readonly plants: PlantsService,
     private readonly biomes: BiomesService,
     private readonly gotenberg: GotenbergClient,
     private readonly events: AssemblyEventsService,
@@ -47,6 +50,11 @@ export class AssemblyService {
     const volume = resolveVolume(input, species);
     const query = { volume, waterType: AquarismoWaterType.FRESH, techLevel: AquarismoTechLevel.LOW } as EquipmentQueryDto;
     const equipment = (await this.equipment.findAll(query, locale, canSeeUnpublished)) as unknown as AssemblyEquipment[];
+    // Plantas só para projeto plantado: as de baixa tecnologia (sem CO₂ e luz até média) de água doce; o motor escolhe
+    // entre elas as que combinam com a água dos peixes (`suggestPlants`).
+    const plants = dto.planted
+      ? ((await this.plants.findAll({ lowTech: true, waterType: AquarismoWaterType.FRESH } as PlantQueryDto, locale, canSeeUnpublished)) as unknown as AssemblyPlant[])
+      : [];
     const biome = dto.biomeSlug ? await this.biomes.findBySlug(dto.biomeSlug, locale, canSeeUnpublished) : null;
 
     return buildReview({
@@ -55,6 +63,7 @@ export class AssemblyService {
       species,
       compat,
       equipment,
+      plants,
       biome: biome ? { slug: biome.slug, name: biome.name } : null,
     });
   }

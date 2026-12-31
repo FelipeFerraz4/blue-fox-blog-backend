@@ -32,7 +32,7 @@ export class DashboardService {
     since.setDate(since.getDate() - BUILDER_PERIOD_DAYS);
     const completed = AquarismoAssemblyEventType.COMPLETED;
 
-    const [categories, postsByCategory, viewedPosts, speciesByPublication, families, biomes, reportsByStatus, latestReports, staleSpecies, eventsRecent, eventsTotal, topBiomes, topSpecies, allSpecies, biomesByPublication, publishedBiomes, equipmentByPublication, publishedEquipment] =
+    const [categories, postsByCategory, viewedPosts, speciesByPublication, families, biomes, reportsByStatus, latestReports, staleSpecies, eventsRecent, eventsTotal, topBiomes, topSpecies, allSpecies, biomesByPublication, publishedBiomes, equipmentByPublication, publishedEquipment, plantsByPublication, publishedPlants] =
       await Promise.all([
         this.prisma.category.findMany({ where: { blogId, status: notDeleted }, select: { id: true, name: true, slug: true } }),
         this.prisma.post.groupBy({ by: ['categoryId', 'published'], where: { blogId, status: notDeleted }, _count: { _all: true } }),
@@ -117,6 +117,11 @@ export class DashboardService {
           where: { blogId, status: Status.ACTIVE, publication: AquarismoPublication.PUBLISHED },
           select: { slug: true, views: true, translations: { where: { locale: 'pt-BR' }, select: { name: true } } },
         }),
+        this.prisma.aquarismoPlant.groupBy({ by: ['publication'], where: { blogId, status: live }, _count: { _all: true } }),
+        this.prisma.aquarismoPlant.findMany({
+          where: { blogId, status: Status.ACTIVE, publication: AquarismoPublication.PUBLISHED },
+          select: { slug: true, scientificName: true, views: true, translations: { where: { locale: 'pt-BR' }, select: { commonName: true } } },
+        }),
       ]);
 
     const biomeSlugs = topBiomes.map((b) => b.biomeSlug).filter((x): x is string => !!x);
@@ -165,6 +170,7 @@ export class DashboardService {
       })),
       ...publishedBiomes.map((b): ViewItem => ({ kind: 'biome', slug: b.slug, title: b.translations[0]?.name ?? b.slug, group: null, views: b.views })),
       ...publishedEquipment.map((e): ViewItem => ({ kind: 'equipment', slug: e.slug, title: e.translations[0]?.name ?? e.slug, group: null, views: e.views })),
+      ...publishedPlants.map((p): ViewItem => ({ kind: 'plant', slug: p.slug, title: p.translations[0]?.commonName ?? p.scientificName, group: null, views: p.views })),
     ].sort((a, b) => b.views - a.views || a.title.localeCompare(b.title, 'pt-BR'));
     const speciesViewsByFamily = new Map<string, number>();
     const speciesViewsByBiome = new Map<string, number>();
@@ -192,6 +198,7 @@ export class DashboardService {
         species: speciesCount,
         biome: situation(biomesByPublication),
         equipment: situation(equipmentByPublication),
+        plant: situation(plantsByPublication),
       },
       views: { ...summarizeViews(viewItems), items: viewItems },
       species: {

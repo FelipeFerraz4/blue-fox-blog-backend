@@ -5,12 +5,12 @@ const item = (kind: ViewItem['kind'], slug: string, views: number): ViewItem => 
 describe('summarizeViews', () => {
   it('is all zeros when there are no public pages', () => {
     expect(summarizeViews([])).toMatchObject({ total: 0, pages: 0, average: 0, topAverage: 0 });
-    expect(summarizeViews([]).byKind.map((k) => k.pages)).toEqual([0, 0, 0, 0]);
+    expect(summarizeViews([]).byKind.map((k) => k.pages)).toEqual([0, 0, 0, 0, 0]);
   });
 
   it('sums the views and averages them per page, counting pages nobody opened', () => {
-    const s = summarizeViews([item('article', 'a', 100), item('species', 'b', 50), item('biome', 'c', 0), item('equipment', 'd', 0)]);
-    expect(s).toMatchObject({ total: 150, pages: 4, average: 37.5 });
+    const s = summarizeViews([item('article', 'a', 100), item('species', 'b', 50), item('biome', 'c', 0), item('equipment', 'd', 0), item('plant', 'e', 0)]);
+    expect(s).toMatchObject({ total: 150, pages: 5, average: 30 });
   });
 
   it('averages only the 5 most viewed pages for the "best pages" number', () => {
