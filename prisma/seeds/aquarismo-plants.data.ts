@@ -13,7 +13,7 @@ import {
  *   prática comum do aquarismo, e **precisam da conferência do aquarista** antes de PUBLISHED.
  * - Faixas de água são as toleradas em aquário, não as de natureza.
  * - `sources` aponta para as páginas de identificação (taxonomia e origem); os valores de cultivo são da prática.
- * - `imageUrl` fica vazio até as imagens chegarem (assets/images/plants/<slug>.webp, no repo do front).
+ * - `imageUrl`: imagens ilustrativas geradas para o site (assets/images/plants/<slug>.webp, no repo do front).
  */
 
 const hex = (n: number) => n.toString(16).padStart(6, '0');
@@ -38,7 +38,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.LOW,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/anubias-barteri-nana.webp',
     sources: [wiki('Anubias_barteri')],
     translations: [
       {
@@ -81,7 +81,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.LOW,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/microsorum-pteropus.webp',
     sources: [wiki('Microsorum_pteropus')],
     translations: [
       {
@@ -124,7 +124,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.LOW,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: true,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/cryptocoryne-wendtii.webp',
     sources: [wiki('Cryptocoryne_wendtii')],
     translations: [
       {
@@ -167,7 +167,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.MEDIUM,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: true,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/echinodorus-bleheri.webp',
     sources: [wiki('Echinodorus_bleheri')],
     translations: [
       {
@@ -210,7 +210,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.HIGH,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: true,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/vallisneria-spiralis.webp',
     sources: [wiki('Vallisneria_spiralis')],
     translations: [
       {
@@ -253,7 +253,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.HIGH,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/ceratophyllum-demersum.webp',
     sources: [wiki('Ceratophyllum_demersum')],
     translations: [
       {
@@ -296,7 +296,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.HIGH,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/limnobium-laevigatum.webp',
     sources: [wiki('Limnobium_laevigatum')],
     translations: [
       {
@@ -339,7 +339,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.HIGH,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/salvinia-auriculata.webp',
     sources: [wiki('Salvinia_auriculata')],
     translations: [
       {
@@ -382,7 +382,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.MEDIUM,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/bacopa-caroliniana.webp',
     sources: [wiki('Bacopa_caroliniana')],
     translations: [
       {
@@ -425,7 +425,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.HIGH,
     difficulty: AquarismoDifficulty.INTERMEDIATE,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/rotala-rotundifolia.webp',
     sources: [wiki('Rotala_rotundifolia')],
     translations: [
       {
@@ -468,7 +468,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.MEDIUM,
     difficulty: AquarismoDifficulty.BEGINNER,
     rootFeeder: false,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/taxiphyllum-barbieri.webp',
     sources: [wiki('Taxiphyllum_barbieri')],
     translations: [
       {
@@ -511,7 +511,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.MEDIUM,
     difficulty: AquarismoDifficulty.INTERMEDIATE,
     rootFeeder: true,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/eleocharis-parvula.webp',
     sources: [wiki('Eleocharis_parvula')],
     translations: [
       {
@@ -554,7 +554,7 @@ export const PLANTS = [
     growthRate: AquarismoLevel.MEDIUM,
     difficulty: AquarismoDifficulty.INTERMEDIATE,
     rootFeeder: true,
-    imageUrl: null,
+    imageUrl: 'assets/images/plants/monte-carlo.webp',
     sources: [wiki('Micranthemum')],
     translations: [
       {
